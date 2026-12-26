@@ -1,87 +1,66 @@
 package mz.dr.mario.galeriaia;
 
-import android.app.Activity;
-import android.os.Bundle;
-import android.graphics.Color;
-import android.view.Gravity;
-import android.view.View;
-import android.widget.Button;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
+import android.app.*;
+import android.os.*;
+import android.content.*;
+import android.content.res.ColorStateList;
+import android.graphics.*;
+import android.net.Uri;
+import android.provider.MediaStore;
+import android.view.*;
+import android.view.accessibility.AccessibilityEvent;
+import android.widget.*;
+import org.json.*;
+import java.io.*;
+import java.net.*;
+import java.util.*;
 
-/** Native Android work-in-progress scaffold. Not a parity-complete port. */
+/** Functional native-Java foundation for Galeria com IA. */
 public final class MainActivity extends Activity {
-    private static final int BG = Color.rgb(8, 11, 18);
-    private static final int FG = Color.rgb(245, 247, 250);
-    private static final int MUTED = Color.rgb(184, 195, 212);
-    private LinearLayout content;
-
-    @Override public void onCreate(Bundle state) {
-        super.onCreate(state);
-        getWindow().setStatusBarColor(BG);
-        getWindow().setNavigationBarColor(BG);
-        showGallery();
-    }
-
-    private int dp(float value) {
-        return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
-    }
-
-    private TextView label(String value, int size, int color) {
-        TextView view = new TextView(this);
-        view.setText(value);
-        view.setTextSize(size);
-        view.setTextColor(color);
-        view.setPadding(dp(8), dp(8), dp(8), dp(8));
-        return view;
-    }
-
-    private void showGallery() {
-        LinearLayout page = new LinearLayout(this);
-        page.setOrientation(LinearLayout.VERTICAL);
-        page.setPadding(dp(16), dp(12), dp(16), dp(16));
-        page.setBackgroundColor(BG);
-        page.addView(label("Galeria com IA", 24, FG));
-        page.addView(label("Dr. Mário · Waresta, Nampula", 14, MUTED));
-        LinearLayout navigation = new LinearLayout(this);
-        navigation.setGravity(Gravity.CENTER);
-        addNavigation(navigation, "Galeria", this::showGallery);
-        addNavigation(navigation, "Assistente", () -> showNotice("Chat de IA — implementação em curso."));
-        addNavigation(navigation, "Histórico", () -> showNotice("Histórico — implementação em curso."));
-        addNavigation(navigation, "Definições", () -> showNotice("Definições — implementação em curso."));
-        page.addView(navigation);
-        ScrollView scroll = new ScrollView(this);
-        content = new LinearLayout(this);
-        content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(dp(8), dp(18), dp(8), dp(16));
-        content.addView(label("Aplicação nativa Android em desenvolvimento", 20, FG));
-        content.addView(label("Este projeto ainda não implementa a paridade de funcionalidades da aplicação de referência. Não é uma versão pronta para uso.", 16, MUTED));
-        Button choose = new Button(this);
-        choose.setText("Escolher imagem (em desenvolvimento)");
-        choose.setAllCaps(false);
-        choose.setMinHeight(dp(52));
-        choose.setOnClickListener(v -> showNotice("A seleção e análise de imagens ainda não foram integradas nesta versão."));
-        content.addView(choose);
-        scroll.addView(content);
-        page.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
-        setContentView(page);
-    }
-
-    private void addNavigation(LinearLayout parent, String title, Runnable action) {
-        Button button = new Button(this);
-        button.setText(title);
-        button.setAllCaps(false);
-        button.setMinHeight(dp(48));
-        button.setContentDescription(title);
-        button.setOnClickListener(v -> action.run());
-        parent.addView(button, new LinearLayout.LayoutParams(0, -2, 1));
-    }
-
-    private void showNotice(String message) {
-        new android.app.AlertDialog.Builder(this)
-                .setMessage(message)
-                .setPositiveButton("OK", null)
-                .show();
-    }
+  private static final int PICK=41, CAMERA=42;
+  private static final String PREF="galeria_native_v2";
+  private final Handler main=new Handler(Looper.getMainLooper());
+  private SharedPreferences prefs;
+  private LinearLayout root,body,nav;
+  private TextView status,result,modelText;
+  private EditText question,keyField,chatField;
+  private ImageView preview;
+  private final ArrayList<Uri> images=new ArrayList<>();
+  private String page="gallery", language="Português", model="";
+  private boolean busy=false;
+  private JSONArray messages=new JSONArray();
+  private int dark=Color.rgb(9,14,22), fg=Color.rgb(247,249,252), muted=Color.rgb(194,204,218), accent=Color.rgb(0,190,170), panel=Color.rgb(23,33,47);
+  @Override public void onCreate(Bundle state){super.onCreate(state);prefs=getSharedPreferences(PREF,MODE_PRIVATE);model=prefs.getString("model","");loadMessages();getWindow().setStatusBarColor(dark);getWindow().setNavigationBarColor(dark);getWindow().getDecorView().setSystemUiVisibility(0);render("gallery");handleIntent(getIntent());}
+  @Override protected void onNewIntent(Intent i){super.onNewIntent(i);setIntent(i);handleIntent(i);}
+  private int dp(float n){return (int)(n*getResources().getDisplayMetrics().density+.5f);} private int color(String s){return Color.parseColor(s);}
+  private LinearLayout column(){LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);return l;}
+  private TextView text(String s,int size,int col){TextView v=new TextView(this);v.setText(s);v.setTextSize(size);v.setTextColor(col);v.setPadding(dp(6),dp(7),dp(6),dp(7));return v;}
+  private void button(LinearLayout host,String label,Runnable action){Button b=new Button(this);b.setText(label);b.setAllCaps(false);b.setTextColor(fg);b.setTextSize(15);b.setMinHeight(dp(50));b.setBackgroundTintList(ColorStateList.valueOf(color("#26394C")));b.setOnClickListener(v->action.run());LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.bottomMargin=dp(7);host.addView(b,p);}
+  private void addField(LinearLayout host,EditText e,String hint,int min){e.setHint(hint);e.setHintTextColor(muted);e.setTextColor(fg);e.setTextSize(16);e.setPadding(dp(12),dp(12),dp(12),dp(12));e.setMinHeight(dp(min));e.setBackgroundTintList(ColorStateList.valueOf(color("#7790A8")));host.addView(e,new LinearLayout.LayoutParams(-1,-2));}
+  private void render(String target){page=target;root=column();root.setBackgroundColor(dark);root.setPadding(dp(14),dp(8),dp(14),dp(8));TextView title=text("Galeria com IA",22,fg);title.setTypeface(null,1);root.addView(title);
+    nav=new LinearLayout(this);nav.setOrientation(LinearLayout.HORIZONTAL);String[][] items={{"Galeria","gallery"},{"Assistente","chat"},{"Câmara","camera"},{"Definições","settings"}};for(String[] it:items){Button b=new Button(this);b.setText(it[0]);b.setAllCaps(false);b.setTextSize(12);b.setTextColor(fg);b.setMinHeight(dp(48));b.setBackgroundTintList(ColorStateList.valueOf(it[1].equals(target)?color("#08796F"):color("#26394C")));b.setContentDescription(it[0]);b.setOnClickListener(v->{if(it[1].equals("camera"))openCamera();else render(it[1]);});LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,dp(52),1);p.setMargins(dp(2),0,dp(2),dp(6));nav.addView(b,p);}root.addView(nav);
+    LinearLayout secondary=new LinearLayout(this);Button hist=new Button(this);hist.setText("Histórico de análises");hist.setAllCaps(false);hist.setContentDescription("Abrir histórico, numa secção separada da navegação principal");hist.setOnClickListener(v->render("history"));secondary.addView(hist,new LinearLayout.LayoutParams(-1,-2));root.addView(secondary);
+    ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);body=column();body.setPadding(dp(5),dp(8),dp(5),dp(14));scroll.addView(body);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));status=text("",14,accent);status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);root.addView(status);setContentView(root);
+    if(target.equals("gallery"))gallery();else if(target.equals("settings"))settings();else if(target.equals("chat"))chat();else if(target.equals("history"))historyPage();else gallery();}
+  private void gallery(){body.addView(text("Escolha uma ou mais imagens para analisar",18,fg));body.addView(text("As imagens só são enviadas à Mistral quando pedir a análise.",14,muted));button(body,"Escolher imagens",()->pickImages());button(body,"Tirar fotografia",()->openCamera());preview=new ImageView(this);preview.setAdjustViewBounds(true);preview.setScaleType(ImageView.ScaleType.FIT_CENTER);preview.setBackgroundColor(panel);preview.setContentDescription("Pré-visualização das imagens selecionadas");body.addView(preview,new LinearLayout.LayoutParams(-1,dp(220)));updatePreview();TextView selected=text(images.isEmpty()?"Nenhuma imagem selecionada":images.size()+" imagem(ns) selecionada(s)",14,accent);body.addView(selected);button(body,"Remover imagens selecionadas",()->{images.clear();render("gallery");say("Seleção removida.");});question=new EditText(this);question.setMinLines(2);question.setGravity(Gravity.TOP|Gravity.START);addField(body,question,"O que pretende saber sobre a imagem?",80);modelText=text("Modelo Mistral: "+(model.isEmpty()?"não selecionado":model),14,muted);body.addView(modelText);button(body,"Descrever imagem",()->analyze());result=text("",17,fg);result.setTextIsSelectable(true);body.addView(result);button(body,"Partilhar descrição",()->shareText(result.getText().toString()));}
+  private void updatePreview(){if(preview==null)return;if(images.isEmpty()){preview.setImageDrawable(null);return;}try{preview.setImageURI(images.get(0));}catch(Exception e){preview.setImageDrawable(null);}}
+  private void pickImages(){Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("image/*");i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,true);i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,PICK);}
+  private void openCamera(){try{Intent i=new Intent(MediaStore.ACTION_IMAGE_CAPTURE);if(i.resolveActivity(getPackageManager())!=null)startActivityForResult(i,CAMERA);else say("Não foi encontrada uma aplicação de câmara.");}catch(Exception e){say("Não foi possível abrir a câmara.");}}
+  private void settings(){body.addView(text("Ligação Mistral e acessibilidade",20,fg));body.addView(text("A sua chave fica guardada localmente. Não partilhe o APK com uma chave pessoal incluída.",14,muted));keyField=new EditText(this);keyField.setSingleLine(true);keyField.setInputType(129);addField(body,keyField,"Chave API Mistral",56);keyField.setText(prefs.getString("key",""));button(body,"Guardar chave neste dispositivo",()->{prefs.edit().putString("key",keyField.getText().toString().trim()).apply();say("Chave guardada localmente.");});button(body,"Carregar modelos da conta",()->fetchModels());body.addView(text("Modelo atual: "+(model.isEmpty()?"não selecionado":model),15,accent));body.addView(text("Idioma das respostas",16,fg));String[] langs={"Português","English","Español","العربية","فارسی","हिन्दी","বাংলা","ខ្មែរ","Bahasa Indonesia","Українська"};Spinner spin=new Spinner(this);spin.setAdapter(new ArrayAdapter<String>(this,android.R.layout.simple_spinner_dropdown_item,langs));int ix=Arrays.asList(langs).indexOf(language);spin.setSelection(Math.max(0,ix));spin.setContentDescription("Selecionar idioma das respostas");spin.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){public void onNothingSelected(android.widget.AdapterView<?> a){}public void onItemSelected(android.widget.AdapterView<?> a,View v,int pos,long id){language=langs[pos];prefs.edit().putString("language",language).apply();}});language=prefs.getString("language","Português");spin.setSelection(Math.max(0,Arrays.asList(langs).indexOf(language)));body.addView(spin);body.addView(text("A navegação Android do sistema continua ativa. Controlos nativos têm rótulos acessíveis.",14,muted));}
+  private void chat(){body.addView(text("Conversa com IA",20,fg));body.addView(text("As mensagens são guardadas neste dispositivo.",14,muted));LinearLayout transcript=column();body.addView(transcript);for(int i=0;i<messages.length();i++){JSONObject m=messages.optJSONObject(i);if(m!=null){TextView t=text((m.optString("role").equals("user")?"Você: ":"Assistente: ")+m.optString("content"),16,fg);t.setTextIsSelectable(true);transcript.addView(t);}}chatField=new EditText(this);chatField.setMinLines(2);chatField.setGravity(Gravity.TOP|Gravity.START);addField(body,chatField,"Escreva uma mensagem…",76);button(body,"Enviar",()->sendChat());button(body,"Iniciar nova conversa",()->new AlertDialog.Builder(this).setMessage("Iniciar uma nova conversa? A conversa atual será substituída.").setNegativeButton("Cancelar",null).setPositiveButton("Iniciar",(d,w)->{messages=new JSONArray();saveMessages();render("chat");}).show());}
+  private void historyPage(){body.addView(text("Histórico de análises",20,fg));ArrayList<HistoryRepository.Entry> rows=new HistoryRepository(this).all();if(rows.isEmpty()){body.addView(text("Ainda não há análises guardadas.",15,muted));return;}for(HistoryRepository.Entry e:rows){LinearLayout card=column();card.setBackgroundColor(panel);TextView meta=text(e.dateLabel()+" · "+e.model,13,muted);card.addView(meta);TextView t=text(e.text,16,fg);t.setTextIsSelectable(true);card.addView(t);button(card,e.favorite?"Remover favorito":"Favoritar",()->{new HistoryRepository(this).setFavorite(e.id,!e.favorite);render("history");});button(card,"Apagar esta análise",()->new AlertDialog.Builder(this).setMessage("Apagar esta descrição guardada?").setNegativeButton("Cancelar",null).setPositiveButton("Apagar",(d,w)->{new HistoryRepository(this).delete(e.id);render("history");}).show());body.addView(card);}}
+  private void handleIntent(Intent in){if(in==null)return;try{if(Intent.ACTION_SEND.equals(in.getAction())){Uri u=in.getParcelableExtra(Intent.EXTRA_STREAM);if(u!=null){images.clear();images.add(u);render("gallery");}}else if(Intent.ACTION_SEND_MULTIPLE.equals(in.getAction())){ArrayList<Uri> list=in.getParcelableArrayListExtra(Intent.EXTRA_STREAM);if(list!=null){images.clear();for(Uri u:list){if(images.size()==4)break;images.add(u);}render("gallery");}}}catch(Exception ignored){}}
+  @Override protected void onActivityResult(int req,int res,Intent d){super.onActivityResult(req,res,d);if(res!=RESULT_OK||d==null)return;if(req==PICK){images.clear();if(d.getData()!=null)images.add(d.getData());if(d.getClipData()!=null){images.clear();for(int i=0;i<Math.min(4,d.getClipData().getItemCount());i++)images.add(d.getClipData().getItemAt(i).getUri());}try{for(Uri u:images)getContentResolver().takePersistableUriPermission(u,d.getFlags()&Intent.FLAG_GRANT_READ_URI_PERMISSION);}catch(Exception ignored){}render("gallery");say(images.size()+" imagem(ns) selecionada(s).");}else if(req==CAMERA&&d.getExtras()!=null){Bitmap b=(Bitmap)d.getExtras().get("data");if(b!=null){try{String path=MediaStore.Images.Media.insertImage(getContentResolver(),b,"Galeria com IA","Captura");if(path!=null){images.clear();images.add(Uri.parse(path));render("gallery");say("Fotografia capturada.");}}catch(Exception e){say("Não foi possível guardar a fotografia.");}}}}
+  private String languageName(){return language;}
+  private void analyze(){if(busy)return;if(images.isEmpty()){say("Escolha uma imagem primeiro.");return;}String key=prefs.getString("key","");if(key.isEmpty()){say("Guarde a chave Mistral nas Definições.");return;}if(model.isEmpty()){say("Carregue e selecione um modelo nas Definições.");return;}busy=true;String promptText=question.getText().toString().trim();ArrayList<Uri> chosen=new ArrayList<>(images);say("A preparar e analisar imagem…");new Thread(()->{try{JSONArray parts=new JSONArray();parts.put(new JSONObject().put("type","text").put("text","Descreva com rigor e sem inventar. Responda no idioma "+languageName()+". "+promptText));for(Uri u:chosen){byte[] data=read(u);String mime=getContentResolver().getType(u);if(mime==null||!mime.startsWith("image/"))mime="image/jpeg";String b64=android.util.Base64.encodeToString(data,android.util.Base64.NO_WRAP);parts.put(new JSONObject().put("type","image_url").put("image_url",new JSONObject().put("url","data:"+mime+";base64,"+b64)));}JSONObject payload=new JSONObject().put("model",model).put("messages",new JSONArray().put(new JSONObject().put("role","user").put("content",parts))).put("max_tokens",1800);String answer=completion(key,payload);main.post(()->{busy=false;if(result!=null)result.setText(answer);new HistoryRepository(this).add(answer,model,chosen.get(0).toString());say("Análise concluída.");});}catch(Exception e){main.post(()->{busy=false;say("Não foi possível concluir: "+safe(e.getMessage()));});}}).start();}
+  private void sendChat(){if(busy)return;String msg=chatField.getText().toString().trim(),key=prefs.getString("key","");if(msg.isEmpty()){say("Escreva uma mensagem primeiro.");return;}if(key.isEmpty()||model.isEmpty()){say("Guarde a chave e carregue um modelo nas Definições.");return;}try{messages.put(new JSONObject().put("role","user").put("content",msg));saveMessages();}catch(JSONException ignored){}chatField.setText("");JSONArray snapshot=new JSONArray(messages.toString());busy=true;say("A preparar a resposta…");new Thread(()->{try{JSONArray payloadMessages=new JSONArray();for(int i=Math.max(0,snapshot.length()-10);i<snapshot.length();i++)payloadMessages.put(snapshot.get(i));JSONObject p=new JSONObject().put("model",model).put("messages",payloadMessages).put("max_tokens",1500);String answer=completion(key,p);main.post(()->{try{messages.put(new JSONObject().put("role","assistant").put("content",answer));while(messages.length()>20){JSONArray n=new JSONArray();for(int i=messages.length()-20;i<messages.length();i++)n.put(messages.get(i));messages=n;}saveMessages();}catch(JSONException ignored){}busy=false;render("chat");say("Resposta recebida.");});}catch(Exception e){main.post(()->{busy=false;say("Falha na conversa: "+safe(e.getMessage()));});}}).start();}
+  private String completion(String key,JSONObject payload)throws Exception{JSONObject r=request("POST","https://api.mistral.ai/v1/chat/completions",key,payload);JSONArray a=r.optJSONArray("choices");if(a==null||a.length()==0)throw new IOException("Resposta sem conteúdo.");JSONObject msg=a.getJSONObject(0).optJSONObject("message");if(msg==null)throw new IOException("Resposta sem mensagem.");Object content=msg.opt("content");if(content instanceof String)return (String)content;if(content instanceof JSONArray){StringBuilder out=new StringBuilder();JSONArray c=(JSONArray)content;for(int i=0;i<c.length();i++){JSONObject part=c.optJSONObject(i);if(part!=null&&part.has("text"))out.append(part.optString("text")).append('\n');}return out.toString().trim();}return "";}
+  private void fetchModels(){String key=keyField==null?prefs.getString("key",""):keyField.getText().toString().trim();if(key.isEmpty()){say("Guarde a chave Mistral primeiro.");return;}say("A carregar modelos disponíveis…");new Thread(()->{try{JSONObject r=request("GET","https://api.mistral.ai/v1/models",key,null);JSONArray a=r.optJSONArray("data");ArrayList<String> names=new ArrayList<>();if(a!=null)for(int i=0;i<a.length();i++){String n=a.optJSONObject(i).optString("id");if(!n.isEmpty())names.add(n);}if(names.isEmpty())throw new IOException("Nenhum modelo disponível para a conta.");String[] opts=names.toArray(new String[0]);main.post(()->new AlertDialog.Builder(this).setTitle("Selecionar modelo").setItems(opts,(d,n)->{model=opts[n];prefs.edit().putString("model",model).apply();render("settings");say("Modelo selecionado.");}).setNegativeButton("Cancelar",null).show());}catch(Exception e){main.post(()->say("Não foi possível carregar modelos: "+safe(e.getMessage())));}}).start();}
+  private byte[] read(Uri u)throws Exception{try(InputStream in=getContentResolver().openInputStream(u);ByteArrayOutputStream out=new ByteArrayOutputStream()){if(in==null)throw new IOException("Sem acesso ao ficheiro.");byte[] b=new byte[8192];int n;while((n=in.read(b))!=-1){out.write(b,0,n);if(out.size()>10*1024*1024)throw new IOException("Imagem superior ao limite de 10 MB.");}return out.toByteArray();}}
+  private JSONObject request(String method,String url,String key,JSONObject payload)throws Exception{HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setRequestMethod(method);c.setConnectTimeout(20000);c.setReadTimeout(90000);c.setRequestProperty("Authorization","Bearer "+key);c.setRequestProperty("Accept","application/json");if(payload!=null){c.setDoOutput(true);c.setRequestProperty("Content-Type","application/json; charset=utf-8");try(OutputStream o=c.getOutputStream()){o.write(payload.toString().getBytes("UTF-8"));}}int code=c.getResponseCode();InputStream in=code>=400?c.getErrorStream():c.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream();if(in!=null)try(InputStream x=in){byte[] b=new byte[4096];int n;while((n=x.read(b))!=-1)out.write(b,0,n);}String body=out.toString("UTF-8");if(code<200||code>=300)throw new IOException("HTTP "+code+": "+body.substring(0,Math.min(body.length(),240)));return new JSONObject(body);}
+  private String safe(String s){if(s==null)return "erro desconhecido";s=s.replaceAll("[A-Za-z0-9_-]{20,}","[dado ocultado]");return s.length()>240?s.substring(0,240):s;}
+  private void saveMessages(){prefs.edit().putString("messages",messages.toString()).apply();} private void loadMessages(){try{messages=new JSONArray(prefs.getString("messages","[]"));}catch(JSONException e){messages=new JSONArray();}}
+  private void say(String s){if(status!=null){status.setText(s);status.setContentDescription(s);status.sendAccessibilityEvent(AccessibilityEvent.TYPE_ANNOUNCEMENT);}}
+  private void shareText(String s){if(s==null||s.trim().isEmpty()){say("Ainda não há descrição para partilhar.");return;}Intent i=new Intent(Intent.ACTION_SEND);i.setType("text/plain");i.putExtra(Intent.EXTRA_TEXT,s);startActivity(Intent.createChooser(i,"Partilhar descrição"));}
+  @Override public void onBackPressed(){if(!page.equals("gallery")){render("gallery");return;}super.onBackPressed();}
 }
