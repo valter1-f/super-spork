@@ -2,7 +2,7 @@
 
 Migração em andamento, sem paridade completa. A referência tem 7.159 linhas e é usada como inventário funcional. O app usa Java e widgets Android nativos; não inclui nem executa Lua. Não exibe identidade pessoal do criador e mantém a navegação de sistema.
 
-## Incluído até b984174
+## Incluído até ffa09fb
 - Activity nativa; quatro separadores: Galeria, Assistente, Histórico e Definições.
 - Seletor de imagens múltiplas (máx. quatro), entrada SEND/SEND_MULTIPLE, pré-visualização e remoção.
 - Captura básica via app de câmara externa, não o fluxo guiado nativo da referência.
@@ -14,6 +14,8 @@ Migração em andamento, sem paridade completa. A referência tem 7.159 linhas e
 - Sessões locais de conversa: lista de conversas, abrir/criar, renomear e apagar individualmente; as mensagens são limitadas às 20 mais recentes por sessão. A sessão antiga guardada em `messages` é migrada para uma primeira sessão quando ainda não há sessões guardadas. Acrescentada partilha ACTION_SEND da transcrição textual da sessão atual.
 - Correção em f77d953 para os JSONExceptions não tratados de `renameChatSession` e `saveMessages`: o run 52008896775 falhou na compilação; a exceção agora é tratada com aviso e sem sobrescrever dados existentes. O workflow dedicado passou no run 52009832076 em f77d953.
 - O incremento de partilha em d7305ab falhou no run 52010206847 por constantes inexistentes em `KeyGenParameterSpec`; foram corrigidas para `KeyProperties.PURPOSE_*` em b984174. O workflow dedicado “Compilar Galeria Android nativa” passou no run 52010594419 para b984174. (O mesmo primeiro incremento também passou o run 52010053193 em f2e437d, antes da partilha.)
+- Correção em ffa09fb: `HistoryRepository` oferece adaptadores estáticos compatíveis com o fluxo de histórico da `MainActivity` (carregar, adicionar, apagar e limpar). Os títulos renomeados são guardados no esquema local sem remover os restantes campos; entradas antigas continuam a ser lidas. O workflow dedicado “Compilar Galeria Android nativa” passou no run 52013053424 (`assembleDebug`).
+- A captura externa foi alterada anteriormente para tentar gravar a saída de resolução completa em Android 10+ via `MediaStore.EXTRA_OUTPUT`, mantendo fallback de miniatura quando a aplicação de câmara não preenche a URI. Isto não foi testado em dispositivo; não se afirma que todas as câmaras devolvam resolução completa.
 - O workflow separado “Compilar APK” não é evidência do build da Galeria. Builds verdes provam compilação, não execução, preservação de dados em dispositivo, funcionamento em todos os destinatários de partilha, qualidade de respostas ou acessibilidade em dispositivo.
 
 ## Lacunas de paridade (a implementar/verificar)
