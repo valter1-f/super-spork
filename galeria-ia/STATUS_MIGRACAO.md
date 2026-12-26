@@ -2,8 +2,8 @@
 
 Migração em andamento, sem paridade completa. A referência tem 7.159 linhas e é usada como inventário funcional. O app usa Java e widgets Android nativos; não inclui nem executa Lua. Não exibe identidade pessoal do criador e mantém a navegação de sistema.
 
-## Incluído até 77ec114 + faixa de imagens pendente
-- Faixa horizontal de miniaturas acessíveis; tocar numa miniatura alterna a pré-visualização, e cada imagem tem uma ação própria de remoção. A remoção ajusta o índice ativo e mantém as URIs restantes. Análise/partilha continuam com URIs originais; não altera os ficheiros.
+## Incluído até 9e6298f
+- Faixa horizontal de miniaturas acessíveis; tocar numa miniatura alterna a pré-visualização, e cada imagem tem uma ação própria de remoção. A remoção ajusta o índice ativo e mantém as URIs restantes. Análise/partilha continuam com URIs originais; não altera os ficheiros. O workflow dedicado passou no run 52014800259 (`assembleDebug`).
 - Activity nativa; quatro separadores: Galeria, Assistente, Histórico e Definições.
 - Seletor de imagens múltiplas (máx. quatro), entrada SEND/SEND_MULTIPLE, pré-visualização e remoção.
 - Captura básica via app de câmara externa, não o fluxo guiado nativo da referência.
@@ -32,9 +32,9 @@ Migração em andamento, sem paridade completa. A referência tem 7.159 linhas e
 - Nenhum teste em dispositivo, auditoria TalkBack ou revisão funcional linha a linha de toda a referência foi feito. Não marcar como paridade completa nem release.
 
 ## Build / workflow dedicado
-- O incremento da faixa de miniaturas e remoção individual foi commitado no ficheiro Java da Galeria; run de CI dedicado ainda não confirmado nesta atualização.
-- O primeiro commit do incremento, 3ae57b5, falhou no run 52013833272 porque a callback `refresh` de histórico era capturada antes da inicialização; o log do workflow confirmou quatro erros de compilação relacionados.
-- Corrigida a inicialização da callback em 77ec114. O workflow dedicado “Compilar Galeria Android nativa” passou no run 52014296102 (`assembleDebug`). Isso verifica compilação, não execução da interface.
+- O workflow dedicado “Compilar Galeria Android nativa” passou no run 52014800259 para 9e6298f (`assembleDebug`). Isso verifica compilação, não execução da interface.
+- O primeiro commit do incremento anterior, 3ae57b5, falhou no run 52013833272 porque a callback `refresh` de histórico era capturada antes da inicialização; o log do workflow confirmou quatro erros de compilação relacionados.
+- Corrigida a inicialização da callback em 77ec114. O workflow dedicado passou no run 52014296102 (`assembleDebug`).
 - A câmera com saída `MediaStore.EXTRA_OUTPUT` continua não testada em aparelho. Não foi executada auditoria TalkBack nem revisão funcional linha a linha; esta migração permanece incompleta, não é release.
 
 ## Limites do repositório
