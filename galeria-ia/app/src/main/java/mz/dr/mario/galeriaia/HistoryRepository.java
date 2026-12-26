@@ -19,12 +19,19 @@ final class HistoryRepository {
     private final SharedPreferences prefs;
 
     static final class Entry {
-        final String id, text, model, imageUri;
+        final String id, text, model, imageUri, title;
         final long createdAt;
         final boolean favorite;
         Entry(String id, String text, String model, long createdAt, String imageUri, boolean favorite) {
+            this(id, text, model, createdAt, imageUri, favorite, "");
+        }
+        Entry(String id, String text, String model, long createdAt, String imageUri, boolean favorite, String title) {
             this.id=id; this.text=text; this.model=model; this.createdAt=createdAt;
-            this.imageUri=imageUri; this.favorite=favorite;
+            this.imageUri=imageUri; this.favorite=favorite; this.title=title==null?"":title;
+        }
+        String displayTitle() {
+            if (!title.isEmpty()) return title;
+            return model.isEmpty()?"Análise":model;
         }
         String dateLabel() {
             return DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, Locale.getDefault())
@@ -36,6 +43,39 @@ final class HistoryRepository {
         prefs=context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
+    /** Compatibility adapter for the existing native history screen. */
+    static JSONArray load(Context context) {
+        JSONArray out=new JSONArray();
+        for (Entry entry : new HistoryRepository(context).all()) {
+            try {
+                out.put(new JSONObject().put("id",entry.id).put("title",entry.displayTitle())
+                        .put("content",entry.text).put("date",entry.createdAt).put("model",entry.model)
+                        .put("imageUri",entry.imageUri));
+            } catch (JSONException impossible) { throw new IllegalStateException(impossible); }
+        }
+        return out;
+    }
+
+    /** Compatibility adapter used by the analysis workflow. */
+    static void add(Context context, String text, String model) {
+        new HistoryRepository(context).add(text, model, "");
+    }
+
+    static void delete(Context context, String id) { new HistoryRepository(context).delete(id); }
+    static void clear(Context context) { new HistoryRepository(context).clear(); }
+
+    static void rename(Context context, String id, String title) {
+        HistoryRepository repository=new HistoryRepository(context);
+        ArrayList<Entry> changed=new ArrayList<>();
+        for (Entry entry : repository.all()) {
+            changed.add(entry.id.equals(id)
+                    ?new Entry(entry.id,entry.text,entry.model,entry.createdAt,entry.imageUri,entry.favorite,
+                            title==null?"":title.trim())
+                    :entry);
+        }
+        repository.save(changed);
+    }
+
     synchronized ArrayList<Entry> all() {
         ArrayList<Entry> out=new ArrayList<>();
         try {
@@ -45,8 +85,10 @@ final class HistoryRepository {
                 if(o==null) continue;
                 String id=o.optString("id","");
                 if(id.isEmpty()) continue;
-                out.add(new Entry(id,o.optString("text",""),o.optString("model",""),
-                        o.optLong("createdAt",0),o.optString("imageUri",""),o.optBoolean("favorite",false)));
+                String model=o.optString("model","");
+                out.add(new Entry(id,o.optString("text",o.optString("content","")),model,
+                        o.optLong("createdAt",o.optLong("date",0)),o.optString("imageUri",""),
+                        o.optBoolean("favorite",false),o.optString("title","")));
             }
         } catch(JSONException ignored) { /* Corrupt local data is treated as empty, not fatal. */ }
         return out;
@@ -59,7 +101,8 @@ final class HistoryRepository {
         for(Entry entry:all()) {
             if(favoritesOnly && !entry.favorite) continue;
             if(!needle.isEmpty() && !entry.text.toLowerCase(Locale.ROOT).contains(needle)
-                    && !entry.model.toLowerCase(Locale.ROOT).contains(needle)) continue;
+                    && !entry.model.toLowerCase(Locale.ROOT).contains(needle)
+                    && !entry.displayTitle().toLowerCase(Locale.ROOT).contains(needle)) continue;
             matches.add(entry);
         }
         return matches;
@@ -78,7 +121,7 @@ final class HistoryRepository {
         ArrayList<Entry> rows=all();
         ArrayList<Entry> changed=new ArrayList<>();
         for(Entry e:rows) changed.add(e.id.equals(id)
-                ?new Entry(e.id,e.text,e.model,e.createdAt,e.imageUri,value):e);
+                ?new Entry(e.id,e.text,e.model,e.createdAt,e.imageUri,value,e.title):e);
         save(changed);
     }
 
@@ -123,7 +166,7 @@ final class HistoryRepository {
         try {
             for(Entry e:rows) a.put(new JSONObject().put("id",e.id).put("text",e.text)
                     .put("model",e.model).put("createdAt",e.createdAt).put("imageUri",e.imageUri)
-                    .put("favorite",e.favorite));
+                    .put("favorite",e.favorite).put("title",e.title));
         } catch(JSONException impossible) { throw new IllegalStateException(impossible); }
         prefs.edit().putString(ITEMS,a.toString()).apply();
     }
