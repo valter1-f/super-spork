@@ -3,6 +3,7 @@
 Revisão de 27/12/2026: a referência inclui idioma da interface e da voz, fonte, vibração, leitura, temas, câmara e OCR nas Definições; recorte, câmara guiada, tradução, leitura e exportações na Galeria. A maioria ainda falta. Crédito do desenvolvedor, cópia da descrição e validação do modelo antes de enviar compilados no build 52077537797 (703e057), sem teste no dispositivo. A migração continua incompleta: a referência funcional tem 7.159 linhas. O app final está a ser refeito em Java com widgets Android nativos; não inclui nem executa Lua. Mantém Galeria, Assistente, Histórico e Definições, sem esconder a navegação de sistema. O app de teste e os seus workflows são separados e não foram modificados.
 
 ## Implementado e compilado
+- Definições (build 52137563751, commit 4876740): tamanho do texto (quatro opções), vibração ao concluir análise ou resposta e extensão da descrição persistentes. O enquadramento ainda não vibra: a câmara guiada não existe. O tamanho cobre os textos da interface carregados na renderização; listas e diálogos Android e conteúdos criados depois precisam de revisão. A extensão é instrução ao modelo, sem garantia de comprimento. Não testado em dispositivo ou com TalkBack.
 - Galeria: seleção de até quatro imagens, pré-visualização, faixa de miniaturas selecionáveis, remoção individual, zoom e rotação apenas visuais. A URI original continua a ser usada para análise e partilha.
 - Entrada por intents SEND e SEND_MULTIPLE: lê EXTRA_STREAM e ClipData, remove URIs duplicadas e limita a quatro imagens. Ainda precisa ser testada com apps de origem no telemóvel.
 - Captura básica via app de câmara externa, com tentativa de saída MediaStore em alta resolução e fallback de miniatura; não é a câmara guiada da referência e não foi testada em dispositivo.
@@ -25,7 +26,7 @@ Os workflows confirmam compilação assembleDebug, não uso real ou paridade.
 - Câmara guiada nativa: deteção de rosto/documento, alinhamento, instruções, captura automática/manual, flash, troca de câmara, vibração e salvamento.
 - OCR/documentos avançados: multipasso, pré-processamento, avaliação de nitidez, opções configuráveis, recorte e transformações aplicadas à imagem enviada.
 - Assistente: anexos/contexto visual, validação da última atividade, áudio real, TTS/consentimento/velocidade e exportação completa.
-- Definições: localização integral e RTL, outros temas e revisão integral do alto contraste, tamanho da fonte, idioma da interface/voz, vibração, cache, modelo automático, limites e reposição seletiva.
+- Definições: localização integral e RTL, outros temas e revisão integral do alto contraste, cobertura completa do tamanho da fonte, localização integral e RTL, vibração de enquadramento, cache, modelo automático, limites e reposição seletiva.
 - Filtragem de modelos compatíveis com visão, cache, cancelamento, progresso, streaming e retry/backoff.
 - Testes reais de gravação CSV, partilha, câmara e ditado no telemóvel; verificar também o desempenho da exportação em históricos extensos.
 - Sem auditoria TalkBack ou revisão funcional integral linha a linha. Não declarar paridade completa nem release.
