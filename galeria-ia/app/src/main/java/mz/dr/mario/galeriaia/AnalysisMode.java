@@ -4,13 +4,13 @@ package mz.dr.mario.galeriaia;
 public final class AnalysisMode {
   private AnalysisMode() {}
 
-  public static final String GENERAL = "Geral";
+  public static final String GENERAL = "Descrição geral";
   public static final String OCR = "Ler texto (OCR)";
   public static final String DOCUMENT = "Documento";
   public static final String PERSON = "Pessoa";
-  public static final String PRODUCT = "Produto / rótulo";
+  public static final String PRODUCT = "Produto ou rótulo";
   public static final String COLORS = "Cores";
-  public static final String COMPARISON = "Comparação";
+  public static final String COMPARISON = "Comparar imagens";
 
   public static final String[] OPTIONS = { GENERAL, OCR, DOCUMENT, PERSON, PRODUCT, COLORS, COMPARISON };
 
@@ -22,9 +22,9 @@ public final class AnalysisMode {
   public static String buildPrompt(String mode, String responseLanguage, String question) {
     String instruction;
     if (OCR.equals(mode)) {
-      instruction = "Transcreva todo o texto legível da imagem fielmente, preservando linhas, números, pontuação e a ordem de leitura. Marque trechos incertos como [ilegível]; não adivinhe nem resuma. Depois, se útil, indique brevemente o contexto do texto.";
+      instruction = "Transcreva todo o texto legível da imagem fielmente, preservando linhas, números, pontuação e a ordem de leitura. Marque trechos incertos como [ilegível]; não adivinhe nem resuma.";
     } else if (DOCUMENT.equals(mode)) {
-      instruction = "Analise esta imagem de documento. Transcreva o texto legível na ordem de leitura, mantendo títulos, secções e linhas. Preserve literalmente nomes, datas, números e valores; assinale trechos incertos como [ilegível] e nunca complete conteúdo ausente. Se houver várias imagens, trate-as como páginas pela ordem selecionada, sem afirmar processamento multipasso.";
+      instruction = "Analise esta imagem de documento. Transcreva o texto legível na ordem de leitura, mantendo títulos, secções e linhas. Preserve literalmente nomes, datas, números e valores; assinale trechos incertos como [ilegível] e nunca complete conteúdo ausente.";
     } else if (PERSON.equals(mode)) {
       instruction = "Descreva a pessoa apenas por características visuais não sensíveis e observáveis, como roupa, pose e posição na cena. Não identifique nem tente inferir identidade, nome, idade exata, etnia, saúde, personalidade ou outros atributos sensíveis. Se a pessoa não estiver claramente visível, diga isso.";
     } else if (PRODUCT.equals(mode)) {
