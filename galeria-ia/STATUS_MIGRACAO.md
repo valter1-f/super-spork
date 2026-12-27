@@ -1,6 +1,6 @@
 # Galeria com IA — estado da migração Java nativa
 
-A migração continua incompleta: a referência funcional tem 7.159 linhas. O app final está a ser refeito em Java com widgets Android nativos; não inclui nem executa Lua. Mantém Galeria, Assistente, Histórico e Definições, sem esconder a navegação de sistema. O app de teste e os seus workflows são separados e não foram modificados.
+Revisão de 27/12/2026: a referência inclui idioma da interface e da voz, fonte, vibração, leitura, temas, câmara e OCR nas Definições; recorte, câmara guiada, tradução, leitura e exportações na Galeria. A maioria ainda falta. Crédito do desenvolvedor, cópia da descrição e validação do modelo antes de enviar compilados no build 52077537797 (703e057), sem teste no dispositivo. A migração continua incompleta: a referência funcional tem 7.159 linhas. O app final está a ser refeito em Java com widgets Android nativos; não inclui nem executa Lua. Mantém Galeria, Assistente, Histórico e Definições, sem esconder a navegação de sistema. O app de teste e os seus workflows são separados e não foram modificados.
 
 ## Implementado e compilado
 - Galeria: seleção de até quatro imagens, pré-visualização, faixa de miniaturas selecionáveis, remoção individual, zoom e rotação apenas visuais. A URI original continua a ser usada para análise e partilha.
