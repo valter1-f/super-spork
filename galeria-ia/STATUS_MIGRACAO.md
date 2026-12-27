@@ -9,7 +9,7 @@ A migração continua incompleta: a referência funcional tem 7.159 linhas. O ap
 - Mistral: chave cifrada por Android Keystore, seleção manual de modelos e pedidos de análise/chat. Modos geral, OCR, documento, pessoa, produto/rótulo, cores e comparação; os prompts detalhados são usados, comparação requer duas imagens. A lista de modelos ainda não filtra capacidade de visão.
 - Assistente: sessões locais podem ser criadas, abertas, renomeadas e apagadas. O título ativo aparece na conversa; a primeira mensagem dá nome à sessão enquanto ela tiver o nome padrão. Até 20 mensagens recentes são enviadas à Mistral por pedido; mensagens antigas não são apagadas do armazenamento local. A tela informa que mensagem e contexto recente são enviados ao serviço.
 - Ditado Android via ACTION_RECOGNIZE_SPEECH. O texto reconhecido entra no campo editável, sem envio automático; depende do serviço de reconhecimento instalado.
-- Mensagens do chat podem ser copiadas ou apagadas com confirmação. A opção de apagar todas as conversas pede confirmação, inclui o texto não enviado, preserva o histórico de análises e bloqueia a limpeza enquanto houver pedido em curso; ainda precisa de teste no telemóvel. A lista de sessões mostra data de criação, quando disponível, e prévia da última mensagem. A partilha da transcrição completa ainda falta.
+- Mensagens do chat podem ser copiadas ou apagadas com confirmação. A opção de apagar todas as conversas pede confirmação, inclui o texto não enviado, preserva o histórico de análises e bloqueia a limpeza enquanto houver pedido em curso; ainda precisa de teste no telemóvel. A lista de sessões mostra data de criação, última atividade e prévia da última mensagem. A atividade é registada ao enviar mensagem e receber resposta; nas conversas antigas sem registo, aparece como indisponível até nova atividade. O pedido usa o contexto e a sessão de origem; se a sessão for apagada antes da resposta, esta não é guardada. Enviar outra mensagem fica bloqueado enquanto há pedido em curso. A troca de conversa, receção, rascunho e datas ainda precisam de teste em dispositivo. A partilha da transcrição completa ainda falta.
 - Histórico de análises: pesquisa, favoritos, copiar, renomear, apagar individualmente, limpar e partilhar exportações CSV/TXT. CSV pode ser partilhado como texto ou guardado num ficheiro pelo seletor Android; o salvamento ainda não foi testado em dispositivo.
 - Definições incluem chave Mistral, modelos, idioma das respostas (dez opções) e opção persistente de alto contraste para os ecrãs do app; não é localização integral da interface. A aparência dos diálogos do Android não foi alterada. Alto contraste e seleção de idioma/modo precisam de testes no telemóvel e com TalkBack.
 
@@ -17,14 +17,14 @@ A migração continua incompleta: a referência funcional tem 7.159 linhas. O ap
 - `52018482713` — título ativo, ditado, prompts de modo, limite de comparação e intents de imagem (`c0c1adf`).
 - `52019308059` — contexto de chat até 20 mensagens e aviso de envio à Mistral (`dae445a`).
 - `52019825607` — título novo baseado na primeira mensagem (`d24a10f`).
-- `52020159346` — copiar e apagar mensagens individuais (`648fc7b`); `52073121610` — data de criação e prévia das conversas (`8532471`); `52073534838` — opção de guardar CSV (`516936e`); `52074430873` — apagar todas as conversas (`64966de`); `52075935998` — opção de alto contraste (`86dd7d5`).
+- `52020159346` — copiar e apagar mensagens individuais (`648fc7b`); `52073121610` — data de criação e prévia das conversas (`8532471`); `52073534838` — opção de guardar CSV (`516936e`); `52074430873` — apagar todas as conversas (`64966de`); `52075935998` — opção de alto contraste (`86dd7d5`); `52076835920` — última atividade e associação da resposta à sessão de origem (`0cc973d`).
 
 Os workflows confirmam compilação assembleDebug, não uso real ou paridade.
 
 ## Lacunas de paridade
 - Câmara guiada nativa: deteção de rosto/documento, alinhamento, instruções, captura automática/manual, flash, troca de câmara, vibração e salvamento.
 - OCR/documentos avançados: multipasso, pré-processamento, avaliação de nitidez, opções configuráveis, recorte e transformações aplicadas à imagem enviada.
-- Assistente: anexos/contexto visual, datas de última atividade, áudio real, TTS/consentimento/velocidade e exportação completa.
+- Assistente: anexos/contexto visual, validação da última atividade, áudio real, TTS/consentimento/velocidade e exportação completa.
 - Definições: localização integral e RTL, outros temas e revisão integral do alto contraste, tamanho da fonte, idioma da interface/voz, vibração, cache, modelo automático, limites e reposição seletiva.
 - Filtragem de modelos compatíveis com visão, cache, cancelamento, progresso, streaming e retry/backoff.
 - Testes reais de gravação CSV, partilha, câmara e ditado no telemóvel; verificar também o desempenho da exportação em históricos extensos.
