@@ -10,14 +10,14 @@ A migração continua incompleta: a referência funcional tem 7.159 linhas. O ap
 - Assistente: sessões locais podem ser criadas, abertas, renomeadas e apagadas. O título ativo aparece na conversa; a primeira mensagem dá nome à sessão enquanto ela tiver o nome padrão. Até 20 mensagens recentes são enviadas à Mistral por pedido; mensagens antigas não são apagadas do armazenamento local. A tela informa que mensagem e contexto recente são enviados ao serviço.
 - Ditado Android via ACTION_RECOGNIZE_SPEECH. O texto reconhecido entra no campo editável, sem envio automático; depende do serviço de reconhecimento instalado.
 - Mensagens do chat podem ser copiadas ou apagadas com confirmação. A lista de sessões mostra data de criação, quando disponível, e prévia da última mensagem. A partilha da transcrição completa ainda falta.
-- Histórico de análises: pesquisa, favoritos, copiar, renomear, apagar individualmente, limpar e partilhar exportações CSV/TXT. Exportar CSV atualmente partilha texto; não abre o seletor de ficheiros.
+- Histórico de análises: pesquisa, favoritos, copiar, renomear, apagar individualmente, limpar e partilhar exportações CSV/TXT. CSV pode ser partilhado como texto ou guardado num ficheiro pelo seletor Android; o salvamento ainda não foi testado em dispositivo.
 - Definições atualmente incluem chave Mistral, modelos e idioma das respostas (dez opções); não é localização integral da interface.
 
 ## Builds dedicados aprovados
 - `52018482713` — título ativo, ditado, prompts de modo, limite de comparação e intents de imagem (`c0c1adf`).
 - `52019308059` — contexto de chat até 20 mensagens e aviso de envio à Mistral (`dae445a`).
 - `52019825607` — título novo baseado na primeira mensagem (`d24a10f`).
-- `52020159346` — copiar e apagar mensagens individuais (`648fc7b`); `52073121610` — data de criação e prévia das conversas (`8532471`).
+- `52020159346` — copiar e apagar mensagens individuais (`648fc7b`); `52073121610` — data de criação e prévia das conversas (`8532471`); `52073534838` — opção de guardar CSV (`516936e`).
 
 Os workflows confirmam compilação assembleDebug, não uso real ou paridade.
 
@@ -27,7 +27,7 @@ Os workflows confirmam compilação assembleDebug, não uso real ou paridade.
 - Assistente: anexos/contexto visual, datas de última atividade, limpar todas as conversas, áudio real, TTS/consentimento/velocidade e exportação completa.
 - Definições: localização integral e RTL, temas/alto contraste, tamanho da fonte, idioma da interface/voz, vibração, cache, modelo automático, limites e reposição seletiva.
 - Filtragem de modelos compatíveis com visão, cache, cancelamento, progresso, streaming e retry/backoff.
-- Exportação CSV para arquivo via seletor Android, testes reais de partilha, câmara e ditado no telemóvel.
+- Testes reais de gravação CSV, partilha, câmara e ditado no telemóvel; verificar também o desempenho da exportação em históricos extensos.
 - Sem auditoria TalkBack ou revisão funcional integral linha a linha. Não declarar paridade completa nem release.
 
 ## Limites
