@@ -13,7 +13,7 @@ Revisão de 27/12/2026: a referência inclui idioma da interface e da voz, fonte
 - Histórico de análises: pesquisa, favoritos, copiar, renomear, apagar individualmente, limpar e partilhar exportações CSV/TXT. CSV pode ser partilhado como texto ou guardado num ficheiro pelo seletor Android; o salvamento ainda não foi testado em dispositivo.
 - Definições incluem chave Mistral, modelos, idioma das respostas (dez opções) e opção persistente de alto contraste para os ecrãs do app; não é localização integral da interface. A aparência dos diálogos do Android não foi alterada. Alto contraste e seleção de idioma/modo precisam de testes no telemóvel e com TalkBack.
 
-## Builds dedicados aprovados
+## Builds dedicados aprovados — 27/12/2026: preferência persistente de idioma de voz, ditado na Galeria e Assistente encaminhado ao rascunho correto sem envio automático. Build dedicado 52079026713 aprovado (assembleDebug); testes reais e TalkBack pendentes. — 27/12/2026: preferência persistente de idioma de voz, ditado na Galeria e Assistente encaminhado ao rascunho correto sem envio automático. Build dedicado 52079026713 aprovado (assembleDebug); testes reais e TalkBack pendentes. — 27/12/2026: preferência persistente de idioma de voz, ditado na Galeria e Assistente encaminhado ao rascunho correto sem envio automático. Build dedicado 52079026713 aprovado (assembleDebug); testes reais e TalkBack pendentes.
 - `52018482713` — título ativo, ditado, prompts de modo, limite de comparação e intents de imagem (`c0c1adf`).
 - `52019308059` — contexto de chat até 20 mensagens e aviso de envio à Mistral (`dae445a`).
 - `52019825607` — título novo baseado na primeira mensagem (`d24a10f`).
