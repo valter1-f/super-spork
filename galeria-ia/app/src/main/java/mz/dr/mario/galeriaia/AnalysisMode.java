@@ -7,15 +7,16 @@ public final class AnalysisMode {
   public static final String GENERAL = "Descrição geral";
   public static final String OCR = "Ler texto (OCR)";
   public static final String DOCUMENT = "Documento";
+  public static final String DOCUMENT_MULTI = "Documento multipágina";
   public static final String PERSON = "Pessoa";
   public static final String PRODUCT = "Produto ou rótulo";
   public static final String COLORS = "Cores";
   public static final String COMPARISON = "Comparar imagens";
 
-  public static final String[] OPTIONS = { GENERAL, OCR, DOCUMENT, PERSON, PRODUCT, COLORS, COMPARISON };
+  public static final String[] OPTIONS = { GENERAL, OCR, DOCUMENT, DOCUMENT_MULTI, PERSON, PRODUCT, COLORS, COMPARISON };
 
   public static boolean requiresTwoImages(String mode) {
-    return COMPARISON.equals(mode);
+    return COMPARISON.equals(mode) || DOCUMENT_MULTI.equals(mode);
   }
 
   /** Builds a mode-specific instruction while explicitly honoring the user's response language. */
