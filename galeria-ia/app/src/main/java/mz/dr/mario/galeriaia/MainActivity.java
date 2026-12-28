@@ -28,7 +28,7 @@ import android.security.keystore.KeyProperties;
 
 /** Functional native-Java foundation for Galeria com IA. */
 public final class MainActivity extends Activity {
-  private static final String PREF="galeria_native_v1"; private static final int PICK=41,CAMERA=42,VOICE=43,SAVE_CSV=44,SAVE_DESCRIPTION=45,REQUEST_CAMERA_PERMISSION=46;
+  private static final String PREF="galeria_native_v1"; private static final int PICK=41,CAMERA=42,VOICE=43,SAVE_CSV=44,SAVE_DESCRIPTION=45,REQUEST_CAMERA_PERMISSION=46,REQUEST_MICROPHONE_PERMISSION=47;
   private Uri pendingCameraUri; private boolean pendingCameraPrivate=false; private GuidedCameraController guidedCamera; private SurfaceView guidedCameraSurface; private LinearLayout guidedCameraRoot; private TextView guidedCameraStatus; private Button guidedCaptureButton,guidedFlashButton,guidedSwitchButton; private boolean guidedCameraOpen=false,guidedVibrations=false;
   private android.content.SharedPreferences prefs; private final android.os.Handler main=new android.os.Handler(Looper.getMainLooper());
   private LinearLayout root,body,nav; private TextView status,result,modelText; private ImageView preview; private EditText question,chatField,keyField; private Spinner analysisModeSpinner;
