@@ -1,63 +1,13 @@
 <resources>
-    <!-- English translation catalog, intentionally not exposed until full coverage is verified. -->
+    <!-- English UI translation resources. Not user-selectable until full coverage is verified. -->
     <string name="app_name">Ai Gallery</string>
+    <string name="ui_language_portuguese">Português</string>
+    <string name="ui_language_english">English</string>
     <string name="home_title">Choose where to go</string>
-    <string name="tab_home">Home</string>
-    <string name="tab_assistant">Assistant</string>
-    <string name="tab_gallery">Gallery</string>
-    <string name="tab_history">History</string>
-    <string name="tab_settings">Settings</string>
-    <string name="action_back">Back</string>
-    <string name="action_open_gallery">Open gallery</string>
-    <string name="action_open_camera">Open camera</string>
-    <string name="action_select_images">Select images</string>
-    <string name="action_analyze">Analyze</string>
-    <string name="action_send">Send</string>
-    <string name="action_cancel">Cancel</string>
-    <string name="action_confirm">Confirm</string>
-    <string name="action_save">Save</string>
-    <string name="action_delete">Delete</string>
-    <string name="action_rename">Rename</string>
-    <string name="action_copy">Copy</string>
-    <string name="action_share">Share</string>
-    <string name="settings_interface_language">Interface language</string>
-    <string name="settings_response_language">Response language</string>
-    <string name="settings_document_options">Document options</string>
-    <string name="settings_accessibility">Mistral connection and accessibility</string>
-    <string name="settings_theme">Select theme</string>
-    <string name="settings_high_contrast">High contrast</string>
-    <string name="settings_soft_dark">Soft dark</string>
-    <string name="settings_light">Light</string>
-    <string name="settings_font_size">Select text size</string>
-    <string name="settings_screen_reader_announce">Automatically announce descriptions and responses with the screen reader</string>
-    <string name="settings_speech_speed">Select speech rate</string>
-    <string name="settings_image_quality">Select image quality</string>
-    <string name="settings_capture_mode">Select capture mode</string>
-    <string name="settings_auto">Automatic</string>
-    <string name="settings_manual">Manual</string>
-    <string name="camera_document_guidance">Place the sheet on a flat surface. Aim from above and keep all four corners visible.</string>
-    <string name="camera_person_guidance">Center the face in the frame and find good lighting.</string>
-    <string name="camera_no_document">I cannot locate the page yet. Place it flat, use good lighting, and keep all four corners visible.</string>
-    <string name="camera_move_left">Move the phone to the left</string>
-    <string name="camera_move_right">Move the phone to the right</string>
-    <string name="camera_move_up">Move the phone up</string>
-    <string name="camera_move_down">Move the phone down</string>
-    <string name="camera_move_closer">Move the phone a little closer</string>
-    <string name="camera_move_farther">Move the phone a little farther away</string>
-    <string name="camera_ready_auto">Perfect. Please wait…</string>
-    <string name="camera_ready_manual">Perfect. Tap the button to take the photo.</string>
-    <string name="camera_start_error">Could not start the guided camera. Check permission and try again.</string>
-    <string name="camera_capture_error">Could not take the photo. Try again.</string>
-    <string name="camera_permission_error">Camera permission is required to open the guided camera.</string>
-    <string name="empty_gallery">No image selected</string>
-    <string name="empty_chat">There are no messages in this conversation yet.</string>
-    <string name="chat_message_hint">Write a message</string>
-    <string name="description_read">Read description</string>
-    <string name="description_stop_reading">Stop reading</string>
-    <string name="history_title">Chat history</string>
-    <string name="dialog_reset_title">Reset default settings</string>
-    <string name="dialog_reset_message">This resets settings and clears the description cache. The API key, language, conversations, and history are kept. Continue?</string>
-    <string name="status_today_analyses">Analyses completed today: %1$d</string>
-    <string name="status_model_current">Current model: %1$s</string>
+    <string name="tab_home">Home</string><string name="tab_assistant">Assistant</string><string name="tab_gallery">Gallery</string><string name="tab_history">History</string><string name="tab_settings">Settings</string>
+    <string name="action_back">Back</string><string name="action_open_gallery">Open gallery</string><string name="action_open_camera">Open camera</string><string name="action_select_images">Select images</string><string name="action_analyze">Analyze</string><string name="action_send">Send</string><string name="action_cancel">Cancel</string><string name="action_confirm">Confirm</string><string name="action_save">Save</string><string name="action_delete">Delete</string><string name="action_rename">Rename</string><string name="action_copy">Copy</string><string name="action_share">Share</string>
+    <string name="settings_interface_language">Interface language</string><string name="settings_response_language">Response language</string><string name="settings_document_options">Document options</string><string name="settings_accessibility">Mistral connection and accessibility</string><string name="settings_theme">Select theme</string><string name="settings_high_contrast">High contrast</string><string name="settings_soft_dark">Soft dark</string><string name="settings_light">Light</string><string name="settings_font_size">Select text size</string><string name="settings_screen_reader_announce">Automatically announce descriptions and responses with the screen reader</string><string name="settings_speech_speed">Select speech rate</string><string name="settings_image_quality">Select image quality</string><string name="settings_capture_mode">Select capture mode</string><string name="settings_auto">Automatic</string><string name="settings_manual">Manual</string>
+    <string name="camera_document_guidance">Place the sheet on a flat surface. Aim from above, keep all four corners visible and move the phone slowly until the whole page is in view.</string><string name="camera_person_guidance">Center the face in the frame, keep the whole face visible and find good lighting.</string><string name="camera_no_document">I cannot locate the page yet. Place it flat, use good lighting and keep all four corners visible.</string><string name="camera_move_left">Move the phone to the left</string><string name="camera_move_right">Move the phone to the right</string><string name="camera_move_up">Move the phone up</string><string name="camera_move_down">Move the phone down</string><string name="camera_move_closer">Move the phone a little closer</string><string name="camera_move_farther">Move the phone a little farther away</string><string name="camera_ready_auto">Perfect. Please wait…</string><string name="camera_ready_manual">Perfect. Tap the button to take the photo.</string><string name="camera_start_error">Could not start the guided camera. Check permission and try again.</string><string name="camera_capture_error">Could not take the photo. Try again.</string><string name="camera_permission_error">Camera permission is required to open the guided camera.</string>
+    <string name="empty_gallery">No image selected</string><string name="empty_chat">There are no messages in this conversation yet.</string><string name="chat_message_hint">Write a message</string><string name="description_read">Read description</string><string name="description_stop_reading">Stop reading</string><string name="history_title">Chat history</string><string name="dialog_reset_title">Reset default settings</string><string name="dialog_reset_message">This resets settings and clears the description cache. The API key, language, conversations, and history are kept. Continue?</string><string name="status_today_analyses">Analyses completed today: %1$d</string><string name="status_model_current">Current model: %1$s</string>
     <plurals name="status_image_count"><item quantity="one">%1$d image selected</item><item quantity="other">%1$d images selected</item></plurals>
 </resources>
