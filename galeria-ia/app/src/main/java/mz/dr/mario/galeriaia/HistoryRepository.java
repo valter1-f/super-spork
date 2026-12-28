@@ -27,13 +27,14 @@ final class HistoryRepository {
     private final SharedPreferences prefs;
 
     static final class Entry {
-        final String id, text, model, imageRef, dateText, title;
+        final String id, text, model, imageRef, dateText, title, imageUri;
         final long createdAt;
         final boolean favorite;
         Entry(String id, String text, String model, long createdAt, String imageRef, String dateText, boolean favorite) { this(id,text,model,createdAt,imageRef,dateText,favorite,""); }
-        Entry(String id, String text, String model, long createdAt, String imageRef, String dateText, boolean favorite,String title) {
+        Entry(String id, String text, String model, long createdAt, String imageRef, String dateText, boolean favorite,String title) { this(id,text,model,createdAt,imageRef,dateText,favorite,title,""); }
+        Entry(String id, String text, String model, long createdAt, String imageRef, String dateText, boolean favorite,String title,String imageUri) {
             this.id=id; this.text=text; this.model=model; this.createdAt=createdAt;
-            this.imageRef=imageRef==null?"":imageRef; this.dateText=dateText==null?"":dateText; this.favorite=favorite;this.title=title==null?"":title;
+            this.imageRef=imageRef==null?"":imageRef; this.dateText=dateText==null?"":dateText; this.favorite=favorite;this.title=title==null?"":title;this.imageUri=imageUri==null?"":imageUri;
         }
         String dateLabel() {
             if(!dateText.isEmpty()) return dateText;
@@ -52,7 +53,7 @@ final class HistoryRepository {
                 JSONObject o=a.optJSONObject(i); if(o==null) continue;
                 String id=o.optString("id",""); if(id.isEmpty()) continue;
                 long created=o.optLong("createdAt",o.optLong("date",0));
-                out.add(new Entry(id,o.optString("text",o.optString("content","")),o.optString("model",""),created,o.optString("imageRef",o.optString("imageUri","")),o.optString("dateText",""),o.optBoolean("favorite",false),o.optString("title","")));
+                out.add(new Entry(id,o.optString("text",o.optString("content","")),o.optString("model",""),created,o.optString("imageRef",o.optString("imageUri","")),o.optString("dateText",""),o.optBoolean("favorite",false),o.optString("title",""),o.optString("originalImageUri",o.optString("imageUri",""))));
             }
         } catch(JSONException ignored) { }
         return out;
@@ -66,7 +67,7 @@ final class HistoryRepository {
         catch(Exception e) { prefs.edit().putBoolean("reference_history_migrated_v1",true).apply(); return; }
         if(raw.length()==0) { prefs.edit().putBoolean("reference_history_migrated_v1",true).apply(); return; }
         ArrayList<Entry> rows=new ArrayList<>();
-        try { JSONArray existing=new JSONArray(prefs.getString(ITEMS,"[]")); for(int i=0;i<existing.length();i++){JSONObject o=existing.optJSONObject(i);if(o!=null){long c=o.optLong("createdAt",0);rows.add(new Entry(o.optString("id","legacy-"+i),o.optString("text",""),o.optString("model",""),c,o.optString("imageRef",o.optString("imageUri","")),o.optString("dateText",""),o.optBoolean("favorite",false),o.optString("title","")));}} } catch(Exception ignored) { }
+        try { JSONArray existing=new JSONArray(prefs.getString(ITEMS,"[]")); for(int i=0;i<existing.length();i++){JSONObject o=existing.optJSONObject(i);if(o!=null){long c=o.optLong("createdAt",0);rows.add(new Entry(o.optString("id","legacy-"+i),o.optString("text",""),o.optString("model",""),c,o.optString("imageRef",o.optString("imageUri","")),o.optString("dateText",""),o.optBoolean("favorite",false),o.optString("title",""),o.optString("originalImageUri",o.optString("imageUri",""))));}} } catch(Exception ignored) { }
         for(int i=raw.length()-1;i>=0;i--) {
             JSONObject o=raw.optJSONObject(i);if(o==null)continue;
             String text=o.optString("text",""); if(text.isEmpty())continue;
@@ -74,7 +75,7 @@ final class HistoryRepository {
             String imageRef=o.optString("imageUri","");if(imageRef.isEmpty())imageRef=o.optString("image","");
             if(!imageRef.isEmpty()){String archived=preserveImage(imageRef,time);if(archived.isEmpty()||archived.equals(imageRef)){String fallback=o.optString("image","");if(!fallback.isEmpty()&&!fallback.equals(imageRef))archived=preserveImage(fallback,time);}if(archived!=null&&!archived.isEmpty())imageRef=archived;if(imageRef.startsWith("data:image/"))imageRef="";}
             boolean exists=false;for(Entry e:rows)if(e.id.equals(id)){exists=true;break;}
-            if(!exists)rows.add(new Entry(id,text,o.optString("model",""),time,imageRef,date,o.optBoolean("favorite",false)));
+            if(!exists)rows.add(new Entry(id,text,o.optString("model",""),time,imageRef,date,o.optBoolean("favorite",false),"",o.optString("imageUri","")));
         }
         Collections.sort(rows,(left,right)->Long.compare(right.createdAt,left.createdAt));
         save(rows);prefs.edit().putBoolean("reference_history_migrated_v1",true).apply();
@@ -87,7 +88,7 @@ final class HistoryRepository {
     }
     synchronized void add(String text,String model,String imageRef) {
         ArrayList<Entry> rows=all();long now=System.currentTimeMillis();String savedImage=preserveImage(imageRef,now);
-        rows.add(0,new Entry("native-"+now+"-"+java.util.UUID.randomUUID(),text,model,now,savedImage,"",false));
+        rows.add(0,new Entry("native-"+now+"-"+java.util.UUID.randomUUID(),text,model,now,savedImage,"",false,"",imageRef));
         if(rows.size()>MAX_ITEMS && rows.size()<=MAX_ITEMS+1){Entry removed=rows.remove(rows.size()-1);deletePrivateImage(removed.imageRef);}save(rows);
     }
     private String preserveImage(String imageRef,long stamp) {
@@ -116,7 +117,7 @@ final class HistoryRepository {
         for(Entry e:all())if((!favoritesOnly||e.favorite)&&(q.isEmpty()||(e.text+" "+e.model+" "+e.dateLabel()).toLowerCase(Locale.ROOT).contains(q)))out.add(e);
         return out;
     }
-    synchronized void setFavorite(String id, boolean value) { ArrayList<Entry> rows=all(),changed=new ArrayList<>();for(Entry e:rows)changed.add(e.id.equals(id)?new Entry(e.id,e.text,e.model,e.createdAt,e.imageRef,e.dateText,value,e.title):e);save(changed); }
+    synchronized void setFavorite(String id, boolean value) { ArrayList<Entry> rows=all(),changed=new ArrayList<>();for(Entry e:rows)changed.add(e.id.equals(id)?new Entry(e.id,e.text,e.model,e.createdAt,e.imageRef,e.dateText,value,e.title,e.imageUri):e);save(changed); }
     synchronized void delete(String id) { ArrayList<Entry> kept=new ArrayList<>();for(Entry e:all()){if(!e.id.equals(id))kept.add(e);else deletePrivateImage(e.imageRef);}save(kept); }
     synchronized void clear() { for(Entry e:all())deletePrivateImage(e.imageRef);prefs.edit().remove(ITEMS).apply(); }
     private void deletePrivateImage(String ref){if(ref==null||ref.isEmpty())return;try{File root=new File(context.getFilesDir(),"analysis_history").getCanonicalFile();File f=new File(ref).getCanonicalFile();if(f.getParentFile()!=null&&f.getParentFile().equals(root))f.delete();}catch(Exception ignored){}}
@@ -124,10 +125,10 @@ final class HistoryRepository {
     synchronized String exportCsv(String dateHeading,String modelHeading,String answerHeading) { StringBuilder b=new StringBuilder("\uFEFF").append(cell(dateHeading)).append(',').append(cell(modelHeading)).append(',').append(cell(answerHeading));for(Entry e:all())b.append("\r\n").append(cell(e.dateLabel())).append(',').append(cell(e.model)).append(',').append(cell(e.text));return b.toString(); }
     private String cell(String v) { return "\""+(v==null?"":v).replace("\"","\"\"")+"\""; }
     private boolean contains(ArrayList<Entry> rows,String id){for(Entry entry:rows)if(entry.id.equals(id))return true;return false;}
-    private ArrayList<Entry> allWithoutMigration(){ArrayList<Entry> out=new ArrayList<>();try{JSONArray a=new JSONArray(prefs.getString(ITEMS,"[]"));for(int i=0;i<a.length();i++){JSONObject o=a.optJSONObject(i);if(o!=null)out.add(new Entry(o.optString("id",""),o.optString("text",""),o.optString("model",""),o.optLong("createdAt",0),o.optString("imageRef",o.optString("imageUri","")),o.optString("dateText",""),o.optBoolean("favorite",false),o.optString("title","")));}}catch(Exception ignored){}return out;}
+    private ArrayList<Entry> allWithoutMigration(){ArrayList<Entry> out=new ArrayList<>();try{JSONArray a=new JSONArray(prefs.getString(ITEMS,"[]"));for(int i=0;i<a.length();i++){JSONObject o=a.optJSONObject(i);if(o!=null)out.add(new Entry(o.optString("id",""),o.optString("text",""),o.optString("model",""),o.optLong("createdAt",0),o.optString("imageRef",o.optString("imageUri","")),o.optString("dateText",""),o.optBoolean("favorite",false),o.optString("title",""),o.optString("originalImageUri",o.optString("imageUri",""))));}}catch(Exception ignored){}return out;}
     private void save(ArrayList<Entry> rows) {
         JSONArray a=new JSONArray();
-        try { for(Entry e:rows) a.put(new JSONObject().put("id",e.id).put("text",e.text).put("model",e.model).put("createdAt",e.createdAt).put("imageRef",e.imageRef).put("dateText",e.dateText).put("favorite",e.favorite).put("title",e.title)); }
+        try { for(Entry e:rows) a.put(new JSONObject().put("id",e.id).put("text",e.text).put("model",e.model).put("createdAt",e.createdAt).put("imageRef",e.imageRef).put("dateText",e.dateText).put("favorite",e.favorite).put("title",e.title).put("originalImageUri",e.imageUri)); }
         catch(JSONException impossible) { throw new IllegalStateException(impossible); }
         prefs.edit().putString(ITEMS,a.toString()).apply();
     }
