@@ -3,64 +3,64 @@
     <string name="app_name">Ai Gallery</string>
     <string name="ui_language_portuguese" formatted="false">Português</string>
     <string name="ui_language_english" formatted="false">English</string>
-    <string name="home_title">Choose where to go</string>
-    <string name="tab_home">Home</string>
-    <string name="tab_assistant">Assistant</string>
-    <string name="tab_gallery">Gallery</string>
-    <string name="tab_history">History</string>
-    <string name="tab_settings">Settings</string>
-    <string name="action_back">Back</string>
-    <string name="action_open_gallery">Open gallery</string>
-    <string name="action_open_camera">Open camera</string>
-    <string name="action_select_images">Select images</string>
-    <string name="action_analyze">Analyze</string>
-    <string name="action_send">Send</string>
-    <string name="action_cancel">Cancel</string>
-    <string name="action_confirm">Confirm</string>
-    <string name="action_save">Save</string>
-    <string name="action_delete">Delete</string>
-    <string name="action_rename">Rename</string>
-    <string name="action_copy">Copy</string>
-    <string name="action_share">Share</string>
-    <string name="settings_interface_language">Interface language</string>
-    <string name="settings_response_language">Response language</string>
-    <string name="settings_document_options">Document options</string>
-    <string name="settings_accessibility">Mistral connection and accessibility</string>
-    <string name="settings_theme">Select theme</string>
-    <string name="settings_high_contrast">High contrast</string>
-    <string name="settings_soft_dark">Soft dark</string>
-    <string name="settings_light">Light</string>
-    <string name="settings_font_size">Select text size</string>
-    <string name="settings_screen_reader_announce">Automatically announce descriptions and responses with the screen reader</string>
-    <string name="settings_speech_speed">Select speech rate</string>
-    <string name="settings_image_quality">Select image quality</string>
-    <string name="settings_capture_mode">Select capture mode</string>
-    <string name="settings_auto">Automatic</string>
+    <string name="home_title">Escolha para onde ir</string>
+    <string name="tab_home">Início</string>
+    <string name="tab_assistant">Assistente</string>
+    <string name="tab_gallery">Galeria</string>
+    <string name="tab_history">Histórico</string>
+    <string name="tab_settings">Definições</string>
+    <string name="action_back">Voltar</string>
+    <string name="action_open_gallery">Abrir galeria</string>
+    <string name="action_open_camera">Abrir câmara</string>
+    <string name="action_select_images">Selecionar imagens</string>
+    <string name="action_analyze">Analisar</string>
+    <string name="action_send">Enviar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_confirm">Confirmar</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_delete">Apagar</string>
+    <string name="action_rename">Renomear</string>
+    <string name="action_copy">Copiar</string>
+    <string name="action_share">Partilhar</string>
+    <string name="settings_interface_language">Idioma da interface</string>
+    <string name="settings_response_language">Idioma das respostas</string>
+    <string name="settings_document_options">Opções de documento</string>
+    <string name="settings_accessibility">Ligação Mistral e acessibilidade</string>
+    <string name="settings_theme">Selecionar tema</string>
+    <string name="settings_high_contrast">Alto contraste</string>
+    <string name="settings_soft_dark">Escuro suave</string>
+    <string name="settings_light">Claro</string>
+    <string name="settings_font_size">Selecionar tamanho do texto</string>
+    <string name="settings_screen_reader_announce">Anunciar automaticamente descrições e respostas com o leitor de ecrã</string>
+    <string name="settings_speech_speed">Selecionar velocidade da leitura</string>
+    <string name="settings_image_quality">Selecionar qualidade da imagem</string>
+    <string name="settings_capture_mode">Selecionar modo de captura</string>
+    <string name="settings_auto">Automático</string>
     <string name="settings_manual">Manual</string>
     <string name="camera_document_guidance">Place the sheet on a flat surface. Aim from above and keep all four corners visible.</string>
     <string name="camera_person_guidance">Center the face in the frame and find good lighting.</string>
     <string name="camera_no_document">I cannot locate the page yet. Place it flat, use good lighting, and keep all four corners visible.</string>
-    <string name="camera_move_left">Move the phone to the left</string>
-    <string name="camera_move_right">Move the phone to the right</string>
-    <string name="camera_move_up">Move the phone up</string>
-    <string name="camera_move_down">Move the phone down</string>
-    <string name="camera_move_closer">Move the phone a little closer</string>
-    <string name="camera_move_farther">Move the phone a little farther away</string>
-    <string name="camera_ready_auto">Perfect. Please wait…</string>
-    <string name="camera_ready_manual">Perfect. Tap the button to take the photo.</string>
-    <string name="camera_start_error">Could not start the guided camera. Check permission and try again.</string>
-    <string name="camera_capture_error">Could not take the photo. Try again.</string>
-    <string name="camera_permission_error">Camera permission is required to open the guided camera.</string>
-    <string name="empty_gallery">No image selected</string>
-    <string name="empty_chat">There are no messages in this conversation yet.</string>
-    <string name="chat_message_hint">Write a message</string>
-    <string name="description_read">Read description</string>
-    <string name="description_stop_reading">Stop reading</string>
-    <string name="history_title">Chat history</string>
-    <string name="dialog_reset_title">Reset default settings</string>
-    <string name="dialog_reset_message">This resets settings and clears the description cache. The API key, language, conversations, and history are kept. Continue?</string>
-    <string name="status_today_analyses">Analyses completed today: %1$d</string>
-    <string name="status_model_current">Current model: %1$s</string>
+    <string name="camera_move_left">Mova o telefone para a esquerda</string>
+    <string name="camera_move_right">Mova o telefone para a direita</string>
+    <string name="camera_move_up">Mova o telefone para cima</string>
+    <string name="camera_move_down">Mova o telefone para baixo</string>
+    <string name="camera_move_closer">Aproxime um pouco o telefone</string>
+    <string name="camera_move_farther">Afaste um pouco o telefone</string>
+    <string name="camera_ready_auto">Perfeito. Aguarde…</string>
+    <string name="camera_ready_manual">Perfeito. Toque no botão para tirar a foto.</string>
+    <string name="camera_start_error">Não foi possível iniciar a câmara orientadora. Verifique a permissão e tente novamente.</string>
+    <string name="camera_capture_error">Não foi possível tirar a foto. Tente novamente.</string>
+    <string name="camera_permission_error">A permissão da câmara é necessária para abrir a câmara orientadora.</string>
+    <string name="empty_gallery">Nenhuma imagem selecionada</string>
+    <string name="empty_chat">Ainda não há mensagens nesta conversa.</string>
+    <string name="chat_message_hint">Escreva uma mensagem</string>
+    <string name="description_read">Ler descrição</string>
+    <string name="description_stop_reading">Parar leitura</string>
+    <string name="history_title">Histórico de conversas</string>
+    <string name="dialog_reset_title">Repor configurações padrão</string>
+    <string name="dialog_reset_message">Isto repõe as configurações e limpa a cache de descrições. A chave API, o idioma, as conversas e o histórico são mantidos. Continuar?</string>
+    <string name="status_today_analyses">Análises concluídas hoje: %1$d</string>
+    <string name="status_model_current">Modelo atual: %1$s</string>
     <plurals name="status_image_count">
         <item quantity="one">%1$d image selected</item>
         <item quantity="other">%1$d images selected</item>
@@ -507,7 +507,7 @@
     <string name="ui_em_analise_344676d3" formatted="false">Em análise</string>
     <string name="ui_a_preparar_e_enviar_a_mensagem_com_image_6a88690d" formatted="false">A preparar e enviar a mensagem com imagem…</string>
     <string name="ui_a_contar_imagens_deafd086" formatted="false">A contar imagens</string>
-    <string name="ui_image_619fe1ae" formatted="false">"Image "</string>
+    <string name="ui_image_619fe1ae" formatted="false">"Imagem "</string>
     <string name="ui_pagina_94d4fd98" formatted="false">"Página "</string>
     <string name="ui_analisada_a_continuar_234b8bdf" formatted="false">" analisada; a continuar."</string>
     <string name="ui_a_descricao_da_imagem_recebida_37704776" formatted="false">A descrição da imagem recebida.</string>
@@ -519,12 +519,12 @@
     <string name="ui_imagem_ns_incluida_s_na_analise_454c0adc" formatted="false">Imagem(ns) incluída(s) na análise</string>
     <string name="ui_de_600ccd1b" formatted="false">de</string>
     <string name="ui_pre_visualizacao_da_imagem_selecionada_296f5110" formatted="false">Pré-visualização da imagem selecionada</string>
-    <string name="ui_text_only_9ccbd022" formatted="false">Text only</string>
+    <string name="ui_text_only_9ccbd022" formatted="false">Só texto</string>
     <string name="ui_csv_32811883" formatted="false">CSV</string>
     <string name="ui_salvar_93bf2d32" formatted="false">Salvar</string>
-    <string name="ui_image_50e19fda" formatted="false">Image</string>
-    <string name="ui_document_e214b8a2" formatted="false">Document</string>
-    <string name="ui_person_8c41ae88" formatted="false">Person</string>
+    <string name="ui_image_50e19fda" formatted="false">Imagem</string>
+    <string name="ui_document_e214b8a2" formatted="false">Documento</string>
+    <string name="ui_person_8c41ae88" formatted="false">Pessoa</string>
     <string name="ui_english_649df08a" formatted="false">English</string>
     <string name="ui_espanol_2001ca08" formatted="false">Español</string>
     <string name="ui_francais_francais_35662b4c" formatted="false">Français — Français</string>
@@ -600,4 +600,8 @@
     <string name="ui_review_image_only_question">O que aparece nesta imagem?</string>
     <string name="ui_review_vision_http_error">A Mistral devolveu HTTP %1$d. Confira a ligação e o modelo antes de tentar novamente.</string>
     <string name="ui_review_page_heading">Página %1$d</string>
+    <string name="ui_export_date_time_column">Data e hora</string>
+    <string name="ui_export_ai_model_column">Modelo de IA</string>
+    <string name="ui_export_description_column">Descrição</string>
+    <string name="ui_media_thumbnail_capture_label">Captura em resolução de miniatura</string>
 </resources>
