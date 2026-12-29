@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><string name="camera_status_front">Caméra avant sélectionnée.</string>
+    <string name="camera_status_back">Caméra arrière sélectionnée.</string>
+    <string name="camera_status_flash_on">Flash activé.</string>
+    <string name="camera_status_flash_off">Flash désactivé.</string>
+    <string name="camera_status_flash_unavailable">Flash indisponible avec cette caméra.</string>
+    <string name="camera_status_flash_failed">Impossible de changer le flash.</string>
+    <string name="camera_status_face_detected">Visage repéré. Ajustez le cadrage.</string>
+    <string name="camera_status_document_detected">Feuille repérée. Ajustez le cadrage.</string>
+    <string name="camera_status_face_missing">Je ne repère pas encore le visage. Pointez le téléphone vers vous.</string>
+    <string name="camera_status_document_missing">Je ne repère pas encore la feuille. Posez-la à plat, avec une bonne lumière et les quatre coins visibles.</string>
+    <string name="camera_status_move_left">Décalez légèrement vers la gauche.</string>
+    <string name="camera_status_move_right">Décalez légèrement vers la droite.</string>
+    <string name="camera_status_move_up">Montez légèrement le téléphone.</string>
+    <string name="camera_status_move_down">Baissez légèrement le téléphone.</string>
+    <string name="camera_status_move_near">Rapprochez un peu le téléphone.</string>
+    <string name="camera_status_move_far">Éloignez un peu le téléphone.</string>
+    <string name="camera_status_face_ready_auto">Visage cadré. Photo en cours.</string>
+    <string name="camera_status_face_ready_manual">Visage cadré. Vous pouvez prendre la photo.</string>
+    <string name="camera_status_document_ready_auto">Feuille cadrée. Photo en cours.</string>
+    <string name="camera_status_document_ready_manual">Feuille cadrée. Vous pouvez prendre la photo.</string>
+    <string name="camera_status_person_start">Pointez vers le visage. Je vous guide pour le cadrage.</string>
+    <string name="camera_status_document_start">Pointez vers la feuille. Je vous guide pour le cadrage.</string>
+    <string name="camera_status_face_detection_unavailable">La détection des visages est indisponible. Vous pouvez cadrer et prendre la photo manuellement.</string>
+</resources>
