@@ -211,7 +211,7 @@ public final class MainActivity extends Activity {
       body.addView(row,new LinearLayout.LayoutParams(-1,-2));
     }
     if(pendingChatRetryIndex()>=0&&!busy)button(body,R.string.ui_tentar_enviar_novamente_d077005c,()->retryLastChatMessage());
-    if(pendingChatImage!=null){addChatImageThumbnail(body,pendingChatImage.toString(),"Pré-visualização da imagem a anexar");button(body,R.string.ui_recortar_imagem_antes_de_enviar_5a8f9949,()->cropChatImageDialog());button(body,R.string.ui_remover_imagem_anexada_201b1be8,()->{pendingChatImage=null;pendingChatImageContext="";render("chat");say(R.string.ui_imagem_removida_da_mensagem_0b242b60);});}
+    if(pendingChatImage!=null){addChatImageThumbnail(body,pendingChatImage.toString(),tr(R.string.ui_pre_visualizacao_da_imagem_a_anexar_b417f710));button(body,R.string.ui_recortar_imagem_antes_de_enviar_5a8f9949,()->cropChatImageDialog());button(body,R.string.ui_remover_imagem_anexada_201b1be8,()->{pendingChatImage=null;pendingChatImageContext="";render("chat");say(R.string.ui_imagem_removida_da_mensagem_0b242b60);});}
     LinearLayout attachRow=new LinearLayout(this);attachRow.setOrientation(LinearLayout.HORIZONTAL);Button attach=new Button(this);attach.setText(tr(R.string.ui_anexar_imagem_04a51ad1));attach.setAllCaps(false);attach.setContentDescription(tr(R.string.ui_escolher_uma_imagem_para_perguntar_ao_as_8c3d93e8));attach.setOnClickListener(v->pickChatImage());attachRow.addView(attach,new LinearLayout.LayoutParams(0,-2,1));body.addView(attachRow);
   }
   private void refreshChatSendButton(){if(chatSendButton!=null&&chatSendButton.isAttachedToWindow())chatSendButton.setEnabled(true);}
