@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><string name="camera_status_front">Front camera selected.</string>
+    <string name="camera_status_back">Rear camera selected.</string>
+    <string name="camera_status_flash_on">Flash on.</string>
+    <string name="camera_status_flash_off">Flash off.</string>
+    <string name="camera_status_flash_unavailable">Flash is unavailable for this camera.</string>
+    <string name="camera_status_flash_failed">Could not change the flash.</string>
+    <string name="camera_status_face_detected">Face found. Adjust the framing.</string>
+    <string name="camera_status_document_detected">Page found. Adjust the framing.</string>
+    <string name="camera_status_face_missing">I cannot find the face yet. Point the phone toward yourself.</string>
+    <string name="camera_status_document_missing">I cannot find the page yet. Lay it flat, use good light, and keep all four corners visible.</string>
+    <string name="camera_status_move_left">Move slightly left.</string>
+    <string name="camera_status_move_right">Move slightly right.</string>
+    <string name="camera_status_move_up">Move slightly up.</string>
+    <string name="camera_status_move_down">Move slightly down.</string>
+    <string name="camera_status_move_near">Move the phone a little closer.</string>
+    <string name="camera_status_move_far">Move the phone a little farther away.</string>
+    <string name="camera_status_face_ready_auto">Face framed. Taking the photo.</string>
+    <string name="camera_status_face_ready_manual">Face framed. You can take the photo.</string>
+    <string name="camera_status_document_ready_auto">Page framed. Taking the photo.</string>
+    <string name="camera_status_document_ready_manual">Page framed. You can take the photo.</string>
+    <string name="camera_status_person_start">Point at the face. I will guide the framing.</string>
+    <string name="camera_status_document_start">Point at the page. I will guide the framing.</string>
+    <string name="camera_status_face_detection_unavailable">Face detection is unavailable. You can frame and take the photo manually.</string>
+
+
+</resources>
