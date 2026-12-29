@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><string name="camera_status_front">Kamera depan dipilih.</string>
+    <string name="camera_status_back">Kamera belakang dipilih.</string>
+    <string name="camera_status_flash_on">Lampu kilat aktif.</string>
+    <string name="camera_status_flash_off">Lampu kilat nonaktif.</string>
+    <string name="camera_status_flash_unavailable">Lampu kilat tidak tersedia untuk kamera ini.</string>
+    <string name="camera_status_flash_failed">Lampu kilat tidak dapat diubah.</string>
+    <string name="camera_status_face_detected">Wajah ditemukan. Atur bingkai.</string>
+    <string name="camera_status_document_detected">Lembar ditemukan. Atur bingkai.</string>
+    <string name="camera_status_face_missing">Wajah belum ditemukan. Arahkan ponsel ke diri Anda.</string>
+    <string name="camera_status_document_missing">Lembar belum ditemukan. Letakkan rata, gunakan cahaya yang baik, dan tampilkan keempat sudutnya.</string>
+    <string name="camera_status_move_left">Geser sedikit ke kiri.</string>
+    <string name="camera_status_move_right">Geser sedikit ke kanan.</string>
+    <string name="camera_status_move_up">Angkat sedikit ponsel.</string>
+    <string name="camera_status_move_down">Turunkan sedikit ponsel.</string>
+    <string name="camera_status_move_near">Dekatkan sedikit ponsel.</string>
+    <string name="camera_status_move_far">Jauhkan sedikit ponsel.</string>
+    <string name="camera_status_face_ready_auto">Wajah sudah dalam bingkai. Foto sedang diambil.</string>
+    <string name="camera_status_face_ready_manual">Wajah sudah dalam bingkai. Anda bisa mengambil foto.</string>
+    <string name="camera_status_document_ready_auto">Lembar sudah dalam bingkai. Foto sedang diambil.</string>
+    <string name="camera_status_document_ready_manual">Lembar sudah dalam bingkai. Anda bisa mengambil foto.</string>
+    <string name="camera_status_person_start">Arahkan ke wajah. Saya akan memandu bingkainya.</string>
+    <string name="camera_status_document_start">Arahkan ke lembar. Saya akan memandu bingkainya.</string>
+    <string name="camera_status_face_detection_unavailable">Deteksi wajah tidak tersedia. Anda dapat mengatur bingkai dan mengambil foto secara manual.</string>
+</resources>
