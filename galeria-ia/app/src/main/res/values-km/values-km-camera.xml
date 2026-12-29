@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><string name="camera_status_front">បានជ្រើសកាមេរ៉ាមុខ។</string>
+    <string name="camera_status_back">បានជ្រើសកាមេរ៉ាក្រោយ។</string>
+    <string name="camera_status_flash_on">បើកភ្លើងកាមេរ៉ា។</string>
+    <string name="camera_status_flash_off">បិទភ្លើងកាមេរ៉ា។</string>
+    <string name="camera_status_flash_unavailable">មិនមានភ្លើងកាមេរ៉ាសម្រាប់កាមេរ៉ានេះទេ។</string>
+    <string name="camera_status_flash_failed">មិនអាចប្តូរស្ថានភាពភ្លើងកាមេរ៉ាបានទេ។</string>
+    <string name="camera_status_face_detected">រកឃើញមុខហើយ។ សូមកែសម្រួលស៊ុម។</string>
+    <string name="camera_status_document_detected">រកឃើញក្រដាសហើយ។ សូមកែសម្រួលស៊ុម។</string>
+    <string name="camera_status_face_missing">មិនទាន់រកឃើញមុខទេ។ សូមបែរទូរស័ព្ទមករកអ្នក។</string>
+    <string name="camera_status_document_missing">មិនទាន់រកឃើញក្រដាសទេ។ ដាក់វាឱ្យរាបស្មើ មានពន្លឺល្អ និងបង្ហាញជ្រុងទាំងបួន។</string>
+    <string name="camera_status_move_left">រំកិលទូរស័ព្ទទៅឆ្វេងបន្តិច។</string>
+    <string name="camera_status_move_right">រំកិលទូរស័ព្ទទៅស្តាំបន្តិច។</string>
+    <string name="camera_status_move_up">លើកទូរស័ព្ទឡើងបន្តិច។</string>
+    <string name="camera_status_move_down">បន្ថយទូរស័ព្ទចុះបន្តិច។</string>
+    <string name="camera_status_move_near">យកទូរស័ព្ទឱ្យជិតបន្តិច។</string>
+    <string name="camera_status_move_far">យកទូរស័ព្ទឱ្យឆ្ងាយបន្តិច។</string>
+    <string name="camera_status_face_ready_auto">មុខស្ថិតក្នុងស៊ុមត្រឹមត្រូវហើយ។ កំពុងថតរូប។</string>
+    <string name="camera_status_face_ready_manual">មុខស្ថិតក្នុងស៊ុមត្រឹមត្រូវហើយ។ អ្នកអាចថតរូបបាន។</string>
+    <string name="camera_status_document_ready_auto">ក្រដាសស្ថិតក្នុងស៊ុមត្រឹមត្រូវហើយ។ កំពុងថតរូប។</string>
+    <string name="camera_status_document_ready_manual">ក្រដាសស្ថិតក្នុងស៊ុមត្រឹមត្រូវហើយ។ អ្នកអាចថតរូបបាន។</string>
+    <string name="camera_status_person_start">បែរទូរស័ព្ទទៅរកមុខ។ ខ្ញុំនឹងណែនាំការដាក់ស៊ុម។</string>
+    <string name="camera_status_document_start">បែរទូរស័ព្ទទៅរកក្រដាស។ ខ្ញុំនឹងណែនាំការដាក់ស៊ុម។</string>
+    <string name="camera_status_face_detection_unavailable">មិនមានការសម្គាល់មុខទេ។ អ្នកអាចដាក់ស៊ុម ហើយថតរូបដោយដៃបាន។</string>
+</resources>
