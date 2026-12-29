@@ -541,4 +541,9 @@
     <string name="ui_nederlands_nederlands_af4cce91" formatted="false">Nederlands — Nederlands</string>
     <string name="ui_polski_polski_729ac748" formatted="false">Polski — Polski</string>
     <string name="ui_cores_8c42d3b1" formatted="false">Cores</string>
+    <string name="ui_translation_progress_dynamic">A traduzir a descrição para %1$s…</string>
+    <string name="ui_translation_complete_dynamic">Tradução para %1$s concluída.</string>
+    <string name="ui_translation_failed_dynamic">Não foi possível traduzir para %1$s.</string>
+    <string name="ui_wait_seconds_dynamic">A Mistral limitou os pedidos. Aguarda %1$d segundos e tenta novamente.</string>
+    <string name="ui_page_progress_dynamic">Página %1$d de %2$d analisada; a continuar.</string>
 </resources>
