@@ -546,4 +546,22 @@
     <string name="ui_translation_failed_dynamic">Could not translate into %1$s.</string>
     <string name="ui_wait_seconds_dynamic">Mistral rate-limited requests. Wait %1$d seconds and try again.</string>
     <string name="ui_page_progress_dynamic">Page %1$d of %2$d analyzed; continuing.</string>
+    <string name="ui_notice_analysis_continues" formatted="false">The analysis will continue.</string>
+    <string name="ui_notice_favorite_added" formatted="false">Added to favorites.</string>
+    <string name="ui_notice_favorite_removed" formatted="false">Removed from favorites.</string>
+    <string name="ui_accessibility_stop_dictation" formatted="false">Stop voice dictation</string>
+    <string name="ui_chat_interrupted_empty" formatted="false">Response interrupted before any text was received.</string>
+    <string name="ui_chat_interrupted_partial" formatted="false">Response interrupted; partial text saved.</string>
+    <string name="ui_chat_speaker_user" formatted="false">You</string>
+    <string name="ui_camera_saved_preview_only" formatted="false">Photo captured and saved; some camera apps may provide only a thumbnail.</string>
+    <string name="ui_camera_photo_saved" formatted="false">Photo saved.</string>
+    <string name="ui_camera_photo_not_saved" formatted="false">Could not save the photo.</string>
+    <string name="ui_camera_photo_captured" formatted="false">Photo captured.</string>
+    <string name="ui_camera_flash_on" formatted="false">Flash on</string>
+    <string name="ui_camera_flash_off" formatted="false">Flash off</string>
+    <string name="ui_translation_heading">%1$s · Translation complete.</string>
+    <string name="ui_previewed_image_description">%1$s, currently previewed.</string>
+    <string name="ui_editing_options_image_preview">Editing options apply to image %1$d, currently previewed.</string>
+    <string name="ui_camera_guided_saved">Photo captured and saved.</string>
+    <string name="ui_camera_guided_not_saved">Photo captured. It was not saved to the gallery on this Android version.</string>
 </resources>
