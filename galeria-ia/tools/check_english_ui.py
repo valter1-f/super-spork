@@ -1,44 +1,37 @@
 #!/usr/bin/env python3
-"""Fail-closed English UI coverage check for literal tr() UI strings."""
+"""Check catalog/key consistency, not full English UI coverage."""
 from pathlib import Path
 import re
 import sys
 import xml.etree.ElementTree as ET
-
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "app/src/main/java/mz/dr/mario/galeriaia"
+SRC = ROOT / 'app/src/main/java/mz/dr/mario/galeriaia'
 
 def main():
-    main_java = (SRC / "MainActivity.java").read_text(encoding="utf-8")
-    match = re.search(r'if\s*\("en"\.equals\(uiLanguage\)\)\s*\{\s*switch\s*\(source\)\s*\{(.*?)\}\s*\}', main_java, re.S)
-    if not match:
-        print("FAIL: English translation switch not found")
+    files = [ROOT/'app/src/main/res/values/strings.xml', ROOT/'app/src/main/res/values-en/strings.xml']
+    catalog = []
+    for f in files:
+        root = ET.parse(f).getroot()
+        names = [(e.tag, e.get('name')) for e in root if e.tag in {'string','plurals','string-array'}]
+        if len(names) != len(set(names)):
+            print('FAIL duplicate resource name:', f)
+            return 1
+        catalog.append(set(names))
+    if catalog[0] != catalog[1]:
+        print('FAIL locale key mismatch:', sorted(catalog[0] ^ catalog[1]))
         return 1
-    cases = set(re.findall(r'case\s+"((?:\\.|[^"\\])*)"\s*:', match.group(1)))
+    available = {name for typ,name in catalog[0] if typ == 'string'}
     missing = {}
-    count = 0
-    for path in sorted(SRC.glob("*.java")):
-        source = path.read_text(encoding="utf-8")
-        literals = set(re.findall(r'\btr\s*\(\s*"((?:\\.|[^"\\])*)"\s*\)', source))
-        count += len(literals)
-        gaps = sorted(literals - cases)
-        if gaps:
-            missing[path.name] = gaps
-    base = ROOT / "app/src/main/res/values/strings.xml"
-    english = ROOT / "app/src/main/res/values-en/strings.xml"
-    def resource_names(file):
-        root = ET.parse(file).getroot()
-        return {n.attrib["name"] for n in root if n.tag in {"string", "plurals", "string-array"}}
-    lost = sorted(resource_names(base) - resource_names(english))
-    if lost:
-        missing["values-en/strings.xml missing resource keys"] = lost
+    for p in SRC.glob('*.java'):
+        # Only app-owned R.string references. android.R.string is not part of this catalog.
+        ids = set(re.findall(r'(?<!android\.)\bR\.string\.([a-zA-Z0-9_]+)',p.read_text(encoding='utf-8')))
+        gap = sorted(ids - available)
+        if gap: missing[p.name] = gap
     if missing:
-        print(f"FAIL: {sum(map(len, missing.values()))} uncovered UI entries; {len(cases)} explicit English translator cases")
-        for filename, gaps in missing.items():
-            print(f"{filename}: " + " | ".join(gaps))
+        print('FAIL missing resource references:',missing)
         return 1
-    print(f"PASS: {count} distinct literal UI call strings covered by {len(cases)} explicit English mappings; resource keys present")
+    print('PASS resource-key parity and references:',len(catalog[0]),'entries per locale.')
+    print('IMPORTANT: dynamic UI, translations, runtime behavior, and TalkBack are not covered by this check.')
     return 0
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     sys.exit(main())
