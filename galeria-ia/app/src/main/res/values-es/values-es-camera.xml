@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><string name="camera_status_front">Cámara frontal seleccionada.</string>
+    <string name="camera_status_back">Cámara trasera seleccionada.</string>
+    <string name="camera_status_flash_on">Flash activado.</string>
+    <string name="camera_status_flash_off">Flash desactivado.</string>
+    <string name="camera_status_flash_unavailable">El flash no está disponible en esta cámara.</string>
+    <string name="camera_status_flash_failed">No se pudo cambiar el flash.</string>
+    <string name="camera_status_face_detected">Rostro localizado. Ajusta el encuadre.</string>
+    <string name="camera_status_document_detected">Hoja localizada. Ajusta el encuadre.</string>
+    <string name="camera_status_face_missing">Todavía no localizo el rostro. Apunta el teléfono hacia ti.</string>
+    <string name="camera_status_document_missing">Todavía no localizo la hoja. Ponla plana, con buena luz y las cuatro esquinas visibles.</string>
+    <string name="camera_status_move_left">Muévete un poco a la izquierda.</string>
+    <string name="camera_status_move_right">Muévete un poco a la derecha.</string>
+    <string name="camera_status_move_up">Muévete un poco hacia arriba.</string>
+    <string name="camera_status_move_down">Muévete un poco hacia abajo.</string>
+    <string name="camera_status_move_near">Acerca un poco el teléfono.</string>
+    <string name="camera_status_move_far">Aleja un poco el teléfono.</string>
+    <string name="camera_status_face_ready_auto">Rostro encuadrado. Tomando la foto.</string>
+    <string name="camera_status_face_ready_manual">Rostro encuadrado. Ya puedes tomar la foto.</string>
+    <string name="camera_status_document_ready_auto">Hoja encuadrada. Tomando la foto.</string>
+    <string name="camera_status_document_ready_manual">Hoja encuadrada. Ya puedes tomar la foto.</string>
+    <string name="camera_status_person_start">Apunta al rostro. Te guiaré para encuadrarlo.</string>
+    <string name="camera_status_document_start">Apunta a la hoja. Te guiaré para encuadrarla.</string>
+    <string name="camera_status_face_detection_unavailable">La detección de rostros no está disponible. Puedes encuadrar y tomar la foto manualmente.</string>
+</resources>
