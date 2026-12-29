@@ -1,0 +1,609 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Ai Gallery</string>
+    <string name="ui_language_portuguese" formatted="false">Portugis</string>
+    <string name="ui_language_english" formatted="false">Inggris</string>
+    <string name="home_title">Pilih ke mana harus pergi</string>
+    <string name="tab_home">Beranda</string>
+    <string name="tab_assistant">Asisten</string>
+    <string name="tab_gallery">Galeri</string>
+    <string name="tab_history">Riwayat</string>
+    <string name="tab_settings">Pengaturan</string>
+    <string name="action_back">Kembali</string>
+    <string name="action_open_gallery">Buka galeri</string>
+    <string name="action_open_camera">Buka kamera</string>
+    <string name="action_select_images">Pilih gambar</string>
+    <string name="action_analyze">Analisis</string>
+    <string name="action_send">Kirim</string>
+    <string name="action_cancel">Batalkan</string>
+    <string name="action_confirm">Konfirmasikan</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_rename">Ganti nama</string>
+    <string name="action_copy">Salin</string>
+    <string name="action_share">Bagikan</string>
+    <string name="settings_interface_language">Bahasa antarmuka</string>
+    <string name="settings_response_language">Bahasa respons</string>
+    <string name="settings_document_options">Opsi dokumen</string>
+    <string name="settings_accessibility">Koneksi mistral dan aksesibilitas</string>
+    <string name="settings_theme">Pilih tema</string>
+    <string name="settings_high_contrast">Kontras tinggi</string>
+    <string name="settings_soft_dark">Gelap lembut</string>
+    <string name="settings_light">Ringan</string>
+    <string name="settings_font_size">Pilih ukuran teks</string>
+    <string name="settings_screen_reader_announce">Umumkan deskripsi dan tanggapan secara otomatis dengan pembaca layar</string>
+    <string name="settings_speech_speed">Pilih kecepatan bicara</string>
+    <string name="settings_image_quality">Pilih kualitas gambar</string>
+    <string name="settings_capture_mode">Pilih mode pengambilan</string>
+    <string name="settings_auto">Otomatis</string>
+    <string name="settings_manual">petunjuk</string>
+    <string name="camera_document_guidance">Tempatkan lembaran pada permukaan yang rata. Bidik dari atas, jaga agar keempat sudut tetap terlihat dan gerakkan ponsel secara perlahan hingga seluruh halaman terlihat.</string>
+    <string name="camera_person_guidance">Tempatkan wajah di tengah bingkai, jaga agar seluruh wajah tetap terlihat dan cari pencahayaan yang bagus.</string>
+    <string name="camera_no_document">Saya belum dapat menemukan halaman tersebut. Tempatkan secara mendatar, gunakan pencahayaan yang baik dan jaga agar keempat sudut tetap terlihat.</string>
+    <string name="camera_move_left">Pindahkan telepon ke kiri</string>
+    <string name="camera_move_right">Pindahkan telepon ke kanan</string>
+    <string name="camera_move_up">Pindahkan telepon ke atas</string>
+    <string name="camera_move_down">Pindahkan telepon ke bawah</string>
+    <string name="camera_move_closer">Pindahkan telepon sedikit lebih dekat</string>
+    <string name="camera_move_farther">Pindahkan ponsel sedikit lebih jauh</string>
+    <string name="camera_ready_auto">Sempurna. Harap tunggu…</string>
+    <string name="camera_ready_manual">Sempurna. Ketuk tombol untuk mengambil foto.</string>
+    <string name="camera_start_error">Tidak dapat memulai kamera yang dipandu. Periksa izin dan coba lagi.</string>
+    <string name="camera_capture_error">Tidak dapat mengambil foto. Coba lagi.</string>
+    <string name="camera_permission_error">Izin kamera diperlukan untuk membuka kamera yang dipandu.</string>
+    <string name="empty_gallery">Tidak ada gambar yang dipilih</string>
+    <string name="empty_chat">Belum ada pesan dalam percakapan ini.</string>
+    <string name="chat_message_hint">Tulis pesan</string>
+    <string name="description_read">Baca deskripsi</string>
+    <string name="description_stop_reading">Berhenti membaca</string>
+    <string name="history_title">Riwayat obrolan</string>
+    <string name="dialog_reset_title">Atur ulang pengaturan default</string>
+    <string name="dialog_reset_message">Ini mengatur ulang pengaturan dan menghapus cache deskripsi. Kunci API, bahasa, percakapan, dan riwayat disimpan. Melanjutkan?</string>
+    <string name="status_today_analyses">Analisis selesai hari ini: %1$d</string>
+    <string name="status_model_current">Model saat ini: %1$s</string>
+    <plurals name="status_image_count">
+        <item quantity="one">Gambar %1$d dipilih</item>
+        <item quantity="other">Gambar %1$d dipilih</item>
+    </plurals>
+    <string name="ui_ai_gallery_8c9ef166" formatted="false">Ai Gallery</string>
+    <string name="ui_escolhe_onde_queres_entrar_dc143a4a" formatted="false">Pilih ke mana harus pergi</string>
+    <string name="ui_assistente_4bd9b3f3" formatted="false">Asisten</string>
+    <string name="ui_galeria_96dcc168" formatted="false">Galeri</string>
+    <string name="ui_historico_bea29e92" formatted="false">Riwayat</string>
+    <string name="ui_definicoes_f428da23" formatted="false">Pengaturan</string>
+    <string name="ui_inicio_fc2c7400" formatted="false">Beranda</string>
+    <string name="ui_voltar_6da1db5a" formatted="false">Kembali</string>
+    <string name="ui_conversa_com_ia_0ee741b8" formatted="false">obrolan AI</string>
+    <string name="ui_mensagens_d3b297e4" formatted="false">Pesan</string>
+    <string name="ui_ainda_nao_ha_mensagens_nesta_conversa_d7f52441" formatted="false">Belum ada pesan dalam percakapan ini.</string>
+    <string name="ui_escreve_uma_mensagem_a42d56ba" formatted="false">Tulis pesan</string>
+    <string name="ui_enviar_mensagem_87ae45ef" formatted="false">Kirim pesan</string>
+    <string name="ui_enviar_mensagem_ao_assistente_577a650c" formatted="false">Kirim pesan ke Asisten</string>
+    <string name="ui_voltar_ao_inicio_e_escolher_uma_seccao_a5d518bf" formatted="false">Kembali ke rumah dan pilih bagian</string>
+    <string name="ui_voltar_ao_inicio_para_escolher_uma_secca_fafb7a1f" formatted="false">Kembali ke rumah dan pilih bagian</string>
+    <string name="ui_historico_de_conversas_d3ec264a" formatted="false">Riwayat obrolan</string>
+    <string name="ui_iniciar_nova_conversa_17db308f" formatted="false">Mulai obrolan baru</string>
+    <string name="ui_a_sua_galeria_com_inteligencia_71b9ffd9" formatted="false">Galeri cerdas Anda</string>
+    <string name="ui_abrir_galeria_82670a3e" formatted="false">Buka galeri</string>
+    <string name="ui_abrir_camara_10b5631d" formatted="false">Buka kamera</string>
+    <string name="ui_pessoa_7c409fe6" formatted="false">Orang</string>
+    <string name="ui_documento_8ae11c99" formatted="false">Dokumen</string>
+    <string name="ui_orientar_a_camara_para_uma_pessoa_b2ced159" formatted="false">Arahkan kamera ke arah seseorang</string>
+    <string name="ui_orientar_a_camara_para_um_documento_80cb7fcd" formatted="false">Arahkan kamera ke arah dokumen</string>
+    <string name="ui_endireitar_foto_d6216c00" formatted="false">Luruskan foto</string>
+    <string name="ui_descricao_46976859" formatted="false">Deskripsi</string>
+    <string name="ui_descrever_imagem_39c8ae87" formatted="false">Jelaskan gambar</string>
+    <string name="ui_analisar_2fc3aa68" formatted="false">Analisis</string>
+    <string name="ui_selecionar_imagens_fae465fc" formatted="false">Pilih gambar</string>
+    <string name="ui_nenhuma_imagem_selecionada_d8faf1de" formatted="false">Tidak ada gambar yang dipilih</string>
+    <string name="ui_opcoes_da_galeria_b18b892f" formatted="false">Opsi galeri</string>
+    <string name="ui_ligacao_mistral_e_acessibilidade_1fdc90c2" formatted="false">Koneksi mistral dan aksesibilitas</string>
+    <string name="ui_idioma_da_interface_bb397187" formatted="false">Bahasa antarmuka</string>
+    <string name="ui_idioma_das_respostas_0057729d" formatted="false">Bahasa respons</string>
+    <string name="ui_portugues_053aa1d8" formatted="false">Portugis</string>
+    <string name="ui_alto_contraste_aa617875" formatted="false">Kontras tinggi</string>
+    <string name="ui_escuro_suave_41873bdc" formatted="false">Gelap lembut</string>
+    <string name="ui_claro_21f72c3c" formatted="false">Ringan</string>
+    <string name="ui_repor_configuracoes_padrao_63a83969" formatted="false">Reset pengaturan ke default</string>
+    <string name="ui_so_texto_sem_miniaturas_dbcbcaba" formatted="false">Hanya teks, tidak ada thumbnail</string>
+    <string name="ui_mostrar_chave_enquanto_escrevo_91208db9" formatted="false">Tampilkan kunci saat mengetik</string>
+    <string name="ui_guardar_chave_cifrada_3291238f" formatted="false">Simpan kunci terenkripsi</string>
+    <string name="ui_criar_nova_chave_api_3d343efe" formatted="false">Buat kunci API baru</string>
+    <string name="ui_carregar_modelos_da_conta_11c91feb" formatted="false">Muat model akun</string>
+    <string name="ui_modelo_automatico_ce6b1abf" formatted="false">Model otomatis</string>
+    <string name="ui_escolher_automaticamente_um_modelo_com_v_faf3a9f6" formatted="false">Pilih model visi secara otomatis</string>
+    <string name="ui_analises_concluidas_hoje_99c6d2e2" formatted="false">""Analisis selesai hari ini:""</string>
+    <string name="ui_sobre_23930282" formatted="false">Tentang</string>
+    <string name="ui_pequeno_be1abd73" formatted="false">Kecil</string>
+    <string name="ui_normal_45e118d0" formatted="false">Biasa</string>
+    <string name="ui_grande_0b6d3bae" formatted="false">Besar</string>
+    <string name="ui_muito_grande_66bcd6b4" formatted="false">Sangat besar</string>
+    <string name="ui_lenta_208fab55" formatted="false">Lambat</string>
+    <string name="ui_rapida_b9457f41" formatted="false">Cepat</string>
+    <string name="ui_pequena_4f6fe2d4" formatted="false">Pendek</string>
+    <string name="ui_muito_extensa_9ca6e885" formatted="false">Sangat panjang</string>
+    <string name="ui_automatico_c9c992be" formatted="false">Otomatis</string>
+    <string name="ui_manual_4e836fdc" formatted="false">petunjuk</string>
+    <string name="ui_guardar_foto_f68972be" formatted="false">Simpan foto</string>
+    <string name="ui_recortar_imagem_587f1cc7" formatted="false">Pangkas gambar</string>
+    <string name="ui_girar_imagem_90_6f6958d2" formatted="false">Putar gambar 90°</string>
+    <string name="ui_cancelar_c111e0ab" formatted="false">Batalkan</string>
+    <string name="ui_aplicar_recorte_5dd161d3" formatted="false">Terapkan pangkas</string>
+    <string name="ui_mensagem_eaffb630" formatted="false">Pesan</string>
+    <string name="ui_copiar_88541077" formatted="false">Salin</string>
+    <string name="ui_apagar_5733a8c2" formatted="false">Hapus</string>
+    <string name="ui_renomear_5f9fc71a" formatted="false">Ganti nama</string>
+    <string name="ui_guardar_a0b626d6" formatted="false">Simpan</string>
+    <string name="ui_confirmar_81b4b67f" formatted="false">Konfirmasikan</string>
+    <string name="ui_continuar_b8cb6f8b" formatted="false">Lanjutkan</string>
+    <string name="ui_agora_nao_98b02f10" formatted="false">Tidak sekarang</string>
+    <string name="ui_voltar_a_conversa_do_assistente_5df0203a" formatted="false">Kembali ke obrolan Asisten</string>
+    <string name="ui_apagar_todas_as_conversas_9da07f24" formatted="false">Hapus semua obrolan</string>
+    <string name="ui_escolha_o_modelo_mistral_1b922e29" formatted="false">Pilih model Mistral</string>
+    <string name="ui_resposta_recebida_do_assistente_cdcd3459" formatted="false">Tanggapan asisten diterima.</string>
+    <string name="ui_a_enviar_mensagem_ao_assistente_ef2dc6ad" formatted="false">Mengirim pesan ke Asisten…</string>
+    <string name="ui_a_resposta_esta_a_chegar_4ca2929d" formatted="false">Responsnya tiba…</string>
+    <string name="ui_nenhuma_chave_api_guardada_46adaece" formatted="false">Tidak ada kunci API yang disimpan.</string>
+    <string name="ui_uma_chave_api_esta_guardada_neste_dispos_d6b5d77b" formatted="false">Kunci API disimpan di perangkat ini.</string>
+    <string name="ui_selecionar_tema_991f2d61" formatted="false">Pilih tema</string>
+    <string name="ui_selecionar_tamanho_do_texto_9a9a28bb" formatted="false">Pilih ukuran teks</string>
+    <string name="ui_selecionar_velocidade_da_leitura_808377a0" formatted="false">Pilih kecepatan membaca</string>
+    <string name="ui_selecionar_extensao_da_descricao_8ca3fbb7" formatted="false">Pilih panjang deskripsi</string>
+    <string name="ui_selecionar_qualidade_de_imagem_153c296d" formatted="false">Pilih kualitas gambar</string>
+    <string name="ui_selecionar_modo_de_captura_abc9f750" formatted="false">Pilih mode pengambilan</string>
+    <string name="ui_idioma_preferido_para_reconhecimento_de_b00c96eb" formatted="false">Bahasa pilihan untuk pengenalan ucapan</string>
+    <string name="ui_anunciar_automaticamente_descricao_e_res_e30fb5f3" formatted="false">Umumkan deskripsi dan tanggapan secara otomatis dengan pembaca layar</string>
+    <string name="ui_vibracao_ao_concluir_e_ao_enquadrar_c73e5253" formatted="false">Bergetar setelah selesai dan saat membingkai</string>
+    <string name="ui_acesso_ao_microfone_recusado_2c141ee4" formatted="false">Akses mikrofon ditolak</string>
+    <string name="ui_permitir_acesso_ao_microfone_4a847e99" formatted="false">Izinkan akses mikrofon</string>
+    <string name="ui_abrir_definicoes_6a8150f4" formatted="false">Buka pengaturan</string>
+    <string name="ui_descricao_apagada_76b47f0c" formatted="false">Deskripsi dihapus.</string>
+    <string name="ui_historico_apagado_08fe1fe3" formatted="false">Sejarah dihapus.</string>
+    <string name="ui_imagem_anexada_ao_proximo_pedido_15e5e2a6" formatted="false">Gambar terlampir pada permintaan berikutnya.</string>
+    <string name="ui_fotografia_capturada_3dae5c89" formatted="false">Foto diambil.</string>
+    <string name="ui_nao_foi_recebida_nenhuma_imagem_partilha_b96dac05" formatted="false">Tidak ada gambar yang dibagikan yang diterima.</string>
+    <string name="ui_a_camara_nao_devolveu_uma_fotografia_uti_99f9600c" formatted="false">Kamera tidak mengembalikan foto yang dapat digunakan.</string>
+    <string name="ui_mensagem_copiada_f20bd423" formatted="false">Pesan disalin.</string>
+    <string name="ui_mensagem_apagada_da_conversa_4bcda34a" formatted="false">Pesan dihapus dari percakapan.</string>
+    <string name="ui_conversa_apagada_813714f7" formatted="false">Obrolan dihapus.</string>
+    <string name="ui_todas_as_conversas_foram_apagadas_deste_0ee2c896" formatted="false">Semua obrolan telah dihapus dari perangkat ini.</string>
+    <string name="ui_seleciona_um_modelo_mistral_nas_definico_1deea42f" formatted="false">Pilih model Mistral di Pengaturan sebelum mengobrol.</string>
+    <string name="ui_guarda_uma_chave_mistral_nas_definicoes_717bb95f" formatted="false">Simpan kunci Mistral di Pengaturan sebelum mengirim.</string>
+    <string name="ui_escreve_uma_mensagem_ou_anexa_uma_imagem_37cf5228" formatted="false">Tulis pesan atau lampirkan gambar.</string>
+    <string name="ui_a_mensagem_anterior_ainda_esta_a_ser_pro_310895df" formatted="false">Pesan sebelumnya masih diproses.</string>
+    <string name="ui_aguarda_o_fim_do_pedido_antes_de_apagar_6c57976f" formatted="false">Tunggu hingga permintaan selesai sebelum menghapus pesan.</string>
+    <string name="ui_descricao_da_imagem_recebida_30bfd690" formatted="false">Deskripsi gambar diterima.</string>
+    <string name="ui_a_descrever_a_imagem_5986c4c9" formatted="false">Menjelaskan gambar…</string>
+    <string name="ui_analise_cancelada_e16b3578" formatted="false">Analisis dibatalkan.</string>
+    <string name="ui_pessoa_selecionada_838f0230" formatted="false">Orang yang dipilih.</string>
+    <string name="ui_orientacao_para_pessoa_selecionada_c3f320ad" formatted="false">Panduan orang dipilih.</string>
+    <string name="ui_orientacao_para_documento_selecionada_a84be20c" formatted="false">Panduan dokumen dipilih.</string>
+    <string name="ui_a_resposta_do_assistente_esta_a_chegar_32530650" formatted="false">Respons Asisten telah tiba.</string>
+    <string name="ui_anexar_imagem_04a51ad1" formatted="false">Lampirkan gambar</string>
+    <string name="ui_apagar_esta_conversa_c2b9c67b" formatted="false">Hapus percakapan ini?</string>
+    <string name="ui_apagar_esta_descricao_do_historico_b602ec16" formatted="false">Hapus deskripsi ini dari histori?</string>
+    <string name="ui_apagar_esta_mensagem_da_conversa_guardad_d5d675ca" formatted="false">Hapus pesan ini dari percakapan yang disimpan?</string>
+    <string name="ui_apagar_todas_as_conversas_guardadas_do_a_23336703" formatted="false">Hapus semua percakapan Asisten yang disimpan</string>
+    <string name="ui_apagar_todas_as_conversas_e64115ce" formatted="false">Hapus semua percakapan?</string>
+    <string name="ui_apagar_todas_as_descricoes_guardadas_bc4657d6" formatted="false">Hapus semua deskripsi yang disimpan?</string>
+    <string name="ui_cache_de_descricoes_30953153" formatted="false">Cache deskripsi</string>
+    <string name="ui_cancelar_analise_dfba83ba" formatted="false">Batalkan analisis</string>
+    <string name="ui_ditado_por_voz_5d62597c" formatted="false">Dikte suara</string>
+    <string name="ui_escolher_automaticamente_um_modelo_mistr_3003e125" formatted="false">Secara otomatis memilih model visi Mistral</string>
+    <string name="ui_escolher_uma_imagem_para_perguntar_ao_as_8c3d93e8" formatted="false">Pilih gambar untuk ditanyakan kepada Asisten</string>
+    <string name="ui_flash_b6248223" formatted="false">Kilatan</string>
+    <string name="ui_ha_perigo_3b056c67" formatted="false">Apakah ada bahaya?</string>
+    <string name="ui_idioma_de_destino_da_traducao_01866aaa" formatted="false">Bahasa target terjemahan</string>
+    <string name="ui_imagem_analisada_1773a9b0" formatted="false">Gambar dianalisis</string>
+    <string name="ui_incluir_na_analise_057c18d8" formatted="false">Sertakan dalam analisis</string>
+    <string name="ui_indica_a_percentagem_a_remover_de_cada_m_f7fdab81" formatted="false">Masukkan persentase yang akan dihapus dari setiap tepi.</string>
+    <string name="ui_iniciar_ditado_por_voz_para_a_mensagem_a9bd99ad" formatted="false">Mulai dikte suara untuk pesan tersebut</string>
+    <string name="ui_instrucao_opcional_para_analisar_a_image_5b08937f" formatted="false">Instruksi opsional untuk menganalisis gambar</string>
+    <string name="ui_isto_repoe_as_configuracoes_e_limpa_a_ca_ce7af64f" formatted="false">Ini mengatur ulang pengaturan dan menghapus cache deskripsi. Kunci API, bahasa, percakapan, dan riwayat disimpan. Melanjutkan?</string>
+    <string name="ui_ler_descricao_32af7bdd" formatted="false">Baca deskripsi</string>
+    <string name="ui_ligar_ou_desligar_o_flash_da_camara_tras_05effc01" formatted="false">Menghidupkan atau mematikan lampu kilat kamera belakang</string>
+    <string name="ui_mostrar_apenas_favoritos_8d9f1b8a" formatted="false">Tampilkan favorit saja</string>
+    <string name="ui_o_microfone_e_ativado_durante_o_ditado_o_7d7754f5" formatted="false">Mikrofon aktif selama dikte. Layanan suara yang diinstal memproses ucapan dan mungkin mengirim audio melalui internet. Teks ditambahkan ke kolom dan tidak dikirim ke obrolan secara otomatis.</string>
+    <string name="ui_ocr_em_duas_passagens_layout_e_blocos_b02aa9ff" formatted="false">OCR dua jalur (tata letak dan blok)</string>
+    <string name="ui_opcoes_da_analise_570ebef9" formatted="false">Pilihan analisis</string>
+    <string name="ui_para_usar_o_ditado_permite_o_microfone_n_282d5e3a" formatted="false">Untuk menggunakan dikte, izinkan akses mikrofon di Setelan Android. Tanpa izin ini, Anda dapat terus mengetik.</string>
+    <string name="ui_parar_leitura_97f9efe8" formatted="false">Berhenti membaca</string>
+    <string name="ui_pre_processar_documento_antes_do_envio_ba0c91bd" formatted="false">Dokumen praproses sebelum dikirim</string>
+    <string name="ui_pre_visualizacao_da_camara_orientadora_d051b6d8" formatted="false">Pratinjau kamera terpandu</string>
+    <string name="ui_pre_visualizacao_das_imagens_selecionada_98ff3af7" formatted="false">Pratinjau gambar yang dipilih</string>
+    <string name="ui_que_horas_mostra_e462b15c" formatted="false">Jam berapa tayangnya?</string>
+    <string name="ui_recortar_imagem_anexada_cd7d01cf" formatted="false">Pangkas gambar terlampir</string>
+    <string name="ui_remover_4bd4ea83" formatted="false">Hapus</string>
+    <string name="ui_remover_a_chave_api_deste_dispositivo_20d72018" formatted="false">Hapus kunci API dari perangkat ini?</string>
+    <string name="ui_renomear_analise_e284002f" formatted="false">Ganti nama analisis</string>
+    <string name="ui_renomear_conversa_4fd6e230" formatted="false">Ganti nama percakapan</string>
+    <string name="ui_selecionar_modo_de_analise_da_imagem_a4b94122" formatted="false">Pilih mode analisis gambar</string>
+    <string name="ui_so_texto_sem_miniaturas_no_historico_ger_03737f04" formatted="false">Hanya teks, tanpa thumbnail di riwayat Galeri</string>
+    <string name="ui_tem_texto_274c48ec" formatted="false">Apakah itu berisi teks?</string>
+    <string name="ui_tentar_analise_novamente_e73ac32c" formatted="false">Coba analisis lagi</string>
+    <string name="ui_tirar_foto_0f23e2ed" formatted="false">Ambil foto</string>
+    <string name="ui_tirar_foto_manualmente_sem_aguardar_a_ca_57eb5185" formatted="false">Ambil foto secara manual tanpa menunggu pengambilan otomatis</string>
+    <string name="ui_todas_as_conversas_e_mensagens_guardadas_f646c291" formatted="false">Semua percakapan dan pesan yang disimpan di perangkat ini akan dihapus, termasuk teks yang belum terkirim dalam percakapan saat ini. Riwayat analisis tidak akan terpengaruh. Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="ui_trocar_camara_80e12986" formatted="false">Ganti kamera</string>
+    <string name="ui_trocar_entre_camara_traseira_e_camara_fr_a2ed77e3" formatted="false">Beralih antara kamera belakang dan depan</string>
+    <string name="ui_verificar_nitidez_caca9578" formatted="false">Periksa ketajaman</string>
+    <string name="ui_voltar_da_camara_para_a_galeria_9c8ba52f" formatted="false">Kembali dari kamera ke Galeri</string>
+    <string name="ui_text_bd7bf5bc" formatted="false">🎙</string>
+    <string name="ui_text_da39a3ee" formatted="false" />
+    <string name="ui_0_b6589fc6" formatted="false">0</string>
+    <string name="ui_descricao_geral_81e33359" formatted="false">Gambaran umum</string>
+    <string name="ui_ler_texto_ocr_662f0b66" formatted="false">Membaca teks (OCR)</string>
+    <string name="ui_documento_multipagina_195ac687" formatted="false">Dokumen multi-halaman</string>
+    <string name="ui_produto_ou_rotulo_0bfa2481" formatted="false">Produk atau label</string>
+    <string name="ui_comparar_imagens_dabc966e" formatted="false">Bandingkan gambar</string>
+    <string name="ui_a_outra_camara_nao_esta_disponivel_a0cf446c" formatted="false">Kamera lainnya tidak tersedia.</string>
+    <string name="ui_flash_indisponivel_para_esta_camara_92cf4067" formatted="false">Flash tidak tersedia untuk kamera ini.</string>
+    <string name="ui_flash_indisponivel_19aa36c8" formatted="false">Lampu kilat tidak tersedia.</string>
+    <string name="ui_flash_ligado_c9c08a60" formatted="false">Nyalakan</string>
+    <string name="ui_flash_desligado_d5ef87f8" formatted="false">Berkedip</string>
+    <string name="ui_nao_foi_possivel_alterar_o_flash_6f1d99b9" formatted="false">Tidak dapat mengubah flash.</string>
+    <string name="ui_aguarde_a_camara_ficar_pronta_ed9126ed" formatted="false">Tunggu hingga kamera siap.</string>
+    <string name="ui_nao_foi_possivel_iniciar_a_camara_orient_0e514753" formatted="false">Tidak dapat memulai kamera yang dipandu. Periksa izin dan coba lagi.</string>
+    <string name="ui_a_detecao_de_rosto_nao_esta_disponivel_p_f53fb492" formatted="false">Deteksi wajah tidak tersedia. Anda dapat membingkai bidikan dan mengambil foto secara manual.</string>
+    <string name="ui_rosto_nao_detectado_traga_o_telefone_par_51cf20c0" formatted="false">Wajah tidak terdeteksi. Bawa telepon ke depan Anda.</string>
+    <string name="ui_rosto_nao_detectado_c0bb6d67" formatted="false">Wajah tidak terdeteksi</string>
+    <string name="ui_mova_o_telefone_para_a_esquerda_a2cdbf7c" formatted="false">Pindahkan telepon ke kiri</string>
+    <string name="ui_mova_o_telefone_para_a_direita_b54a593f" formatted="false">Pindahkan telepon ke kanan</string>
+    <string name="ui_mova_o_telefone_para_cima_085d5db5" formatted="false">Pindahkan telepon ke atas</string>
+    <string name="ui_mova_o_telefone_para_baixo_563e9c52" formatted="false">Pindahkan telepon ke bawah</string>
+    <string name="ui_aproxime_um_pouco_o_telefone_039bbc0f" formatted="false">Pindahkan telepon sedikit lebih dekat</string>
+    <string name="ui_afaste_um_pouco_o_telefone_717cd335" formatted="false">Pindahkan ponsel sedikit lebih jauh</string>
+    <string name="ui_perfeito_aguarde_477b5052" formatted="false">Sempurna! Harap tunggu…</string>
+    <string name="ui_perfeito_pode_tocar_no_botao_para_tirar_79e323b9" formatted="false">Sempurna! Ketuk tombol untuk mengambil foto.</string>
+    <string name="ui_ainda_nao_localizo_a_folha_coloque_a_pla_6d3a8606" formatted="false">Saya belum dapat menemukan halaman tersebut. Tempatkan secara mendatar, gunakan pencahayaan yang baik dan jaga agar keempat sudut tetap terlihat.</string>
+    <string name="ui_para_enquadrar_a_folha_74851496" formatted="false">""Untuk membingkai halaman:""</string>
+    <string name="ui_pouse_a_folha_numa_superficie_plana_apon_073087f2" formatted="false">Tempatkan lembaran pada permukaan yang rata. Bidik dari atas dan jaga agar keempat sudut tetap terlihat.</string>
+    <string name="ui_centralize_o_rosto_no_enquadramento_e_pr_09aaf6a9" formatted="false">Pusatkan wajah di bingkai dan temukan pencahayaan yang bagus.</string>
+    <string name="ui_nao_foi_possivel_focar_tente_novamente_bc2e6d7c" formatted="false">Tidak bisa fokus. Coba lagi.</string>
+    <string name="ui_nao_foi_possivel_tirar_a_foto_tente_nova_f6588765" formatted="false">Tidak dapat mengambil foto. Coba lagi.</string>
+    <string name="ui_modo_de_analise_a644898c" formatted="false">""Mode analisis:""</string>
+    <string name="ui_opcoes_de_documento_778295f6" formatted="false">Opsi dokumen</string>
+    <string name="ui_tipo_de_documento_ac7906ca" formatted="false">Jenis dokumen</string>
+    <string name="ui_tipo_de_documento_ca668a57" formatted="false">""Jenis dokumen:""</string>
+    <string name="ui_formato_da_resposta_de_documento_0aa9579e" formatted="false">Format respons dokumen</string>
+    <string name="ui_formato_da_resposta_de_documento_6252bb2a" formatted="false">""Format respons dokumen:""</string>
+    <string name="ui_texto_simples_fcce5c3a" formatted="false">Teks biasa</string>
+    <string name="ui_estruturado_6d42d8b0" formatted="false">Terstruktur</string>
+    <string name="ui_csv_para_tabelas_5c0b2c72" formatted="false">CSV untuk tabel</string>
+    <string name="ui_idioma_do_texto_no_documento_ca3df5e7" formatted="false">Bahasa teks dokumen</string>
+    <string name="ui_idioma_do_texto_no_documento_cb539ee3" formatted="false">""Bahasa teks dokumen:""</string>
+    <string name="ui_fatura_a34cd280" formatted="false">Faktur</string>
+    <string name="ui_identificacao_3482b062" formatted="false">Identifikasi</string>
+    <string name="ui_livro_25ce9b13" formatted="false">Buku</string>
+    <string name="ui_formulario_232c0e50" formatted="false">Formulir</string>
+    <string name="ui_manuscrito_efc2c330" formatted="false">Tulisan tangan</string>
+    <string name="ui_tabela_e5601b48" formatted="false">Tabel</string>
+    <string name="ui_carta_c6cc90f5" formatted="false">Surat</string>
+    <string name="ui_qualidade_da_imagem_9fc9737d" formatted="false">Kualitas gambar</string>
+    <string name="ui_modo_de_analise_dc3915f1" formatted="false">Modus analisis</string>
+    <string name="ui_manual_a_app_orienta_o_enquadramento_e_e_a51612fd" formatted="false">Manual: aplikasi memandu pembingkaian dan menunggu Anda mengetuk Ambil foto.</string>
+    <string name="ui_versao_em_desenvolvimento_0_1_0_wip_1fcfb411" formatted="false">Versi pengembangan: 0.1.0-wip</string>
+    <string name="ui_desenvolvedor_valter_fernando_manuessa_d_c93bd25f" formatted="false">Pengembang: Valter Fernando Manuelsa (Dr. Mário)</string>
+    <string name="ui_20262027_direitos_preservados_621f8f4b" formatted="false">© 2026–2027. Semua hak dilindungi undang-undang.</string>
+    <string name="ui_modelo_atual_6c714836" formatted="false">""Model saat ini:""</string>
+    <string name="ui_nao_selecionado_503a1765" formatted="false">tidak dipilih</string>
+    <string name="ui_introduza_ou_substitua_a_chave_api_mistr_a5a25f93" formatted="false">Masukkan atau ganti kunci API Mistral</string>
+    <string name="ui_introduza_uma_chave_antes_de_guardar_7a136d0d" formatted="false">Masukkan kunci sebelum menyimpan.</string>
+    <string name="ui_chave_cifrada_e_guardada_neste_dispositi_f710875b" formatted="false">Kunci dienkripsi dan disimpan di perangkat ini.</string>
+    <string name="ui_remover_chave_guardada_ddab92d8" formatted="false">Hapus kunci yang disimpan</string>
+    <string name="ui_guardar_como_markdown_f42ade06" formatted="false">Simpan sebagai Penurunan Harga</string>
+    <string name="ui_guardar_como_html_2a76c0f0" formatted="false">Simpan sebagai HTML</string>
+    <string name="ui_perguntar_sobre_a_imagem_26862c05" formatted="false">Tanyakan tentang gambar tersebut</string>
+    <string name="ui_copiar_apenas_tabelas_csv_0fc98014" formatted="false">Salin tabel saja (CSV)</string>
+    <string name="ui_tabelas_copiadas_1614e824" formatted="false">Tabel disalin.</string>
+    <string name="ui_esquerda_455347fa" formatted="false">Kiri (%)</string>
+    <string name="ui_topo_0938a14b" formatted="false">Teratas (%)</string>
+    <string name="ui_direita_2aeebfaf" formatted="false">Benar (%)</string>
+    <string name="ui_base_a63c10fa" formatted="false">Bawah (%)</string>
+    <string name="ui_margem_esquerda_a_remover_em_percentagem_6608c68a" formatted="false">Margin kiri untuk dihapus, dalam persen</string>
+    <string name="ui_margem_superior_a_remover_em_percentagem_5c60c79c" formatted="false">Margin atas yang akan dihapus, dalam persen</string>
+    <string name="ui_margem_direita_a_remover_em_percentagem_dc2b24ba" formatted="false">Margin kanan untuk dihapus, dalam persen</string>
+    <string name="ui_margem_inferior_a_remover_em_percentagem_22f33b70" formatted="false">Margin bawah yang akan dihapus, dalam persen</string>
+    <string name="ui_aguardar_eb882849" formatted="false">Tunggu</string>
+    <string name="ui_nenhuma_76171631" formatted="false">Tidak ada</string>
+    <string name="ui_selecionar_idioma_do_documento_ee701a53" formatted="false">Pilih bahasa dokumen</string>
+    <string name="ui_modelo_de_ia_61bc7398" formatted="false">""model AI:""</string>
+    <string name="ui_conversa_d8ca8cdb" formatted="false">""Percakapan:""</string>
+    <string name="ui_imagem_2e8bb1f8" formatted="false">""Gambar""</string>
+    <string name="ui_incluir_imagem_d78817ed" formatted="false">""Sertakan gambar""</string>
+    <string name="ui_pre_visualizar_imagem_b6827dc1" formatted="false">""Pratinjau gambar""</string>
+    <string name="ui_remover_imagem_f93e67a8" formatted="false">""Hapus gambar""</string>
+    <string name="ui_resposta_parcial_do_assistente_ddf93284" formatted="false">""Respon Asisten Sebagian:""</string>
+    <string name="ui_resultado_da_analise_mais_recente_870ae99f" formatted="false">""Hasil analisis terbaru:""</string>
+    <string name="ui_descricao_guardada_e34b1034" formatted="false">""Deskripsi disimpan, ""</string>
+    <string name="ui_traducao_a6ea0bf2" formatted="false">""Terjemahan—""</string>
+    <string name="ui_as_opcoes_de_edicao_aplicam_se_a_imagem_175502a4" formatted="false">""Opsi pengeditan berlaku untuk gambar""</string>
+    <string name="ui_ainda_nao_existem_conversas_guardadas_815b0d69" formatted="false">Belum ada percakapan yang disimpan.</string>
+    <string name="ui_ainda_nao_ha_descricoes_guardadas_1f35977f" formatted="false">Belum ada deskripsi yang disimpan.</string>
+    <string name="ui_as_descricoes_recentes_ficam_guardadas_n_1d5d184b" formatted="false">Deskripsi terkini disimpan di perangkat ini.</string>
+    <string name="ui_escolhe_o_formato_para_guardar_o_documen_e3c10ac3" formatted="false">Pilih format untuk menyimpan dokumen.</string>
+    <string name="ui_nao_foram_encontrados_resultados_df2bb61c" formatted="false">Tidak ada hasil yang ditemukan.</string>
+    <string name="ui_text_34903713" formatted="false">▧</string>
+    <string name="ui_a_mistral_limitou_os_pedidos_aguarde_um_56b229da" formatted="false">Mistral memiliki permintaan dengan tarif terbatas. Tunggu sebentar sebelum mencoba lagi.</string>
+    <string name="ui_a_carregar_modelos_mistral_edf4a894" formatted="false">Memuat model Mistral…</string>
+    <string name="ui_a_imagem_nao_esta_disponivel_neste_item_44c1af4b" formatted="false">Gambar tidak tersedia untuk item ini.</string>
+    <string name="ui_a_ouvir_a_tua_fala_13fe71b5" formatted="false">Mendengarkan pidato Anda.</string>
+    <string name="ui_a_permissao_do_microfone_foi_recusada_o_bd84c15a" formatted="false">Izin mikrofon ditolak. Dikte suara belum dimulai.</string>
+    <string name="ui_a_processar_o_ditado_9cfab296" formatted="false">Memproses dikte…</string>
+    <string name="ui_a_selecao_ja_contem_quatro_imagens_remov_130f1ad9" formatted="false">Pilihannya sudah berisi empat gambar. Hapus satu untuk menambahkan yang lain.</string>
+    <string name="ui_a_terminar_o_ditado_c61a2634" formatted="false">Menyelesaikan dikte…</string>
+    <string name="ui_a_verificar_a_nitidez_das_imagens_89d14a2e" formatted="false">Memeriksa ketajaman gambar…</string>
+    <string name="ui_anexa_uma_imagem_primeiro_9bf183f1" formatted="false">Lampirkan gambar terlebih dahulu.</string>
+    <string name="ui_analise_renomeada_5d61b220" formatted="false">Analisis diganti namanya.</string>
+    <string name="ui_chave_removida_deste_dispositivo_46e05de8" formatted="false">Kunci dihapus dari perangkat ini.</string>
+    <string name="ui_configuracoes_repostas_a_chave_as_conver_722b1898" formatted="false">Pengaturan diatur ulang. Kunci, percakapan, dan sejarah disimpan.</string>
+    <string name="ui_conversa_renomeada_5f486be5" formatted="false">Percakapan diganti namanya.</string>
+    <string name="ui_descricao_copiada_47c2a2b8" formatted="false">Deskripsi disalin.</string>
+    <string name="ui_descricao_salva_7fdd93ae" formatted="false">Deskripsi disimpan.</string>
+    <string name="ui_ditado_acrescentado_a_instrucao_da_galer_e652af1c" formatted="false">Dikte ditambahkan ke perintah Galeri. Tinjau atau edit teks; analisisnya tidak dikirim.</string>
+    <string name="ui_ditado_acrescentado_a_mensagem_reve_o_te_059c2864" formatted="false">Dikte ditambahkan ke pesan. Tinjau teksnya dan ketuk Kirim pesan jika sudah siap.</string>
+    <string name="ui_documento_guardado_55d2a798" formatted="false">Dokumen disimpan.</string>
+    <string name="ui_escolha_um_idioma_diferente_do_idioma_at_f034621b" formatted="false">Pilih bahasa selain bahasa saat ini.</string>
+    <string name="ui_falha_na_analise_d4a64c02" formatted="false">""Analisis gagal:""</string>
+    <string name="ui_falha_ao_carregar_modelos_4fdf5fd4" formatted="false">""Gagal memuat model:""</string>
+    <string name="ui_foram_recebidas_apenas_as_primeiras_quat_718f5ad1" formatted="false">Hanya empat gambar pertama yang diterima. Transkripsi akan dimulai.</string>
+    <string name="ui_guarde_uma_chave_mistral_primeiro_6537719c" formatted="false">Simpan kunci Mistral terlebih dahulu.</string>
+    <string name="ui_historico_exportado_6ec60e0e" formatted="false">Sejarah diekspor.</string>
+    <string name="ui_historico_guardado_em_ficheiro_csv_0fd71293" formatted="false">Riwayat disimpan sebagai file CSV.</string>
+    <string name="ui_imagem_removida_da_mensagem_0b242b60" formatted="false">Gambar dihapus dari pesan.</string>
+    <string name="ui_imagem_removida_da_selecao_f59e38ed" formatted="false">Gambar dihapus dari pilihan.</string>
+    <string name="ui_introduza_um_nome_para_a_analise_1367baa6" formatted="false">Masukkan nama untuk analisisnya.</string>
+    <string name="ui_ja_existe_uma_analise_em_curso_488d30d0" formatted="false">Analisis sedang berlangsung.</string>
+    <string name="ui_marque_pelo_menos_uma_imagem_para_analis_d6028253" formatted="false">Pilih setidaknya satu gambar untuk dianalisis.</string>
+    <string name="ui_marque_uma_imagem_primeiro_9ef2ab4b" formatted="false">Pilih gambar terlebih dahulu.</string>
+    <string name="ui_microfone_ativo_fala_agora_o_texto_sera_44054d1a" formatted="false">Mikrofon aktif. Bicara sekarang; teks akan ditambahkan dan tidak akan dikirim secara otomatis.</string>
+    <string name="ui_nova_conversa_criada_16a596e1" formatted="false">Percakapan baru tercipta.</string>
+    <string name="ui_nao_foi_escolhida_nenhuma_imagem_c9259151" formatted="false">Tidak ada gambar yang dipilih.</string>
+    <string name="ui_nao_foi_indicado_um_ficheiro_para_guarda_999ce708" formatted="false">Tidak ada file yang ditentukan untuk disimpan.</string>
+    <string name="ui_nao_foi_possivel_abrir_a_plataforma_mist_380a74fd" formatted="false">Tidak dapat membuka platform Mistral.</string>
+    <string name="ui_nao_foi_possivel_abrir_as_definicoes_da_8d1d3075" formatted="false">Tidak dapat membuka pengaturan aplikasi.</string>
+    <string name="ui_nao_foi_possivel_abrir_o_local_para_guar_2f29ae56" formatted="false">Tidak dapat membuka lokasi untuk menyimpan dokumen.</string>
+    <string name="ui_nao_foi_possivel_abrir_o_seletor_de_fich_d2e20ef5" formatted="false">Tidak dapat membuka pemilih file.</string>
+    <string name="ui_nao_foi_possivel_abrir_o_seletor_de_fich_1b5c0608" formatted="false">""Tidak dapat membuka pemilih file:""</string>
+    <string name="ui_nao_foi_possivel_abrir_o_seletor_de_imag_e3d74971" formatted="false">Tidak dapat membuka pemilih gambar.</string>
+    <string name="ui_nao_foi_possivel_exportar_o_historico_f3778d2b" formatted="false">Tidak dapat mengekspor riwayat.</string>
+    <string name="ui_nao_foi_possivel_guardar_a_descricao_4e709446" formatted="false">Tidak dapat menyimpan deskripsi.</string>
+    <string name="ui_nao_foi_possivel_guardar_a_resposta_cdc036b5" formatted="false">Tidak dapat menyimpan tanggapan.</string>
+    <string name="ui_nao_foi_possivel_guardar_o_documento_7b7863db" formatted="false">Tidak dapat menyimpan dokumen.</string>
+    <string name="ui_nao_foi_possivel_guardar_o_ficheiro_csv_477cffee" formatted="false">""Tidak dapat menyimpan file CSV:""</string>
+    <string name="ui_nao_foi_possivel_iniciar_o_ditado_verifi_ce8a36b2" formatted="false">Tidak dapat memulai dikte. Periksa layanan pengenalan suara Android.</string>
+    <string name="ui_nao_foi_possivel_partilhar_a_imagem_e_a_af849918" formatted="false">Tidak dapat membagikan gambar dan deskripsi.</string>
+    <string name="ui_nao_foi_possivel_partilhar_a_imagem_guar_b40f5005" formatted="false">Tidak dapat membagikan gambar yang disimpan.</string>
+    <string name="ui_nao_foi_possivel_preparar_a_resposta_em_bc721ce8" formatted="false">Tidak dapat menyiapkan respons streaming.</string>
+    <string name="ui_nao_foi_possivel_preparar_o_documento_a_e71eb3a6" formatted="false">Tidak dapat menyiapkan dokumen. Tanggapannya disimpan dalam percakapan.</string>
+    <string name="ui_nao_foi_possivel_processar_a_fotografia_1f193b16" formatted="false">Tidak dapat memproses foto. Coba lagi.</string>
+    <string name="ui_nao_foi_possivel_proteger_a_chave_com_o_65f879bc" formatted="false">Tidak dapat melindungi kunci dengan penyimpanan aman Android.</string>
+    <string name="ui_nao_foi_possivel_recortar_a_imagem_origi_c9e16916" formatted="false">Tidak dapat memotong. Gambar aslinya disimpan.</string>
+    <string name="ui_nao_foi_possivel_renomear_as_analises_gu_ae900202" formatted="false">Tidak dapat mengganti nama; analisis yang disimpan disimpan.</string>
+    <string name="ui_nao_foi_possivel_terminar_o_ditado_3e63ab82" formatted="false">Tidak dapat menyelesaikan dikte.</string>
+    <string name="ui_nao_foi_possivel_transformar_a_imagem_ad6e82a7" formatted="false">Tidak dapat mengubah gambar.</string>
+    <string name="ui_nao_foi_reconhecida_nenhuma_fala_18b1abcb" formatted="false">Tidak ada ucapan yang dikenali.</string>
+    <string name="ui_nao_ha_um_servico_de_reconhecimento_de_v_490e7123" formatted="false">Tidak ada layanan pengenalan suara yang tersedia di perangkat ini.</string>
+    <string name="ui_seleciona_um_modelo_mistral_nas_definico_9ff71e84" formatted="false">Pilih model Mistral di Pengaturan sebelum mengirim.</string>
+    <string name="ui_selecione_um_modelo_mistral_nas_definico_69a87ab4" formatted="false">Pilih model Mistral di Pengaturan sebelum menganalisis.</string>
+    <string name="ui_selecao_removida_a6ec76e5" formatted="false">Seleksi dihapus.</string>
+    <string name="ui_a_resposta_nao_contem_tabelas_fa2e6142" formatted="false">Responsnya tidak berisi tabel.</string>
+    <string name="ui_a_voz_do_android_ainda_nao_esta_disponiv_6c36de74" formatted="false">Ucapan Android belum tersedia.</string>
+    <string name="ui_carregue_e_selecione_um_modelo_nas_confi_7ca40d56" formatted="false">Muat dan pilih model di Pengaturan.</string>
+    <string name="ui_guarde_a_sua_chave_api_nas_configuracoes_cbca4bcb" formatted="false">Simpan kunci API Anda di Pengaturan.</string>
+    <string name="ui_guarde_uma_chave_mistral_nas_definicoes_010167ea" formatted="false">Simpan kunci Mistral di Pengaturan sebelum menganalisis.</string>
+    <string name="ui_escolha_uma_imagem_para_partilhar_juntam_86d9c6fe" formatted="false">Pilih gambar untuk dibagikan beserta deskripsinya.</string>
+    <string name="ui_indica_margens_validas_cada_par_deve_som_9b4fb906" formatted="false">Masukkan margin yang valid; setiap pasangan harus berjumlah kurang dari 95%.</string>
+    <string name="ui_indica_percentagens_validas_889d0af7" formatted="false">Masukkan persentase yang valid.</string>
+    <string name="ui_texto_em_voz_70c5e250" formatted="false">Teks ke ucapan</string>
+    <string name="ui_remover_imagem_anexada_201b1be8" formatted="false">Hapus gambar terlampir</string>
+    <string name="ui_remover_todas_as_imagens_f156bf87" formatted="false">Hapus semua gambar</string>
+    <string name="ui_recortar_imagem_antes_de_enviar_5a8f9949" formatted="false">Pangkas gambar sebelum dikirim</string>
+    <string name="ui_a_cancelar_analise_aguarde_56e064a0" formatted="false">Membatalkan analisis, harap tunggu…</string>
+    <string name="ui_a_analise_vai_continuar_09e2ce9b" formatted="false">Analisis akan terus berlanjut.</string>
+    <string name="ui_a_api_nao_devolveu_texto_de_resposta_8b8f1059" formatted="false">API tidak mengembalikan teks tanggapan.</string>
+    <string name="ui_a_mistral_nao_devolveu_uma_descricao_48f5bc93" formatted="false">Mistral tidak mengembalikan deskripsi.</string>
+    <string name="ui_o_fluxo_terminou_antes_da_confirmacao_de_1baa60c7" formatted="false">Streaming berakhir sebelum penyelesaian dikonfirmasi.</string>
+    <string name="ui_o_servico_interrompeu_o_fluxo_de_respost_9142e55c" formatted="false">Layanan menghentikan aliran respons.</string>
+    <string name="ui_erro_ao_aceder_ao_microfone_verifica_se_4ca80a1c" formatted="false">Tidak dapat mengakses mikrofon. Periksa apakah aplikasi lain menggunakannya.</string>
+    <string name="ui_a_permissao_do_microfone_e_necessaria_pa_bb837108" formatted="false">Izin mikrofon diperlukan untuk dikte.</string>
+    <string name="ui_nao_foi_reconhecida_fala_toca_no_botao_e_a211cfd0" formatted="false">Tidak ada ucapan yang dikenali. Ketuk tombol dan coba lagi.</string>
+    <string name="ui_imagem_indisponivel_26eb9f59" formatted="false">Gambar tidak tersedia</string>
+    <string name="ui_imagem_invalida_8e4dc2fc" formatted="false">Gambar tidak valid</string>
+    <string name="ui_imagem_recortada_para_a_proxima_mensagem_8ab58478" formatted="false">Gambar dipotong untuk pesan berikutnya.</string>
+    <string name="ui_pre_visualizacao_da_imagem_a_anexar_b417f710" formatted="false">Pratinjau gambar yang akan dilampirkan</string>
+    <string name="ui_miniaturas_ocultas_no_historico_0519fe8f" formatted="false">Thumbnail tersembunyi dalam sejarah.</string>
+    <string name="ui_miniaturas_visiveis_no_historico_0d907e0c" formatted="false">Thumbnail terlihat dalam sejarah.</string>
+    <string name="ui_pesquisar_descricoes_guardadas_8c0d26ac" formatted="false">Cari deskripsi yang disimpan</string>
+    <string name="ui_conversas_guardadas_toca_num_nome_para_a_9b28564e" formatted="false">Percakapan tersimpan — ketuk nama untuk membuka; tekan lama nama untuk mengganti nama atau menghapus.</string>
+    <string name="ui_mantem_premido_para_abrir_as_opcoes_dest_d4b6255f" formatted="false">Tekan lama untuk membuka opsi analisis ini.</string>
+    <string name="ui_mantem_pressionado_para_copiar_ou_apagar_ad69b9f5" formatted="false">Tekan lama untuk menyalin atau menghapus pesan.</string>
+    <string name="ui_mantem_pressionado_para_copiar_ou_apagar_9e552a14" formatted="false">Tekan lama untuk menyalin atau menghapus.</string>
+    <string name="ui_toca_para_abrir_mantem_pressionado_para_90c4e148" formatted="false">Ketuk untuk membuka; tekan lama untuk opsi.</string>
+    <string name="ui_conteudo_pronto_escolhe_onde_guardar_o_d_42b8f5a5" formatted="false">Konten sudah siap. Pilih tempat untuk menyimpan dokumen.</string>
+    <string name="ui_nao_foi_possivel_traduzir_para_803bd777" formatted="false">""Tidak dapat diterjemahkan ke dalam""</string>
+    <string name="ui_traducao_para_d9c78c59" formatted="false">""Terjemahan ke dalam""</string>
+    <string name="ui_a_traduzir_a_descricao_para_01522155" formatted="false">""Menerjemahkan deskripsi ke dalam""</string>
+    <string name="ui_traducao_concluida_0ca11c71" formatted="false">Terjemahan selesai.</string>
+    <string name="ui_a_conta_nao_confirmou_modelos_compativei_28e4c9cf" formatted="false">Akun tersebut tidak mengonfirmasi model apa pun yang kompatibel dengan gambar.</string>
+    <string name="ui_nao_foi_possivel_consultar_os_modelos_ht_30dcbebc" formatted="false">""Tidak dapat mengambil model (HTTP""</string>
+    <string name="ui_a_resposta_nao_foi_guardada_a_mensagem_d_b50c7f7c" formatted="false">Responsnya tidak disimpan: pesan tidak lagi tersedia.</string>
+    <string name="ui_a_resposta_terminou_sem_conclusao_normal_df6ad46b" formatted="false">""Responnya berakhir tanpa penyelesaian normal:""</string>
+    <string name="ui_a_transformacao_foi_aplicada_a_imagem_qu_b1c71ef6" formatted="false">Transformasi tersebut diterapkan pada gambar yang akan dikirim.</string>
+    <string name="ui_http_401_a_chave_mistral_foi_recusada_ve_545bded5" formatted="false">HTTP 401: Mistral menolak kuncinya. Periksa kunci yang disimpan di Pengaturan; pesan telah disimpan dan tidak akan dikirim ulang secara otomatis.</string>
+    <string name="ui_http_403_o_servico_recusou_este_pedido_c_a4fef83f" formatted="false">HTTP 403: layanan menolak permintaan ini. Periksa izin, akses model, dan akun Mistral Anda; pesan telah disimpan dan tidak akan dikirim ulang secara otomatis.</string>
+    <string name="ui_http_429_a_mistral_limitou_os_pedidos_ag_c2636a44" formatted="false">HTTP 429: Permintaan dengan tarif terbatas Mistral. Tunggu setidaknya 30 detik dan coba lagi secara manual; pesan telah disimpan dan tidak akan dikirim ulang secara otomatis.</string>
+    <string name="ui_falha_de_ligacao_a_mensagem_ficou_guarda_1a3a23fa" formatted="false">Koneksi gagal. Pesan telah disimpan. Karena layanan mungkin telah menerimanya sebelum gangguan, layanan tersebut tidak akan dikirim ulang secara otomatis untuk menghindari duplikat; periksa percakapan dan gunakan "Coba lagi mengirim" hanya jika diperlukan.</string>
+    <string name="ui_falha_na_conversa_a_mensagem_ficou_guard_8c52f271" formatted="false">Obrolan gagal. Pesan telah disimpan dan tidak akan dikirim ulang secara otomatis. Periksa koneksi atau model Anda; Anda dapat mencoba lagi secara manual.</string>
+    <string name="ui_a_mensagem_anterior_nao_foi_respondida_t_b67400c5" formatted="false">Pesan sebelumnya tidak mendapat tanggapan. Coba lagi atau hapus sebelum melanjutkan.</string>
+    <string name="ui_a_mensagem_ficou_guardada_verifica_a_lig_ad07e15f" formatted="false">Pesan telah disimpan; periksa koneksi dan model Anda sebelum mencoba lagi secara manual.</string>
+    <string name="ui_mensagem_enviada_a_resposta_esta_a_chega_93a4d0a4" formatted="false">Pesan terkirim; tanggapannya sedang dalam perjalanan…</string>
+    <string name="ui_comparacao_precisa_de_pelo_menos_duas_im_1fa3ce3a" formatted="false">Perbandingan memerlukan setidaknya dua gambar yang dipilih.</string>
+    <string name="ui_documento_multipagina_precisa_de_pelo_me_eb5bed37" formatted="false">Dokumen multi-halaman memerlukan setidaknya dua gambar yang dipilih.</string>
+    <string name="ui_aguarde_a_conclusao_do_pedido_em_curso_a_784ca228" formatted="false">Tunggu hingga permintaan saat ini selesai sebelum menghapus percakapan.</string>
+    <string name="ui_data_e_hora_nao_disponiveis_1ee4c31a" formatted="false">Tanggal dan waktu tidak tersedia</string>
+    <string name="ui_data_e_hora_nao_registadas_1ae6eb7d" formatted="false">Tanggal dan waktu tidak dicatat</string>
+    <string name="ui_data_e_hora_nao_registadas_nesta_versao_40fad1c4" formatted="false">Tanggal dan waktu tidak dicatat dalam versi ini</string>
+    <string name="ui_esta_mensagem_antiga_nao_tem_data_e_hora_c11d423c" formatted="false">Pesan lama ini tidak memiliki tanggal atau waktu yang disimpan</string>
+    <string name="ui_descricao_obtida_da_cache_24c44777" formatted="false">Deskripsi diambil dari cache.</string>
+    <string name="ui_descricao_guardada_641c70e9" formatted="false">Deskripsi disimpan.</string>
+    <string name="ui_documento_preparado_mantem_pressionado_p_56ba3d06" formatted="false">""Dokumen sudah siap. Tekan lama untuk menyalin atau menghapus.""</string>
+    <string name="ui_a_permissao_da_camara_e_necessaria_para_5bbd9972" formatted="false">Izin kamera diperlukan untuk membuka kamera yang dipandu.</string>
+    <string name="ui_nao_foi_possivel_criar_o_ficheiro_da_fot_3edf150c" formatted="false">Tidak dapat membuat file foto.</string>
+    <string name="ui_nao_foi_possivel_descodificar_a_fotograf_0a09d078" formatted="false">Tidak dapat memecahkan kode foto.</string>
+    <string name="ui_nao_foi_possivel_guardar_a_fotografia_ba9e447c" formatted="false">Tidak dapat menyimpan foto.</string>
+    <string name="ui_fotografia_capturada_e_guardada_8c6b0fb1" formatted="false">Foto diambil dan disimpan.</string>
+    <string name="ui_fotografia_capturada_nao_foi_guardada_na_289de0bd" formatted="false">Foto diambil. Itu tidak disimpan di galeri di versi Android ini.</string>
+    <string name="ui_nao_foi_possivel_guardar_a_imagem_transf_32fc12dd" formatted="false">Tidak dapat menyimpan gambar yang diubah.</string>
+    <string name="ui_nao_foi_possivel_ler_a_imagem_11b3d4ad" formatted="false">Tidak dapat membaca gambar.</string>
+    <string name="ui_copiar_descricao_aa38b195" formatted="false">Salin deskripsi</string>
+    <string name="ui_guardar_como_pdf_95b84807" formatted="false">Simpan sebagai PDF</string>
+    <string name="ui_guardar_como_txt_84b29912" formatted="false">Simpan sebagai TXT</string>
+    <string name="ui_guardar_como_word_ba033f20" formatted="false">Simpan sebagai Word</string>
+    <string name="ui_guardar_codigo_como_txt_b8870de2" formatted="false">Simpan kode sebagai TXT</string>
+    <string name="ui_partilhar_descricao_f4bba6c1" formatted="false">Bagikan deskripsi</string>
+    <string name="ui_partilhar_imagem_e_descricao_9dfd234f" formatted="false">Bagikan gambar dan deskripsi</string>
+    <string name="ui_salvar_descricao_66e775e3" formatted="false">Simpan deskripsi</string>
+    <string name="ui_salvar_descricao_pdf_882ad297" formatted="false">Simpan deskripsi sebagai PDF</string>
+    <string name="ui_tentar_enviar_novamente_d077005c" formatted="false">Coba kirim lagi</string>
+    <string name="ui_traduzir_descricao_597421ee" formatted="false">Terjemahkan deskripsi</string>
+    <string name="ui_voltar_a_conversa_31171b21" formatted="false">Kembali ke percakapan</string>
+    <string name="ui_a_conta_nao_devolveu_modelos_977d6310" formatted="false">Akun tersebut tidak mengembalikan model.</string>
+    <string name="ui_as_margens_nao_deixam_uma_area_util_da_i_55fd2bc5" formatted="false">Margin tidak menyisakan area gambar yang dapat digunakan.</string>
+    <string name="ui_a_chave_antiga_nao_pode_ser_migrada_com_88db5e56" formatted="false">Kunci lama tidak dapat dimigrasikan dengan aman. Masukkan lagi untuk menyimpannya dalam keadaan terenkripsi.</string>
+    <string name="ui_recortar_5f33afb1" formatted="false">Pangkas</string>
+    <string name="ui_a_mistral_limitou_os_pedidos_aguarda_ant_ffa04c8e" formatted="false">Mistral memiliki permintaan dengan tarif terbatas. Tunggu sebelum mencoba lagi.</string>
+    <string name="ui_a_conversa_foi_apagada_a_resposta_nao_fo_4f8447c1" formatted="false">Percakapan telah dihapus; tanggapannya tidak disimpan.</string>
+    <string name="ui_a_preparar_o_documento_ce11165f" formatted="false">Mempersiapkan dokumen…</string>
+    <string name="ui_a_recortar_a_imagem_39979826" formatted="false">Memotong gambar…</string>
+    <string name="ui_aguarda_que_termine_o_recorte_da_imagem_15b49e24" formatted="false">Tunggu hingga pemotongan gambar selesai.</string>
+    <string name="ui_apagar_tudo_062d520c" formatted="false">Hapus semua</string>
+    <string name="ui_enviar_mesmo_assim_35e1e9d8" formatted="false">Tetap kirim</string>
+    <string name="ui_acesso_negado_a_camara_verifique_a_permi_1318e061" formatted="false">Akses kamera ditolak. Periksa izin dan coba lagi.</string>
+    <string name="ui_todas_as_conversas_guardadas_do_assisten_2437eb73" formatted="false">Semua percakapan Asisten yang disimpan</string>
+    <string name="ui_conversas_86d0e6f3" formatted="false">Percakapan</string>
+    <string name="ui_mensagem_tua_9f1e61ee" formatted="false">Pesan Anda</string>
+    <string name="ui_mensagem_do_assistente_4cd357c7" formatted="false">Pesan asisten</string>
+    <string name="ui_mensagem_bdb28f20" formatted="false">""Pesan""</string>
+    <string name="ui_de_cf4d5edc" formatted="false">"" dari ""</string>
+    <string name="ui_na_analise_07e04f3c" formatted="false">""dalam analisis""</string>
+    <string name="ui_de_imagem_4ef4377b" formatted="false">""gambar""</string>
+    <string name="ui_pre_visualizada_64190321" formatted="false">Pratinjau</string>
+    <string name="ui_pre_visualizar_4c329fa7" formatted="false">Pratinjau</string>
+    <string name="ui_enviada_em_bc10442e" formatted="false">""Dikirim pada""</string>
+    <string name="ui_enviado_em_5cb4c8ba" formatted="false">""Dikirim pada""</string>
+    <string name="ui_mantem_pressionado_para_copiar_ou_apagar_20e6ca12" formatted="false">. Tekan lama untuk menyalin atau menghapus.</string>
+    <string name="ui_toca_para_abrir_mantem_pressionado_para_d0b3d5c4" formatted="false">. Ketuk untuk membuka; tekan lama untuk opsi.</string>
+    <string name="ui_aberta_cb6af384" formatted="false">, buka</string>
+    <string name="ui_favorito_9b48ec17" formatted="false">""Favorit.""</string>
+    <string name="ui_modelo_27590799" formatted="false">"".Model:""</string>
+    <string name="ui_mantem_premido_para_abrir_as_opcoes_dest_0b52510e" formatted="false">. Tekan lama untuk melihat opsi analisis ini.</string>
+    <string name="ui_descricao_pronta_escolhe_onde_guardar_o_b1c2423d" formatted="false">Konten sudah siap. Pilih tempat untuk menyimpan dokumen.</string>
+    <string name="ui_a_imagem_6418cf14" formatted="false">""Gambar""</string>
+    <string name="ui_alto_contraste_fundo_preto_texto_branco_78ae6c6e" formatted="false">Kontras tinggi: latar belakang hitam, teks putih, dan garis kontrol yang jelas untuk membedakan setiap elemen.</string>
+    <string name="ui_escuro_suave_fundo_escuro_e_texto_claro_29c6cb02" formatted="false">Gelap lembut: latar belakang gelap dan teks terang, dengan warna lembut agar nyaman dibaca.</string>
+    <string name="ui_claro_fundo_claro_texto_escuro_e_cores_e_1a47fac1" formatted="false">Terang: latar belakang terang, teks gelap, serta warna dan garis tepi yang membedakan kontrol.</string>
+    <string name="ui_maxima_58cc48ab" formatted="false">Maksimal</string>
+    <string name="ui_em_analise_344676d3" formatted="false">Menganalisis</string>
+    <string name="ui_a_preparar_e_enviar_a_mensagem_com_image_6a88690d" formatted="false">Mempersiapkan dan mengirim pesan dengan gambar…</string>
+    <string name="ui_a_contar_imagens_deafd086" formatted="false">Menghitung gambar</string>
+    <string name="ui_image_619fe1ae" formatted="false">""Gambar""</string>
+    <string name="ui_pagina_94d4fd98" formatted="false">""Halaman""</string>
+    <string name="ui_analisada_a_continuar_234b8bdf" formatted="false">"" dianalisis; melanjutkan.""</string>
+    <string name="ui_a_descricao_da_imagem_recebida_37704776" formatted="false">Deskripsi gambar diterima.</string>
+    <string name="ui_a_resposta_foi_interrompida_a_parte_rece_163fc5f1" formatted="false">Responsnya terputus. Bagian yang diterima telah disimpan; periksa percakapan sebelum mencoba mengirim lagi.</string>
+    <string name="ui_carregue_os_modelos_nas_configuracoes_a2515bc3" formatted="false">Muat model di Pengaturan</string>
+    <string name="ui_centralize_o_rosto_no_oval_mantenha_o_in_3b5e4e1e" formatted="false">Pusatkan wajah Anda pada bentuk oval, pertahankan agar tetap dalam bingkai, dan temukan pencahayaan yang bagus.</string>
+    <string name="ui_pouse_a_folha_numa_superficie_plana_apon_d13b446c" formatted="false">Tempatkan halaman pada permukaan yang rata. Arahkan kamera dari atas, jaga agar keempat sudut tetap terlihat, dan gerakkan ponsel secara perlahan hingga seluruh halaman terdeteksi.</string>
+    <string name="ui_descreva_o_conteudo_da_imagem_e_os_detal_7ee4ca4c" formatted="false">Jelaskan konten gambar dan detail penting.</string>
+    <string name="ui_imagem_ns_incluida_s_na_analise_454c0adc" formatted="false">gambar yang disertakan dalam analisis</string>
+    <string name="ui_de_600ccd1b" formatted="false">dari</string>
+    <string name="ui_pre_visualizacao_da_imagem_selecionada_296f5110" formatted="false">Pratinjau gambar yang dipilih</string>
+    <string name="ui_text_only_9ccbd022" formatted="false">Hanya teks</string>
+    <string name="ui_csv_32811883" formatted="false">CSV</string>
+    <string name="ui_salvar_93bf2d32" formatted="false">Simpan</string>
+    <string name="ui_image_50e19fda" formatted="false">Gambar</string>
+    <string name="ui_document_e214b8a2" formatted="false">Dokumen</string>
+    <string name="ui_person_8c41ae88" formatted="false">Orang</string>
+    <string name="ui_english_649df08a" formatted="false">bahasa Inggris</string>
+    <string name="ui_espanol_2001ca08" formatted="false">Spanyol</string>
+    <string name="ui_francais_francais_35662b4c" formatted="false">Perancis - Perancis</string>
+    <string name="ui_deutsch_deutsch_2749da27" formatted="false">Jerman - Jerman</string>
+    <string name="ui_italiano_italiano_eb6ca146" formatted="false">Italia — Italia</string>
+    <string name="ui_text_1f57ad00" formatted="false">Rusia — Rusia</string>
+    <string name="ui_text_56e75c81" formatted="false">Cina - Mandarin</string>
+    <string name="ui_text_7dbe0bad" formatted="false">Jepang - Jepang</string>
+    <string name="ui_text_9c42ae2c" formatted="false">Korea — Korea</string>
+    <string name="ui_kiswahili_kiswahili_cdee7c47" formatted="false">Swahili — Swahili</string>
+    <string name="ui_turkce_turkce_ffb6f4e6" formatted="false">Turki - Turki</string>
+    <string name="ui_text_2626b4f2" formatted="false">Urdu — Urdu</string>
+    <string name="ui_soomaali_soomaali_f5e84c44" formatted="false">Somalia - Somalia</string>
+    <string name="ui_nederlands_nederlands_af4cce91" formatted="false">Belanda - Belanda</string>
+    <string name="ui_polski_polski_729ac748" formatted="false">Polandia — Polandia</string>
+    <string name="ui_cores_8c42d3b1" formatted="false">Warna</string>
+    <string name="ui_translation_progress_dynamic">Menerjemahkan deskripsi ke %1$s…</string>
+    <string name="ui_translation_complete_dynamic">Terjemahan ke %1$s selesai.</string>
+    <string name="ui_translation_failed_dynamic">Tidak dapat menerjemahkan ke dalam %1$s.</string>
+    <string name="ui_wait_seconds_dynamic">Permintaan dengan tarif terbatas Mistral. Tunggu %1$d detik dan coba lagi.</string>
+    <string name="ui_page_progress_dynamic">Halaman %1$d dari %2$d dianalisis; melanjutkan.</string>
+    <string name="ui_notice_analysis_continues" formatted="false">Analisis akan terus berlanjut.</string>
+    <string name="ui_notice_favorite_added" formatted="false">Ditambahkan ke favorit.</string>
+    <string name="ui_notice_favorite_removed" formatted="false">Dihapus dari favorit.</string>
+    <string name="ui_accessibility_stop_dictation" formatted="false">Hentikan dikte suara</string>
+    <string name="ui_chat_interrupted_empty" formatted="false">Respons terputus sebelum teks apa pun diterima.</string>
+    <string name="ui_chat_interrupted_partial" formatted="false">Respons terputus; sebagian teks disimpan.</string>
+    <string name="ui_chat_speaker_user" formatted="false">kamu</string>
+    <string name="ui_camera_saved_preview_only" formatted="false">Foto diambil dan disimpan; beberapa aplikasi kamera mungkin hanya menyediakan thumbnail.</string>
+    <string name="ui_camera_photo_saved" formatted="false">Foto disimpan.</string>
+    <string name="ui_camera_photo_not_saved" formatted="false">Tidak dapat menyimpan foto.</string>
+    <string name="ui_camera_photo_captured" formatted="false">Foto diambil.</string>
+    <string name="ui_camera_flash_on" formatted="false">Nyalakan</string>
+    <string name="ui_camera_flash_off" formatted="false">Berkedip</string>
+    <string name="ui_translation_heading">%1$s · Terjemahan selesai.</string>
+    <string name="ui_previewed_image_description">%1$s, sedang dipratinjau.</string>
+    <string name="ui_editing_options_image_preview">Opsi pengeditan berlaku untuk gambar %1$d, yang sedang dipratinjau.</string>
+    <string name="ui_camera_guided_saved">Foto diambil dan disimpan.</string>
+    <string name="ui_camera_guided_not_saved">Foto diambil. Itu tidak disimpan ke galeri pada versi Android ini.</string>
+    <string name="ui_translation_heading_full">Terjemahan — %1$s · Terjemahan selesai.</string>
+    <string name="ui_reduzir_pr_visualiza_o_8e995fa0" formatted="false">Kurangi ukuran pratinjau</string>
+    <string name="ui_ampliar_pr_visualiza_o_d4cb10e0" formatted="false">Perbesar pratinjau</string>
+    <string name="ui_remover_favorito_03446e95" formatted="false">Hapus favorit</string>
+    <string name="ui_adicionar_aos_favoritos_6caaee73" formatted="false">Tambahkan ke favorit</string>
+    <string name="ui_exportar_todo_o_hist_rico_em_1e60e0af" formatted="false">Ekspor semua riwayat sebagai TXT</string>
+    <string name="ui_exportar_hist_rico_em_csv_c2a93ecf" formatted="false">Ekspor riwayat sebagai CSV</string>
+    <string name="ui_apagar_hist_rico_93f44765" formatted="false">Hapus riwayat</string>
+    <string name="ui_imagem_anexada_mensagem_1_d__db6e4dfb" formatted="false">Gambar terlampir pada pesan %1$d. Tekan dan tahan untuk menyalin atau menghapus pesan.</string>
+    <string name="ui_o_servi_o_de_reconhecimento__dab06953" formatted="false">Layanan pengenalan suara tidak dapat terhubung ke jaringan.</string>
+    <string name="ui_o_servi_o_de_voz_est_ocupado_7463e9c7" formatted="false">Layanan pidato sedang sibuk. Tunggu sebentar dan coba lagi.</string>
+    <string name="ui_o_ditado_foi_interrompido_te_c0f93a80" formatted="false">Dikte terputus. Coba lagi.</string>
+    <string name="ui_documento_preparado_escolhe__6dfe3f9c" formatted="false">Dokumen sudah siap. Pilih apakah akan menyimpannya sebagai TXT, Word, atau PDF.</string>
+    <string name="ui_assistente_1_s_20d114bd" formatted="false">Asisten: %1$s</string>
+    <string name="ui_produto_r_tulo_09753297" formatted="false">Produk atau label</string>
+    <string name="ui_compara_o_1182ee04" formatted="false">Perbandingan</string>
+    <string name="ui_n_o_foi_poss_vel_preparar_a__7626c62d" formatted="false">Tidak dapat menyiapkan foto.</string>
+    <string name="ui_a_c_mara_devolveu_uma_imagem_0b0d6c24" formatted="false">Kamera mengembalikan gambar yang tidak valid.</string>
+    <string name="ui_n_o_foi_poss_vel_guardar_a_c_aa590c04" formatted="false">Tidak dapat menyimpan kunci terenkripsi.</string>
+    <string name="ui_n_o_foi_poss_vel_abrir_o_des_2e537d47" formatted="false">Tidak dapat membuka tujuan.</string>
+    <string name="ui_n_o_foi_poss_vel_abrir_o_fic_f1496975" formatted="false">Tidak dapat membuka file.</string>
+    <string name="ui_dados_cifrados_inv_lidos_09bcfe11" formatted="false">Data terenkripsi tidak valid.</string>
+    <string name="ui_fluxo_de_resposta_inv_lido_2d4e5c9d" formatted="false">Aliran respons tidak valid.</string>
+    <string name="ui_resposta_inesperada_no_fluxo_53c83f8b" formatted="false">Respons tak terduga dalam aliran API.</string>
+    <string name="ui_imagem_de_conversa_ainda_dem_ce41d66c" formatted="false">Gambar obrolan masih terlalu besar setelah diubah ukurannya.</string>
+    <string name="ui_a_mistral_limitou_os_pedidos_daf47090" formatted="false">Tingkat Mistral membatasi permintaan (HTTP 429). Tunggu setidaknya 30 detik.</string>
+    <string name="ui_a_mistral_limitou_os_pedidos_7f3a2c74" formatted="false">Tingkat Mistral membatasi permintaan (HTTP 429). Tunggu setidaknya 30 detik sebelum mencoba lagi.</string>
+    <string name="ui_apagar_este_item_82b6e57f" formatted="false">Hapus item ini</string>
+    <string name="ui_review_blurry_warning">Gambar ini mungkin goyah atau tidak fokus. Jika memungkinkan, pilih atau ambil yang lain sebelum mengirim.</string>
+    <string name="ui_review_unsupported_vision_model">Model yang dipilih belum dikonfirmasi mampu menampilkan gambar. Muat model dan pilih yang lain.</string>
+    <string name="ui_review_selection_update">Gambar %1$d ditambahkan; total %2$d dari %3$d.</string>
+    <string name="ui_review_selection_duplicates">%1$d sudah di seleksi.</string>
+    <string name="ui_review_selection_limit">Batas empat gambar; %1$d tidak ditambahkan.</string>
+    <string name="ui_review_image_only_question">Apa yang ada di gambar ini?</string>
+    <string name="ui_review_vision_http_error">Mistral mengembalikan HTTP %1$d. Periksa koneksi dan model sebelum mencoba lagi.</string>
+    <string name="ui_review_page_heading">Halaman %1$d dari %2$d</string>
+    <string name="ui_export_date_time_column">Tanggal dan waktu</string>
+    <string name="ui_export_ai_model_column">model AI</string>
+    <string name="ui_export_description_column">Deskripsi</string>
+    <string name="ui_media_thumbnail_capture_label">Pengambilan resolusi thumbnail</string>
+    <string name="ui_language_label">Bahasa antarmuka</string>
+    <string name="ui_new_chat_title">Percakapan baru</string>
+</resources>
