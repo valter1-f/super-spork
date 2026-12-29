@@ -599,10 +599,11 @@
     <string name="ui_review_selection_limit">Four-image limit; %1$d not added.</string>
     <string name="ui_review_image_only_question">What is in this image?</string>
     <string name="ui_review_vision_http_error">Mistral returned HTTP %1$d. Check the connection and model before trying again.</string>
-    <string name="ui_review_page_heading">Page %1$d</string>
+    <string name="ui_review_page_heading">Page %1$d of %2$d</string>
     <string name="ui_export_date_time_column">Date and time</string>
     <string name="ui_export_ai_model_column">AI model</string>
     <string name="ui_export_description_column">Description</string>
     <string name="ui_media_thumbnail_capture_label">Thumbnail-resolution capture</string>
     <string name="ui_language_label">Interface language</string>
+    <string name="ui_new_chat_title">New conversation</string>
 </resources>
