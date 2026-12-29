@@ -541,4 +541,9 @@
     <string name="ui_nederlands_nederlands_af4cce91" formatted="false">Dutch — Dutch</string>
     <string name="ui_polski_polski_729ac748" formatted="false">Polish — Polish</string>
     <string name="ui_cores_8c42d3b1" formatted="false">Colors</string>
+    <string name="ui_translation_progress_dynamic">Translating the description into %1$s…</string>
+    <string name="ui_translation_complete_dynamic">Translation into %1$s complete.</string>
+    <string name="ui_translation_failed_dynamic">Could not translate into %1$s.</string>
+    <string name="ui_wait_seconds_dynamic">Mistral rate-limited requests. Wait %1$d seconds and try again.</string>
+    <string name="ui_page_progress_dynamic">Page %1$d of %2$d analyzed; continuing.</string>
 </resources>
