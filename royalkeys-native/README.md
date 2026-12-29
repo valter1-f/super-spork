@@ -1,23 +1,41 @@
-# RoyalKeys — native Android keyboard (work in progress)
+# RoyalKeys — teclado Android nativo (em desenvolvimento)
 
-RoyalKeys is a Java Android `InputMethodService`; no Lua interpreter, WebView, or bridge is used. It remains isolated in this folder, its own build package, and its own build workflow. Display name and original watermark-free launcher icon are unchanged.
+RoyalKeys é um IME Android implementado em Java (`InputMethodService`). O rótulo visível é exactamente **RoyalKeys** e conserva o ícone RoyalKeys. Este projecto não contém Lua, runtime Lua, WebView ou ponte Lua. As alterações ficam limitadas a `royalkeys-native/` e ao workflow `.github/workflows/royalkeys-ci.yml`.
 
-Build: extract `royalkeys-native-project.zip`, then run `gradle assembleDebug` from `RoyalKeys/` with JDK 17 and Android SDK platform 35. Application ID: `mz.valterfernandomanuessa.royalkeys`; min SDK 23; target/compile SDK 35.
+## Utilização e compilação
 
-## Implemented in this update
+1. Instala o APK debug publicado como artefacto do workflow próprio (é uma compilação de depuração, não uma versão assinada para lançamento).
+2. Abre RoyalKeys e escolhe **Ativar o teclado** para abrir as definições de teclados do Android; activa RoyalKeys e escolhe **Escolher teclado actual**.
+3. Usa o teclado no campo desejado. Estão disponíveis letras QWERTY, números e símbolos, teclado numérico para campos numéricos, teclas de telefone quando o editor indica tipo telefone, símbolos adicionais e emojis.
+4. Para usar a área de transferência, toca no botão correspondente. O histórico local é exibido mesmo sem clip actual; os itens do clipboard do sistema só são consultados ao abrir o painel. A acção de guardar exige texto seleccionado; texto digitado/password não é recolhido nem guardado pelo teclado. O histórico local pode ser limpo nas definições ou no painel.
+5. O microfone só é pedido depois de tocar em **Ditado**. O reconhecimento apresenta uma revisão editável antes de inserir. A correcção Mistral é opcional, iniciada por escolha explícita, e apresenta outra revisão antes de inserir.
 
-- Removed the redundant setup/onboarding description and microphone-permission button. The app retains buttons that open Android's system IME settings and keyboard picker.
-- Dictation asks for RECORD_AUDIO only after the user taps the microphone key. Permission denial, absent speech service, no speech, network/service failures, and recognizer busy/error states have user-facing feedback. No microphone permission is requested during launch or keyboard setup.
-- Detects text, visible-text, web-text, and numeric password fields. In secure fields the keyboard hides voice, clipboard, speech-language and emoji entry points and stops active recognition.
-- Adds a built-in emoji panel with category tabs and up to 30 recently used emojis, stored locally.
-- Adds a clipboard panel that reads Android's current clipboard only after the user taps Clipboard. It maintains a local history of up to 10 text items and has a clear-history control in preferences. Android may restrict clipboard reads depending on OS version/focus; no background polling occurs.
-- Adds persisted key-height options (44/49/58/68 dp) and letter-case modes (automatic, lowercase, uppercase, shift-controlled). Existing haptic preference and speech locale persistence are retained.
-- Adds more descriptive key/control accessibility labels and selection-aware deletion.
+Para compilar: extrair `royalkeys-native-project.zip` e executar `gradle assembleDebug` em `RoyalKeys/` com JDK 17 e Android SDK platform 35. Application ID: `mz.valterfernandomanuessa.royalkeys`; min SDK 23; target/compile SDK 35. O workflow dedicado extrai esta fonte ZIP e compila o APK.
 
-## Known limits
+## Implementado nesta versão-fonte
 
-This is not full feature parity with the previous keyboard. It has a modest built-in emoji set (not a complete Unicode emoji browser), and Android clipboard privacy rules can limit access. It does not implement suggestions/autocorrection, multilingual layouts, dictated-text AI correction/model management, themes/high contrast, or complete accessibility/device-specific polish. The current case and layout options are basic. No physical-device testing was possible here; CI compilation does not demonstrate installation or usability. Validate TalkBack, IME selection, permission flows, password privacy, dictation providers, and Android-version behavior on devices before release. The workflow produces an unsigned debug APK only; it does not sign or certify a release.
+- IME Android nativo em Java, nome e ícones RoyalKeys, configuração do IME, escolha do teclado actual e instalação/activação através das definições Android.
+- QWERTY, linha numérica opcional, escrita de letras com maiúsculas/minúsculas e modos automático, minúsculas, maiúsculas ou Shift; números/símbolos básicos e adicionais, teclado de dígitos e disposição telefónica; espaço, pontuação, apagar, Enter/ação de editor.
+- Controlo local de altura e tamanho das teclas, tema claro/escuro, alto contraste, fila numérica, emojis recentes, vibração e som opcionais; controlos de cursor esquerda/direita e selecção de todo o texto expostos fora de campos seguros.
+- Activação por um toque (padrão), dois toques na mesma tecla ou arrastar e soltar: no modo de arrasto, o dedo pode começar numa tecla e a tecla sob o dedo ao soltar é activada. Com exploração tátil do TalkBack activa, deixa a activação de acessibilidade do Android gerir os gestos.
+- Descrições faladas em português europeu para a maioria dos caracteres da página de símbolos (por exemplo, arroba, cifrão, abre chavetas e barra invertida), em vez de depender apenas da leitura literal do glifo.
+- Painel de emojis em categorias e até 30 emojis recentes; trata-se de uma lista finita, não de um catálogo Unicode completo.
+- Ditado sob acção explícita do utilizador, com idioma inicial Português de Portugal e mais nove idiomas da referência; revisão editável do reconhecimento.
+- Gestão de modelo Mistral (consulta dos modelos de chat da conta, selecção ou identificador manual), chave API introduzida pelo utilizador e cifrada por AES-GCM com chave não exportável do Android Keystore, remoção da chave e correcção de texto apenas mediante pedido explícito.
+- Campos de palavra-passe de texto normal, texto visível, Web e numéricos ocultam controlos de ditado, clipboard, emoji e configuração, não são enviados para Mistral e não são guardados no histórico. Não há polling de clipboard em segundo plano nem recolha de texto digitado.
+- Acesso ao clipboard do sistema apenas quando a pessoa abre o painel; os itens locais anteriores mantêm-se visíveis mesmo se o sistema não apresentar clip. O histórico local suporta dez itens nesta implementação.
+- Botões têm descrições de acção em português europeu, além do texto visível, para auxiliar a navegação assistida. Isto é uma implementação, não uma certificação de acessibilidade.
 
-## Icon
+## Diferenças conhecidas face à referência Lua
 
-The original midnight-navy rounded tile, white keyboard glyph, gold crown accent, turquoise keyline/indicator dots and RoyalKeys app label are retained. See `assets/royalkeys-icon.svg` and Android resources in `app/src/main/res/`.
+Não é paridade completa com `Teclado_Acessivel_Lua_Principal_Final.txt`. Ainda faltam: activação por arrastar e largar; todos os controlos de edição da referência (por exemplo, desfazer/refazer e outras acções de cursor/seleção); layouts específicos por idioma além de QWERTY, e uma auditoria completa da terminologia/descrições em PT-PT em todos os estados e diálogos. A lista de emojis não cobre todas as sequências/tons/géneros nem futuras versões Unicode. A integração de gestos, selecção, Enter e clipboard varia por aplicação anfitriã e Android. Também não há previsão/autocorrecção local, nem o mesmo fluxo de navegação/estados/ciclo de vida da fonte Lua. Alguns símbolos são falados literalmente e não têm uma camada completa de nomes localizados. O teclado numérico de telefone é mostrado quando o tipo de entrada é reportado pelo editor; aplicações podem não reportar o tipo esperado.
+
+A chave Mistral existe cifrada localmente, mas é necessariamente desencriptada em memória para a chamada HTTPS à API. A chamada remota transmite o texto ditado somente após a escolha da correcção; a utilização depende da chave, conta, modelo, serviço e Internet. Não se inclua uma chave real no código, ZIP, commits ou artefactos.
+
+## Verificação e limites
+
+A versão empacotada deve ser validada pelo workflow GitHub Actions dedicado: o sucesso de `assembleDebug` comprova apenas que a compilação terminou. Não prova funcionamento em dispositivo, TalkBack, selecção/cursor, campos seguros, ditado, fornecedor de reconhecimento, clipboard ou Mistral. Não se declara teste físico/emulador nem paridade integral. O APK é debug e não assinado para lançamento.
+
+## Ícone
+
+O ícone RoyalKeys (azul-noite, teclado, coroa dourada e detalhes turquesa) permanece em `assets/royalkeys-icon.svg` e nos recursos `app/src/main/res/`.
