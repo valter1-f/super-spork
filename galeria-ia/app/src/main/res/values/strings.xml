@@ -565,4 +565,31 @@
     <string name="ui_camera_guided_saved">Fotografia capturada e guardada.</string>
     <string name="ui_camera_guided_not_saved">Fotografia capturada. Não foi guardada na galeria nesta versão do Android.</string>
     <string name="ui_translation_heading_full">Tradução — %1$s · Tradução concluída.</string>
+    <string name="ui_reduzir_pr_visualiza_o_8e995fa0" formatted="false">Reduzir pré-visualização</string>
+    <string name="ui_ampliar_pr_visualiza_o_d4cb10e0" formatted="false">Ampliar pré-visualização</string>
+    <string name="ui_remover_favorito_03446e95" formatted="false">Remover favorito</string>
+    <string name="ui_adicionar_aos_favoritos_6caaee73" formatted="false">Adicionar aos favoritos</string>
+    <string name="ui_exportar_todo_o_hist_rico_em_1e60e0af" formatted="false">Exportar todo o histórico em TXT</string>
+    <string name="ui_exportar_hist_rico_em_csv_c2a93ecf" formatted="false">Exportar histórico em CSV</string>
+    <string name="ui_apagar_hist_rico_93f44765" formatted="false">Apagar histórico</string>
+    <string name="ui_imagem_anexada_mensagem_1_d__db6e4dfb" formatted="false">Imagem anexada à mensagem %1$d. Mantém pressionado para copiar ou apagar a mensagem.</string>
+    <string name="ui_o_servi_o_de_reconhecimento__dab06953" formatted="false">O serviço de reconhecimento de voz não conseguiu ligar-se à rede.</string>
+    <string name="ui_o_servi_o_de_voz_est_ocupado_7463e9c7" formatted="false">O serviço de voz está ocupado. Aguarda um momento e tenta novamente.</string>
+    <string name="ui_o_ditado_foi_interrompido_te_c0f93a80" formatted="false">O ditado foi interrompido. Tenta novamente.</string>
+    <string name="ui_documento_preparado_escolhe__6dfe3f9c" formatted="false">Documento preparado. Escolhe guardar como TXT, Word ou PDF.</string>
+    <string name="ui_assistente_1_s_20d114bd" formatted="false">Assistente: %1$s</string>
+    <string name="ui_produto_r_tulo_09753297" formatted="false">Produto / rótulo</string>
+    <string name="ui_compara_o_1182ee04" formatted="false">Comparação</string>
+    <string name="ui_n_o_foi_poss_vel_preparar_a__7626c62d" formatted="false">Não foi possível preparar a fotografia.</string>
+    <string name="ui_a_c_mara_devolveu_uma_imagem_0b0d6c24" formatted="false">A câmara devolveu uma imagem inválida.</string>
+    <string name="ui_n_o_foi_poss_vel_guardar_a_c_aa590c04" formatted="false">Não foi possível guardar a chave cifrada.</string>
+    <string name="ui_n_o_foi_poss_vel_abrir_o_des_2e537d47" formatted="false">Não foi possível abrir o destino.</string>
+    <string name="ui_n_o_foi_poss_vel_abrir_o_fic_f1496975" formatted="false">Não foi possível abrir o ficheiro.</string>
+    <string name="ui_dados_cifrados_inv_lidos_09bcfe11" formatted="false">Dados cifrados inválidos.</string>
+    <string name="ui_fluxo_de_resposta_inv_lido_2d4e5c9d" formatted="false">Fluxo de resposta inválido.</string>
+    <string name="ui_resposta_inesperada_no_fluxo_53c83f8b" formatted="false">Resposta inesperada no fluxo da API.</string>
+    <string name="ui_imagem_de_conversa_ainda_dem_ce41d66c" formatted="false">Imagem de conversa ainda demasiado grande depois da redução.</string>
+    <string name="ui_a_mistral_limitou_os_pedidos_daf47090" formatted="false">A Mistral limitou os pedidos (HTTP 429). Aguarde pelo menos 30 segundos.</string>
+    <string name="ui_a_mistral_limitou_os_pedidos_7f3a2c74" formatted="false">A Mistral limitou os pedidos (HTTP 429). Aguarde pelo menos 30 segundos antes de tentar novamente.</string>
+    <string name="ui_apagar_este_item_82b6e57f" formatted="false">Apagar este item</string>
 </resources>
