@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><string name="camera_status_front">Вибрано фронтальну камеру.</string>
+    <string name="camera_status_back">Вибрано задню камеру.</string>
+    <string name="camera_status_flash_on">Спалах увімкнено.</string>
+    <string name="camera_status_flash_off">Спалах вимкнено.</string>
+    <string name="camera_status_flash_unavailable">Спалах недоступний для цієї камери.</string>
+    <string name="camera_status_flash_failed">Не вдалося змінити спалах.</string>
+    <string name="camera_status_face_detected">Обличчя знайдено. Відкоригуйте кадр.</string>
+    <string name="camera_status_document_detected">Аркуш знайдено. Відкоригуйте кадр.</string>
+    <string name="camera_status_face_missing">Обличчя ще не знайдено. Спрямуйте телефон на себе.</string>
+    <string name="camera_status_document_missing">Аркуш ще не знайдено. Покладіть його рівно, забезпечте добре освітлення й покажіть усі чотири кути.</string>
+    <string name="camera_status_move_left">Трохи перемістіть телефон ліворуч.</string>
+    <string name="camera_status_move_right">Трохи перемістіть телефон праворуч.</string>
+    <string name="camera_status_move_up">Трохи підніміть телефон.</string>
+    <string name="camera_status_move_down">Трохи опустіть телефон.</string>
+    <string name="camera_status_move_near">Трохи наблизьте телефон.</string>
+    <string name="camera_status_move_far">Трохи віддалить телефон.</string>
+    <string name="camera_status_face_ready_auto">Обличчя в кадрі. Фото знімається.</string>
+    <string name="camera_status_face_ready_manual">Обличчя в кадрі. Можна зробити фото.</string>
+    <string name="camera_status_document_ready_auto">Аркуш у кадрі. Фото знімається.</string>
+    <string name="camera_status_document_ready_manual">Аркуш у кадрі. Можна зробити фото.</string>
+    <string name="camera_status_person_start">Наведіть телефон на обличчя. Я допоможу налаштувати кадр.</string>
+    <string name="camera_status_document_start">Наведіть телефон на аркуш. Я допоможу налаштувати кадр.</string>
+    <string name="camera_status_face_detection_unavailable">Розпізнавання облич недоступне. Ви можете налаштувати кадр і зробити фото вручну.</string>
+</resources>
