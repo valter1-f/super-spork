@@ -1,20 +1,23 @@
 # RoyalKeys — native Android keyboard (work in progress)
 
-This is a Java Android application and `InputMethodService`; it contains no Lua interpreter, Lua source, WebView, or Lua-to-Java bridge. It follows the root Gradle/Android Gradle Plugin 8.7.3 pattern used by the native Ai Gallery project, but is isolated under its own folder and its own GitHub Actions workflow.
+RoyalKeys is a Java Android `InputMethodService`; no Lua interpreter, WebView, or bridge is used. It remains isolated in this folder, its own build package, and its own build workflow. Display name and original watermark-free launcher icon are unchanged.
 
-- Display name: **RoyalKeys**.
-- Build settings: namespace/application ID `mz.valterfernandomanuessa.royalkeys`, min SDK 23, compile SDK 35, target SDK 35, Java 17.
-- Android 12 compatibility: targets API 35 (thus meets Android 12's API 31 target baseline); input-method service is explicitly exported and protected by `BIND_INPUT_METHOD`, the launcher Activity is explicitly exported, and the Android runtime permission is requested for microphone.
-- Build: extract `royalkeys-native-project.zip`, then from `RoyalKeys/` run `gradle assembleDebug` using JDK 17 and Android SDK platform 35.
+Build: extract `royalkeys-native-project.zip`, then run `gradle assembleDebug` from `RoyalKeys/` with JDK 17 and Android SDK platform 35. Application ID: `mz.valterfernandomanuessa.royalkeys`; min SDK 23; target/compile SDK 35.
 
-## Current native prototype / parity statement
+## Implemented in this update
 
-The Java prototype has actual input-connection operations for letters, basic symbol/digit page, space, punctuation, backspace, editor action/newline, one-shot shift, a speech-recognition action (Android `SpeechRecognizer`), and initial enable/select/microphone onboarding. The dictated-language selector cycles among ten locale tags and settings are persisted; haptic feedback has a preference.
+- Removed the redundant setup/onboarding description and microphone-permission button. The app retains buttons that open Android's system IME settings and keyboard picker.
+- Dictation asks for RECORD_AUDIO only after the user taps the microphone key. Permission denial, absent speech service, no speech, network/service failures, and recognizer busy/error states have user-facing feedback. No microphone permission is requested during launch or keyboard setup.
+- Detects text, visible-text, web-text, and numeric password fields. In secure fields the keyboard hides voice, clipboard, speech-language and emoji entry points and stops active recognition.
+- Adds a built-in emoji panel with category tabs and up to 30 recently used emojis, stored locally.
+- Adds a clipboard panel that reads Android's current clipboard only after the user taps Clipboard. It maintains a local history of up to 10 text items and has a clear-history control in preferences. Android may restrict clipboard reads depending on OS version/focus; no background polling occurs.
+- Adds persisted key-height options (44/49/58/68 dp) and letter-case modes (automatic, lowercase, uppercase, shift-controlled). Existing haptic preference and speech locale persistence are retained.
+- Adds more descriptive key/control accessibility labels and selection-aware deletion.
 
-This is **not feature parity** with the supplied Lua build. The Lua source has substantially more: multilingual layout/locale behavior and accessible label logic; large emoji browser and recent emojis; clipboard history; configurable row/letter layout, key sizes and case modes; speech status/error UX and retry/permission handling; optional Mistral-based dictated-text correction/model management; more complete settings/theme/high contrast and accessibility polish; secure-field detection; and fuller IME callbacks. These are not yet implemented in the native prototype. Recognition-service availability, all key actions, TalkBack behavior, IME activation/selection and device/API-level behavior still need tests on real Android devices.
+## Known limits
 
-The workflow only compiles and uploads a debug APK; it does not sign a release, install or certify the keyboard. Do not use a successful CI build as proof that the IME is usable.
+This is not full feature parity with the previous keyboard. It has a modest built-in emoji set (not a complete Unicode emoji browser), and Android clipboard privacy rules can limit access. It does not implement suggestions/autocorrection, multilingual layouts, dictated-text AI correction/model management, themes/high contrast, or complete accessibility/device-specific polish. The current case and layout options are basic. No physical-device testing was possible here; CI compilation does not demonstrate installation or usability. Validate TalkBack, IME selection, permission flows, password privacy, dictation providers, and Android-version behavior on devices before release. The workflow produces an unsigned debug APK only; it does not sign or certify a release.
 
-## Launcher icon
+## Icon
 
-The original, no-watermark design is a midnight-navy rounded tile with a high-contrast white keyboard glyph, a gold crown accent and turquoise keyline/indicator dots. Android app label is RoyalKeys. Source SVG: `assets/royalkeys-icon.svg`; native scalable Android vector foreground: `app/src/main/res/drawable/ic_royalkeys_foreground.xml`; adaptive/round adaptive icon XML: `app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml` and `ic_launcher_round.xml`; background color: `app/src/main/res/values/royalkeys_icon_colors.xml`; legacy launcher PNG density assets: `app/src/main/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher.png`. Manifest names these launcher icons. The app label and icon are separate: label stays exactly RoyalKeys.
+The original midnight-navy rounded tile, white keyboard glyph, gold crown accent, turquoise keyline/indicator dots and RoyalKeys app label are retained. See `assets/royalkeys-icon.svg` and Android resources in `app/src/main/res/`.
