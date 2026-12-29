@@ -1,0 +1,38 @@
+name: Compilar RoyalKeys (isolado)
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'teclado-acessivel/**'
+      - '.github/workflows/compilar-teclado.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-royalkeys:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android 28 and NDK
+        run: sdkmanager "platforms;android-28" "build-tools;28.0.3" "ndk;16.1.4479499"
+      - name: Extract isolated keyboard project
+        run: mkdir -p teclado-acessivel/build-src && unzip -q teclado-acessivel/teclado-acessivel-project.zip -d teclado-acessivel/build-src
+      - name: Build debug APK
+        working-directory: teclado-acessivel/build-src/Teclado_Acessivel_Lua_Android
+        run: |
+          printf 'sdk.dir=%s\n' "$ANDROID_HOME" > local.properties
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+      - name: Upload APK artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: royalkeys-debug-apk
+          path: teclado-acessivel/build-src/Teclado_Acessivel_Lua_Android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: warn
+          retention-days: 14
