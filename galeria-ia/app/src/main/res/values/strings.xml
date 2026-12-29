@@ -37,9 +37,9 @@
     <string name="settings_capture_mode">Selecionar modo de captura</string>
     <string name="settings_auto">Automático</string>
     <string name="settings_manual">Manual</string>
-    <string name="camera_document_guidance">Place the sheet on a flat surface. Aim from above and keep all four corners visible.</string>
-    <string name="camera_person_guidance">Center the face in the frame and find good lighting.</string>
-    <string name="camera_no_document">I cannot locate the page yet. Place it flat, use good lighting, and keep all four corners visible.</string>
+    <string name="camera_document_guidance">Pouse a folha numa superfície plana. Aponte a câmara de cima, mantenha os quatro cantos visíveis e mova o telefone devagar até localizar a folha inteira.</string>
+    <string name="camera_person_guidance">Centralize o rosto no enquadramento, mantenha o rosto inteiro visível e procure boa iluminação.</string>
+    <string name="camera_no_document">Ainda não localizo a folha. Coloque-a plana, com boa luz e os quatro cantos visíveis.</string>
     <string name="camera_move_left">Mova o telefone para a esquerda</string>
     <string name="camera_move_right">Mova o telefone para a direita</string>
     <string name="camera_move_up">Mova o telefone para cima</string>
