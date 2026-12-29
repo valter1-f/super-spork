@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><string name="camera_status_front">সামনের ক্যামেরা নির্বাচন করা হয়েছে।</string>
+    <string name="camera_status_back">পেছনের ক্যামেরা নির্বাচন করা হয়েছে।</string>
+    <string name="camera_status_flash_on">ফ্ল্যাশ চালু।</string>
+    <string name="camera_status_flash_off">ফ্ল্যাশ বন্ধ।</string>
+    <string name="camera_status_flash_unavailable">এই ক্যামেরায় ফ্ল্যাশ পাওয়া যায় না।</string>
+    <string name="camera_status_flash_failed">ফ্ল্যাশ পরিবর্তন করা যায়নি।</string>
+    <string name="camera_status_face_detected">মুখ শনাক্ত হয়েছে। ফ্রেম ঠিক করুন।</string>
+    <string name="camera_status_document_detected">পাতা শনাক্ত হয়েছে। ফ্রেম ঠিক করুন।</string>
+    <string name="camera_status_face_missing">এখনও মুখ খুঁজে পাইনি। ফোনটি নিজের দিকে ধরুন।</string>
+    <string name="camera_status_document_missing">এখনও পাতাটি খুঁজে পাইনি। সমতল করে রাখুন, ভালো আলো দিন এবং চারটি কোণ দেখান।</string>
+    <string name="camera_status_move_left">ফোনটি একটু বামে সরান।</string>
+    <string name="camera_status_move_right">ফোনটি একটু ডানে সরান।</string>
+    <string name="camera_status_move_up">ফোনটি একটু ওপরে তুলুন।</string>
+    <string name="camera_status_move_down">ফোনটি একটু নিচে নামান।</string>
+    <string name="camera_status_move_near">ফোনটি একটু কাছে আনুন।</string>
+    <string name="camera_status_move_far">ফোনটি একটু দূরে নিন।</string>
+    <string name="camera_status_face_ready_auto">মুখটি ঠিকভাবে ফ্রেমে আছে। ছবি তোলা হচ্ছে।</string>
+    <string name="camera_status_face_ready_manual">মুখটি ঠিকভাবে ফ্রেমে আছে। এখন ছবি তুলতে পারেন।</string>
+    <string name="camera_status_document_ready_auto">পাতাটি ঠিকভাবে ফ্রেমে আছে। ছবি তোলা হচ্ছে।</string>
+    <string name="camera_status_document_ready_manual">পাতাটি ঠিকভাবে ফ্রেমে আছে। এখন ছবি তুলতে পারেন।</string>
+    <string name="camera_status_person_start">মুখের দিকে ফোন ধরুন। ফ্রেম ঠিক করতে আমি নির্দেশনা দেব।</string>
+    <string name="camera_status_document_start">পাতার দিকে ফোন ধরুন। ফ্রেম ঠিক করতে আমি নির্দেশনা দেব।</string>
+    <string name="camera_status_face_detection_unavailable">মুখ শনাক্তকরণ পাওয়া যাচ্ছে না। আপনি ফ্রেম ঠিক করে নিজে ছবি তুলতে পারেন।</string>
+</resources>
