@@ -62,16 +62,16 @@
     <string name="status_today_analyses">Analyses terminées aujourd’hui : %1$d</string>
     <string name="status_model_current">Modèle actuel : %1$s</string>
     <plurals name="status_image_count">
-        <item quantity="one">Image %1$d sélectionnée</item>
-        <item quantity="other">Images %1$d sélectionnées</item>
+        <item quantity="one">%1$d image sélectionnée</item>
+        <item quantity="other">%1$d images sélectionnées</item>
     </plurals>
-    <string name="ui_ai_gallery_8c9ef166" formatted="false">Galerie Ai</string>
+    <string name="ui_ai_gallery_8c9ef166" formatted="false">Ai Gallery</string>
     <string name="ui_escolhe_onde_queres_entrar_dc143a4a" formatted="false">Choisissez où aller</string>
     <string name="ui_assistente_4bd9b3f3" formatted="false">Assistant</string>
     <string name="ui_galeria_96dcc168" formatted="false">Galerie</string>
     <string name="ui_historico_bea29e92" formatted="false">Historique</string>
     <string name="ui_definicoes_f428da23" formatted="false">Paramètres</string>
-    <string name="ui_inicio_fc2c7400" formatted="false">Maison</string>
+    <string name="ui_inicio_fc2c7400" formatted="false">Accueil</string>
     <string name="ui_voltar_6da1db5a" formatted="false">Retour</string>
     <string name="ui_conversa_com_ia_0ee741b8" formatted="false">Chat IA</string>
     <string name="ui_mensagens_d3b297e4" formatted="false">Messages</string>
@@ -79,13 +79,13 @@
     <string name="ui_escreve_uma_mensagem_a42d56ba" formatted="false">Écrire un message</string>
     <string name="ui_enviar_mensagem_87ae45ef" formatted="false">Envoyer un message</string>
     <string name="ui_enviar_mensagem_ao_assistente_577a650c" formatted="false">Envoyer un message à l\'Assistant</string>
-    <string name="ui_voltar_ao_inicio_e_escolher_uma_seccao_a5d518bf" formatted="false">Rentrez chez vous et choisissez une section</string>
-    <string name="ui_voltar_ao_inicio_para_escolher_uma_secca_fafb7a1f" formatted="false">Rentrez chez vous et choisissez une section</string>
+    <string name="ui_voltar_ao_inicio_e_escolher_uma_seccao_a5d518bf" formatted="false">Retournez à l’accueil et choisissez une rubrique</string>
+    <string name="ui_voltar_ao_inicio_para_escolher_uma_secca_fafb7a1f" formatted="false">Retournez à l’accueil pour choisir une rubrique</string>
     <string name="ui_historico_de_conversas_d3ec264a" formatted="false">Historique des discussions</string>
     <string name="ui_iniciar_nova_conversa_17db308f" formatted="false">Démarrer une nouvelle discussion</string>
     <string name="ui_a_sua_galeria_com_inteligencia_71b9ffd9" formatted="false">Votre galerie intelligente</string>
     <string name="ui_abrir_galeria_82670a3e" formatted="false">Ouvrir la galerie</string>
-    <string name="ui_abrir_camara_10b5631d" formatted="false">Caméra ouverte</string>
+    <string name="ui_abrir_camara_10b5631d" formatted="false">Ouvrir l’appareil photo</string>
     <string name="ui_pessoa_7c409fe6" formatted="false">Personne</string>
     <string name="ui_documento_8ae11c99" formatted="false">Document</string>
     <string name="ui_orientar_a_camara_para_uma_pessoa_b2ced159" formatted="false">Guidez la caméra vers une personne</string>
@@ -102,37 +102,37 @@
     <string name="ui_idioma_das_respostas_0057729d" formatted="false">Langue de réponse</string>
     <string name="ui_portugues_053aa1d8" formatted="false">Portugais</string>
     <string name="ui_alto_contraste_aa617875" formatted="false">Contraste élevé</string>
-    <string name="ui_escuro_suave_41873bdc" formatted="false">Doux et sombre</string>
-    <string name="ui_claro_21f72c3c" formatted="false">Lumière</string>
-    <string name="ui_repor_configuracoes_padrao_63a83969" formatted="false">Réinitialiser les paramètres aux valeurs par défaut</string>
+    <string name="ui_escuro_suave_41873bdc" formatted="false">Mode sombre doux</string>
+    <string name="ui_claro_21f72c3c" formatted="false">Clair</string>
+    <string name="ui_repor_configuracoes_padrao_63a83969" formatted="false">Rétablir les paramètres par défaut</string>
     <string name="ui_so_texto_sem_miniaturas_dbcbcaba" formatted="false">Texte uniquement, pas de vignettes</string>
     <string name="ui_mostrar_chave_enquanto_escrevo_91208db9" formatted="false">Afficher la clé lors de la saisie</string>
     <string name="ui_guardar_chave_cifrada_3291238f" formatted="false">Enregistrer la clé chiffrée</string>
     <string name="ui_criar_nova_chave_api_3d343efe" formatted="false">Créer une nouvelle clé API</string>
     <string name="ui_carregar_modelos_da_conta_11c91feb" formatted="false">Charger des modèles de compte</string>
     <string name="ui_modelo_automatico_ce6b1abf" formatted="false">Modèle automatique</string>
-    <string name="ui_escolher_automaticamente_um_modelo_com_v_faf3a9f6" formatted="false">Choisissez automatiquement un modèle de vision</string>
-    <string name="ui_analises_concluidas_hoje_99c6d2e2" formatted="false">« Analyses terminées aujourd\'hui : »</string>
+    <string name="ui_escolher_automaticamente_um_modelo_com_v_faf3a9f6" formatted="false">Choisir automatiquement un modèle compatible avec les images</string>
+    <string name="ui_analises_concluidas_hoje_99c6d2e2" formatted="false">Analyses terminées aujourd’hui : </string>
     <string name="ui_sobre_23930282" formatted="false">À propos</string>
     <string name="ui_pequeno_be1abd73" formatted="false">Petit</string>
     <string name="ui_normal_45e118d0" formatted="false">Normale</string>
-    <string name="ui_grande_0b6d3bae" formatted="false">Grand</string>
-    <string name="ui_muito_grande_66bcd6b4" formatted="false">Très grand</string>
-    <string name="ui_lenta_208fab55" formatted="false">Lent</string>
+    <string name="ui_grande_0b6d3bae" formatted="false">Grande</string>
+    <string name="ui_muito_grande_66bcd6b4" formatted="false">Très grande</string>
+    <string name="ui_lenta_208fab55" formatted="false">Lente</string>
     <string name="ui_rapida_b9457f41" formatted="false">Rapide</string>
-    <string name="ui_pequena_4f6fe2d4" formatted="false">Court</string>
-    <string name="ui_muito_extensa_9ca6e885" formatted="false">Très longtemps</string>
+    <string name="ui_pequena_4f6fe2d4" formatted="false">Courte</string>
+    <string name="ui_muito_extensa_9ca6e885" formatted="false">Très longue</string>
     <string name="ui_automatico_c9c992be" formatted="false">Automatique</string>
     <string name="ui_manual_4e836fdc" formatted="false">Manuel</string>
     <string name="ui_guardar_foto_f68972be" formatted="false">Enregistrer la photo</string>
     <string name="ui_recortar_imagem_587f1cc7" formatted="false">Recadrer l\'image</string>
     <string name="ui_girar_imagem_90_6f6958d2" formatted="false">Faire pivoter l\'image de 90°</string>
     <string name="ui_cancelar_c111e0ab" formatted="false">Annuler</string>
-    <string name="ui_aplicar_recorte_5dd161d3" formatted="false">Appliquer la culture</string>
+    <string name="ui_aplicar_recorte_5dd161d3" formatted="false">Appliquer le recadrage</string>
     <string name="ui_mensagem_eaffb630" formatted="false">Message</string>
-    <string name="ui_copiar_88541077" formatted="false">Copie</string>
+    <string name="ui_copiar_88541077" formatted="false">Copier</string>
     <string name="ui_apagar_5733a8c2" formatted="false">Supprimer</string>
-    <string name="ui_renomear_5f9fc71a" formatted="false">Rebaptiser</string>
+    <string name="ui_renomear_5f9fc71a" formatted="false">Renommer</string>
     <string name="ui_guardar_a0b626d6" formatted="false">Sauvegarder</string>
     <string name="ui_confirmar_81b4b67f" formatted="false">Confirmer</string>
     <string name="ui_continuar_b8cb6f8b" formatted="false">Continuer</string>
@@ -157,7 +157,7 @@
     <string name="ui_acesso_ao_microfone_recusado_2c141ee4" formatted="false">Accès au microphone refusé</string>
     <string name="ui_permitir_acesso_ao_microfone_4a847e99" formatted="false">Autoriser l\'accès au microphone</string>
     <string name="ui_abrir_definicoes_6a8150f4" formatted="false">Ouvrir les paramètres</string>
-    <string name="ui_descricao_apagada_76b47f0c" formatted="false">Descriptif supprimé.</string>
+    <string name="ui_descricao_apagada_76b47f0c" formatted="false">Description supprimée.</string>
     <string name="ui_historico_apagado_08fe1fe3" formatted="false">Historique effacé.</string>
     <string name="ui_imagem_anexada_ao_proximo_pedido_15e5e2a6" formatted="false">Image jointe à la prochaine demande.</string>
     <string name="ui_fotografia_capturada_3dae5c89" formatted="false">Photo capturée.</string>
@@ -189,9 +189,9 @@
     <string name="ui_cache_de_descricoes_30953153" formatted="false">Cache de descriptions</string>
     <string name="ui_cancelar_analise_dfba83ba" formatted="false">Annuler l\'analyse</string>
     <string name="ui_ditado_por_voz_5d62597c" formatted="false">Dictée vocale</string>
-    <string name="ui_escolher_automaticamente_um_modelo_mistr_3003e125" formatted="false">Choisissez automatiquement un modèle de vision Mistral</string>
+    <string name="ui_escolher_automaticamente_um_modelo_mistr_3003e125" formatted="false">Choisir automatiquement un modèle Mistral compatible avec les images</string>
     <string name="ui_escolher_uma_imagem_para_perguntar_ao_as_8c3d93e8" formatted="false">Choisissez une image à propos de laquelle demander à l\'Assistant</string>
-    <string name="ui_flash_b6248223" formatted="false">Éclair</string>
+    <string name="ui_flash_b6248223" formatted="false">Flash</string>
     <string name="ui_ha_perigo_3b056c67" formatted="false">Y a-t-il un danger ?</string>
     <string name="ui_idioma_de_destino_da_traducao_01866aaa" formatted="false">Langue cible de la traduction</string>
     <string name="ui_imagem_analisada_1773a9b0" formatted="false">Image analysée</string>
@@ -211,16 +211,16 @@
     <string name="ui_pre_processar_documento_antes_do_envio_ba0c91bd" formatted="false">Prétraiter le document avant de l\'envoyer</string>
     <string name="ui_pre_visualizacao_da_camara_orientadora_d051b6d8" formatted="false">Aperçu guidé de la caméra</string>
     <string name="ui_pre_visualizacao_das_imagens_selecionada_98ff3af7" formatted="false">Aperçu des images sélectionnées</string>
-    <string name="ui_que_horas_mostra_e462b15c" formatted="false">A quelle heure ça s\'affiche ?</string>
+    <string name="ui_que_horas_mostra_e462b15c" formatted="false">Quelle heure indique-t-elle ?</string>
     <string name="ui_recortar_imagem_anexada_cd7d01cf" formatted="false">Recadrer l\'image ci-jointe</string>
     <string name="ui_remover_4bd4ea83" formatted="false">Retirer</string>
-    <string name="ui_remover_a_chave_api_deste_dispositivo_20d72018" formatted="false">Supprimer la clé API de cet appareil ?</string>
+    <string name="ui_remover_a_chave_api_deste_dispositivo_20d72018" formatted="false">Supprimer la clé API de cet appareil ?</string>
     <string name="ui_renomear_analise_e284002f" formatted="false">Renommer l\'analyse</string>
     <string name="ui_renomear_conversa_4fd6e230" formatted="false">Renommer la conversation</string>
     <string name="ui_selecionar_modo_de_analise_da_imagem_a4b94122" formatted="false">Sélectionnez le mode d\'analyse d\'image</string>
     <string name="ui_so_texto_sem_miniaturas_no_historico_ger_03737f04" formatted="false">Texte uniquement, sans vignettes dans l\'historique de la Galerie</string>
     <string name="ui_tem_texto_274c48ec" formatted="false">Contient-il du texte ?</string>
-    <string name="ui_tentar_analise_novamente_e73ac32c" formatted="false">Réessayez l\'analyse</string>
+    <string name="ui_tentar_analise_novamente_e73ac32c" formatted="false">Réessayer l’analyse</string>
     <string name="ui_tirar_foto_0f23e2ed" formatted="false">Prendre une photo</string>
     <string name="ui_tirar_foto_manualmente_sem_aguardar_a_ca_57eb5185" formatted="false">Prenez une photo manuellement sans attendre la capture automatique</string>
     <string name="ui_todas_as_conversas_e_mensagens_guardadas_f646c291" formatted="false">Toutes les conversations et messages enregistrés sur cet appareil seront supprimés, y compris le texte non envoyé dans la conversation en cours. L’historique des analyses ne sera pas affecté. Cette action ne peut pas être annulée.</string>
@@ -236,37 +236,37 @@
     <string name="ui_documento_multipagina_195ac687" formatted="false">Document de plusieurs pages</string>
     <string name="ui_produto_ou_rotulo_0bfa2481" formatted="false">Produit ou étiquette</string>
     <string name="ui_comparar_imagens_dabc966e" formatted="false">Comparez les images</string>
-    <string name="ui_a_outra_camara_nao_esta_disponivel_a0cf446c" formatted="false">L\'autre caméra n\'est pas disponible.</string>
+    <string name="ui_a_outra_camara_nao_esta_disponivel_a0cf446c" formatted="false">L’autre appareil photo n’est pas disponible.</string>
     <string name="ui_flash_indisponivel_para_esta_camara_92cf4067" formatted="false">Le flash n\'est pas disponible pour cet appareil photo.</string>
-    <string name="ui_flash_indisponivel_19aa36c8" formatted="false">Flash n\'est pas disponible.</string>
+    <string name="ui_flash_indisponivel_19aa36c8" formatted="false">Flash indisponible.</string>
     <string name="ui_flash_ligado_c9c08a60" formatted="false">Flash activé</string>
     <string name="ui_flash_desligado_d5ef87f8" formatted="false">Flash éteint</string>
     <string name="ui_nao_foi_possivel_alterar_o_flash_6f1d99b9" formatted="false">Impossible de changer le flash.</string>
     <string name="ui_aguarde_a_camara_ficar_pronta_ed9126ed" formatted="false">Attendez que la caméra soit prête.</string>
     <string name="ui_nao_foi_possivel_iniciar_a_camara_orient_0e514753" formatted="false">Impossible de démarrer la caméra guidée. Vérifiez l\'autorisation et réessayez.</string>
-    <string name="ui_a_detecao_de_rosto_nao_esta_disponivel_p_f53fb492" formatted="false">La détection des visages n\'est pas disponible. Vous pouvez cadrer la photo et prendre la photo manuellement.</string>
-    <string name="ui_rosto_nao_detectado_traga_o_telefone_par_51cf20c0" formatted="false">Visage non détecté. Apportez le téléphone devant vous.</string>
+    <string name="ui_a_detecao_de_rosto_nao_esta_disponivel_p_f53fb492" formatted="false">La détection des visages n’est pas disponible. Vous pouvez cadrer la photo et la prendre manuellement.</string>
+    <string name="ui_rosto_nao_detectado_traga_o_telefone_par_51cf20c0" formatted="false">Visage non détecté. Rapprochez le téléphone de votre visage.</string>
     <string name="ui_rosto_nao_detectado_c0bb6d67" formatted="false">Visage non détecté</string>
     <string name="ui_mova_o_telefone_para_a_esquerda_a2cdbf7c" formatted="false">Déplacez le téléphone vers la gauche</string>
     <string name="ui_mova_o_telefone_para_a_direita_b54a593f" formatted="false">Déplacez le téléphone vers la droite</string>
     <string name="ui_mova_o_telefone_para_cima_085d5db5" formatted="false">Déplacez le téléphone vers le haut</string>
-    <string name="ui_mova_o_telefone_para_baixo_563e9c52" formatted="false">Descendez le téléphone</string>
-    <string name="ui_aproxime_um_pouco_o_telefone_039bbc0f" formatted="false">Rapprochez le téléphone un peu</string>
+    <string name="ui_mova_o_telefone_para_baixo_563e9c52" formatted="false">Déplacez le téléphone vers le bas</string>
+    <string name="ui_aproxime_um_pouco_o_telefone_039bbc0f" formatted="false">Rapprochez légèrement le téléphone</string>
     <string name="ui_afaste_um_pouco_o_telefone_717cd335" formatted="false">Éloignez un peu le téléphone</string>
-    <string name="ui_perfeito_aguarde_477b5052" formatted="false">Parfait! S\'il vous plaît, attendez…</string>
-    <string name="ui_perfeito_pode_tocar_no_botao_para_tirar_79e323b9" formatted="false">Parfait! Appuyez sur le bouton pour prendre la photo.</string>
-    <string name="ui_ainda_nao_localizo_a_folha_coloque_a_pla_6d3a8606" formatted="false">Je n\'arrive pas encore à localiser la page. Placez-le à plat, utilisez un bon éclairage et gardez les quatre coins visibles.</string>
+    <string name="ui_perfeito_aguarde_477b5052" formatted="false">Parfait ! Veuillez patienter…</string>
+    <string name="ui_perfeito_pode_tocar_no_botao_para_tirar_79e323b9" formatted="false">Parfait ! Vous pouvez appuyer sur le bouton pour prendre la photo.</string>
+    <string name="ui_ainda_nao_localizo_a_folha_coloque_a_pla_6d3a8606" formatted="false">Je ne repère pas encore la feuille. Posez-la à plat, dans un endroit bien éclairé, en gardant les quatre coins visibles.</string>
     <string name="ui_para_enquadrar_a_folha_74851496" formatted="false">"Pour encadrer la page : "</string>
     <string name="ui_pouse_a_folha_numa_superficie_plana_apon_073087f2" formatted="false">Placez la feuille sur une surface plane. Visez d’en haut et gardez les quatre coins visibles.</string>
     <string name="ui_centralize_o_rosto_no_enquadramento_e_pr_09aaf6a9" formatted="false">Centrez le visage dans le cadre et trouvez un bon éclairage.</string>
-    <string name="ui_nao_foi_possivel_focar_tente_novamente_bc2e6d7c" formatted="false">Impossible de se concentrer. Essayer à nouveau.</string>
-    <string name="ui_nao_foi_possivel_tirar_a_foto_tente_nova_f6588765" formatted="false">Impossible de prendre la photo. Essayer à nouveau.</string>
-    <string name="ui_modo_de_analise_a644898c" formatted="false">« Mode analyse : »</string>
+    <string name="ui_nao_foi_possivel_focar_tente_novamente_bc2e6d7c" formatted="false">Impossible de faire la mise au point. Réessayez.</string>
+    <string name="ui_nao_foi_possivel_tirar_a_foto_tente_nova_f6588765" formatted="false">Impossible de prendre la photo. Réessayez.</string>
+    <string name="ui_modo_de_analise_a644898c" formatted="false">Mode d’analyse : </string>
     <string name="ui_opcoes_de_documento_778295f6" formatted="false">Options de documents</string>
     <string name="ui_tipo_de_documento_ac7906ca" formatted="false">Type de document</string>
     <string name="ui_tipo_de_documento_ca668a57" formatted="false">"Type de document : "</string>
     <string name="ui_formato_da_resposta_de_documento_0aa9579e" formatted="false">Format de réponse du document</string>
-    <string name="ui_formato_da_resposta_de_documento_6252bb2a" formatted="false">"Format de réponse du document : "</string>
+    <string name="ui_formato_da_resposta_de_documento_6252bb2a" formatted="false">Format de réponse du document : </string>
     <string name="ui_texto_simples_fcce5c3a" formatted="false">Texte brut</string>
     <string name="ui_estruturado_6d42d8b0" formatted="false">Structuré</string>
     <string name="ui_csv_para_tabelas_5c0b2c72" formatted="false">CSV pour les tableaux</string>
@@ -283,18 +283,18 @@
     <string name="ui_modo_de_analise_dc3915f1" formatted="false">Mode analyse</string>
     <string name="ui_manual_a_app_orienta_o_enquadramento_e_e_a51612fd" formatted="false">Manuel : l\'application guide le cadrage et attend que vous appuyiez sur Prendre une photo.</string>
     <string name="ui_versao_em_desenvolvimento_0_1_0_wip_1fcfb411" formatted="false">Version de développement : 0.1.0-wip</string>
-    <string name="ui_desenvolvedor_valter_fernando_manuessa_d_c93bd25f" formatted="false">Développeur : Valter Fernando Manuessa (Dr Mário)</string>
-    <string name="ui_20262027_direitos_preservados_621f8f4b" formatted="false">© 2026-2027. Tous droits réservés.</string>
-    <string name="ui_modelo_atual_6c714836" formatted="false">"Modèle actuel : "</string>
+    <string name="ui_desenvolvedor_valter_fernando_manuessa_d_c93bd25f" formatted="false">Développeur : Valter Fernando Manuessa (Dr. Mário)</string>
+    <string name="ui_20262027_direitos_preservados_621f8f4b" formatted="false">© 2026–2027. Tous droits réservés.</string>
+    <string name="ui_modelo_atual_6c714836" formatted="false">Modèle actuel : </string>
     <string name="ui_nao_selecionado_503a1765" formatted="false">non sélectionné</string>
     <string name="ui_introduza_ou_substitua_a_chave_api_mistr_a5a25f93" formatted="false">Saisir ou remplacer la clé API Mistral</string>
     <string name="ui_introduza_uma_chave_antes_de_guardar_7a136d0d" formatted="false">Entrez une clé avant de sauvegarder.</string>
-    <string name="ui_chave_cifrada_e_guardada_neste_dispositi_f710875b" formatted="false">Clé cryptée et enregistrée sur cet appareil.</string>
+    <string name="ui_chave_cifrada_e_guardada_neste_dispositi_f710875b" formatted="false">Clé chiffrée et enregistrée sur cet appareil.</string>
     <string name="ui_remover_chave_guardada_ddab92d8" formatted="false">Supprimer la clé enregistrée</string>
-    <string name="ui_guardar_como_markdown_f42ade06" formatted="false">Enregistrer sous Markdown</string>
+    <string name="ui_guardar_como_markdown_f42ade06" formatted="false">Enregistrer au format Markdown</string>
     <string name="ui_guardar_como_html_2a76c0f0" formatted="false">Enregistrer au format HTML</string>
-    <string name="ui_perguntar_sobre_a_imagem_26862c05" formatted="false">Renseignez-vous sur l\'image</string>
-    <string name="ui_copiar_apenas_tabelas_csv_0fc98014" formatted="false">Copier les tableaux uniquement (CSV)</string>
+    <string name="ui_perguntar_sobre_a_imagem_26862c05" formatted="false">Poser une question sur l’image</string>
+    <string name="ui_copiar_apenas_tabelas_csv_0fc98014" formatted="false">Copier uniquement les tableaux (CSV)</string>
     <string name="ui_tabelas_copiadas_1614e824" formatted="false">Tableaux copiés.</string>
     <string name="ui_esquerda_455347fa" formatted="false">Gauche (%)</string>
     <string name="ui_topo_0938a14b" formatted="false">Haut (%)</string>
@@ -310,14 +310,14 @@
     <string name="ui_modelo_de_ia_61bc7398" formatted="false">"Modèle IA : "</string>
     <string name="ui_conversa_d8ca8cdb" formatted="false">"Conversation : "</string>
     <string name="ui_imagem_2e8bb1f8" formatted="false">"Image "</string>
-    <string name="ui_incluir_imagem_d78817ed" formatted="false">"Inclure l\'image"</string>
-    <string name="ui_pre_visualizar_imagem_b6827dc1" formatted="false">"Image d\'aperçu"</string>
-    <string name="ui_remover_imagem_f93e67a8" formatted="false">"Supprimer l\'image"</string>
+    <string name="ui_incluir_imagem_d78817ed" formatted="false">Inclure l’image </string>
+    <string name="ui_pre_visualizar_imagem_b6827dc1" formatted="false">Prévisualiser l’image </string>
+    <string name="ui_remover_imagem_f93e67a8" formatted="false">Supprimer l’image </string>
     <string name="ui_resposta_parcial_do_assistente_ddf93284" formatted="false">« Réponse partielle de l\'Assistant : »</string>
     <string name="ui_resultado_da_analise_mais_recente_870ae99f" formatted="false">"Dernier résultat d\'analyse : "</string>
-    <string name="ui_descricao_guardada_e34b1034" formatted="false">"Description enregistrée",</string>
-    <string name="ui_traducao_a6ea0bf2" formatted="false">"Traduction - "</string>
-    <string name="ui_as_opcoes_de_edicao_aplicam_se_a_imagem_175502a4" formatted="false">"Les options d\'édition s\'appliquent à l\'image"</string>
+    <string name="ui_descricao_guardada_e34b1034" formatted="false">Description enregistrée, </string>
+    <string name="ui_traducao_a6ea0bf2" formatted="false">Traduction — </string>
+    <string name="ui_as_opcoes_de_edicao_aplicam_se_a_imagem_175502a4" formatted="false">Les options de modification s’appliquent à l’image </string>
     <string name="ui_ainda_nao_existem_conversas_guardadas_815b0d69" formatted="false">Aucune conversation enregistrée pour l\'instant.</string>
     <string name="ui_ainda_nao_ha_descricoes_guardadas_1f35977f" formatted="false">Aucune description enregistrée pour l\'instant.</string>
     <string name="ui_as_descricoes_recentes_ficam_guardadas_n_1d5d184b" formatted="false">Les descriptions récentes sont enregistrées sur cet appareil.</string>
@@ -327,13 +327,13 @@
     <string name="ui_a_mistral_limitou_os_pedidos_aguarde_um_56b229da" formatted="false">Mistral a des demandes à débit limité. Attendez un peu avant de réessayer.</string>
     <string name="ui_a_carregar_modelos_mistral_edf4a894" formatted="false">Chargement des modèles Mistral…</string>
     <string name="ui_a_imagem_nao_esta_disponivel_neste_item_44c1af4b" formatted="false">L’image n’est pas disponible pour cet élément.</string>
-    <string name="ui_a_ouvir_a_tua_fala_13fe71b5" formatted="false">En écoutant votre discours.</string>
+    <string name="ui_a_ouvir_a_tua_fala_13fe71b5" formatted="false">Écoute de votre voix.</string>
     <string name="ui_a_permissao_do_microfone_foi_recusada_o_bd84c15a" formatted="false">L\'autorisation du microphone a été refusée. La dictée vocale n\'a pas démarré.</string>
     <string name="ui_a_processar_o_ditado_9cfab296" formatted="false">Traitement de la dictée…</string>
-    <string name="ui_a_selecao_ja_contem_quatro_imagens_remov_130f1ad9" formatted="false">La sélection contient déjà quatre images. Supprimez-en un pour en ajouter un autre.</string>
+    <string name="ui_a_selecao_ja_contem_quatro_imagens_remov_130f1ad9" formatted="false">La sélection contient déjà quatre images. Supprimez-en une pour en ajouter une autre.</string>
     <string name="ui_a_terminar_o_ditado_c61a2634" formatted="false">Fin de la dictée…</string>
     <string name="ui_a_verificar_a_nitidez_das_imagens_89d14a2e" formatted="false">Vérification de la netteté de l’image…</string>
-    <string name="ui_anexa_uma_imagem_primeiro_9bf183f1" formatted="false">Joindre d\'abord une image.</string>
+    <string name="ui_anexa_uma_imagem_primeiro_9bf183f1" formatted="false">Joignez d’abord une image.</string>
     <string name="ui_analise_renomeada_5d61b220" formatted="false">Analyse renommée.</string>
     <string name="ui_chave_removida_deste_dispositivo_46e05de8" formatted="false">Clé retirée de cet appareil.</string>
     <string name="ui_configuracoes_repostas_a_chave_as_conver_722b1898" formatted="false">Paramètres réinitialisés. La clé, les conversations et l’historique ont été conservés.</string>
@@ -348,7 +348,7 @@
     <string name="ui_falha_ao_carregar_modelos_4fdf5fd4" formatted="false">"Échec du chargement des modèles : "</string>
     <string name="ui_foram_recebidas_apenas_as_primeiras_quat_718f5ad1" formatted="false">Seules les quatre premières images ont été reçues. La transcription va commencer.</string>
     <string name="ui_guarde_uma_chave_mistral_primeiro_6537719c" formatted="false">Enregistrez d\'abord une clé Mistral.</string>
-    <string name="ui_historico_exportado_6ec60e0e" formatted="false">Histoire exportée.</string>
+    <string name="ui_historico_exportado_6ec60e0e" formatted="false">Historique exporté.</string>
     <string name="ui_historico_guardado_em_ficheiro_csv_0fd71293" formatted="false">Historique enregistré sous forme de fichier CSV.</string>
     <string name="ui_imagem_removida_da_mensagem_0b242b60" formatted="false">Image supprimée du message.</string>
     <string name="ui_imagem_removida_da_selecao_f59e38ed" formatted="false">Image supprimée de la sélection.</string>
@@ -356,7 +356,7 @@
     <string name="ui_ja_existe_uma_analise_em_curso_488d30d0" formatted="false">Une analyse est déjà en cours.</string>
     <string name="ui_marque_pelo_menos_uma_imagem_para_analis_d6028253" formatted="false">Sélectionnez au moins une image à analyser.</string>
     <string name="ui_marque_uma_imagem_primeiro_9ef2ab4b" formatted="false">Sélectionnez d\'abord une image.</string>
-    <string name="ui_microfone_ativo_fala_agora_o_texto_sera_44054d1a" formatted="false">Micro actif. Parlez maintenant; le texte sera ajouté et ne sera pas envoyé automatiquement.</string>
+    <string name="ui_microfone_ativo_fala_agora_o_texto_sera_44054d1a" formatted="false">Microphone activé. Parlez maintenant ; le texte sera ajouté et ne sera pas envoyé automatiquement.</string>
     <string name="ui_nova_conversa_criada_16a596e1" formatted="false">Nouvelle conversation créée.</string>
     <string name="ui_nao_foi_escolhida_nenhuma_imagem_c9259151" formatted="false">Aucune image n\'a été sélectionnée.</string>
     <string name="ui_nao_foi_indicado_um_ficheiro_para_guarda_999ce708" formatted="false">Aucun fichier n\'a été spécifié pour l\'enregistrement.</string>
@@ -374,21 +374,21 @@
     <string name="ui_nao_foi_possivel_iniciar_o_ditado_verifi_ce8a36b2" formatted="false">Impossible de démarrer la dictée. Vérifiez le service de reconnaissance vocale Android.</string>
     <string name="ui_nao_foi_possivel_partilhar_a_imagem_e_a_af849918" formatted="false">Impossible de partager l\'image et la description.</string>
     <string name="ui_nao_foi_possivel_partilhar_a_imagem_guar_b40f5005" formatted="false">Impossible de partager l\'image enregistrée.</string>
-    <string name="ui_nao_foi_possivel_preparar_a_resposta_em_bc721ce8" formatted="false">Impossible de préparer la réponse diffusée.</string>
+    <string name="ui_nao_foi_possivel_preparar_a_resposta_em_bc721ce8" formatted="false">Impossible de préparer la réponse en continu.</string>
     <string name="ui_nao_foi_possivel_preparar_o_documento_a_e71eb3a6" formatted="false">Impossible de préparer le document. La réponse a été conservée dans la conversation.</string>
-    <string name="ui_nao_foi_possivel_processar_a_fotografia_1f193b16" formatted="false">Impossible de traiter la photo. Essayer à nouveau.</string>
+    <string name="ui_nao_foi_possivel_processar_a_fotografia_1f193b16" formatted="false">Impossible de traiter la photo. Réessayez.</string>
     <string name="ui_nao_foi_possivel_proteger_a_chave_com_o_65f879bc" formatted="false">Impossible de protéger la clé avec le stockage sécurisé Android.</string>
     <string name="ui_nao_foi_possivel_recortar_a_imagem_origi_c9e16916" formatted="false">Impossible de recadrer. L\'image originale a été conservée.</string>
     <string name="ui_nao_foi_possivel_renomear_as_analises_gu_ae900202" formatted="false">Impossible de renommer ; les analyses sauvegardées ont été conservées.</string>
     <string name="ui_nao_foi_possivel_terminar_o_ditado_3e63ab82" formatted="false">Impossible de terminer la dictée.</string>
     <string name="ui_nao_foi_possivel_transformar_a_imagem_ad6e82a7" formatted="false">Impossible de transformer l\'image.</string>
-    <string name="ui_nao_foi_reconhecida_nenhuma_fala_18b1abcb" formatted="false">Aucun discours n\'a été reconnu.</string>
+    <string name="ui_nao_foi_reconhecida_nenhuma_fala_18b1abcb" formatted="false">Aucune parole n’a été reconnue.</string>
     <string name="ui_nao_ha_um_servico_de_reconhecimento_de_v_490e7123" formatted="false">Aucun service de reconnaissance vocale n\'est disponible sur cet appareil.</string>
     <string name="ui_seleciona_um_modelo_mistral_nas_definico_9ff71e84" formatted="false">Sélectionnez un modèle Mistral dans Paramètres avant l\'envoi.</string>
     <string name="ui_selecione_um_modelo_mistral_nas_definico_69a87ab4" formatted="false">Sélectionnez un modèle Mistral dans Paramètres avant d\'analyser.</string>
     <string name="ui_selecao_removida_a6ec76e5" formatted="false">Sélection supprimée.</string>
-    <string name="ui_a_resposta_nao_contem_tabelas_fa2e6142" formatted="false">La réponse ne contient aucune table.</string>
-    <string name="ui_a_voz_do_android_ainda_nao_esta_disponiv_6c36de74" formatted="false">La parole Android n\'est pas encore disponible.</string>
+    <string name="ui_a_resposta_nao_contem_tabelas_fa2e6142" formatted="false">La réponse ne contient aucun tableau.</string>
+    <string name="ui_a_voz_do_android_ainda_nao_esta_disponiv_6c36de74" formatted="false">La synthèse vocale Android n’est pas encore disponible.</string>
     <string name="ui_carregue_e_selecione_um_modelo_nas_confi_7ca40d56" formatted="false">Chargez et sélectionnez un modèle dans Paramètres.</string>
     <string name="ui_guarde_a_sua_chave_api_nas_configuracoes_cbca4bcb" formatted="false">Enregistrez votre clé API dans Paramètres.</string>
     <string name="ui_guarde_uma_chave_mistral_nas_definicoes_010167ea" formatted="false">Enregistrez une clé Mistral dans Paramètres avant de l\'analyser.</string>
@@ -422,8 +422,8 @@
     <string name="ui_toca_para_abrir_mantem_pressionado_para_90c4e148" formatted="false">Appuyez pour ouvrir ; appuyez longuement pour les options.</string>
     <string name="ui_conteudo_pronto_escolhe_onde_guardar_o_d_42b8f5a5" formatted="false">Le contenu est prêt. Choisissez où enregistrer le document.</string>
     <string name="ui_nao_foi_possivel_traduzir_para_803bd777" formatted="false">"Impossible de traduire par"</string>
-    <string name="ui_traducao_para_d9c78c59" formatted="false">"Traduction en"</string>
-    <string name="ui_a_traduzir_a_descricao_para_01522155" formatted="false">"Traduire la description en"</string>
+    <string name="ui_traducao_para_d9c78c59" formatted="false">Traduction en </string>
+    <string name="ui_a_traduzir_a_descricao_para_01522155" formatted="false">Traduction de la description en </string>
     <string name="ui_traducao_concluida_0ca11c71" formatted="false">Traduction terminée.</string>
     <string name="ui_a_conta_nao_confirmou_modelos_compativei_28e4c9cf" formatted="false">Le compte n’a confirmé aucun modèle compatible avec les images.</string>
     <string name="ui_nao_foi_possivel_consultar_os_modelos_ht_30dcbebc" formatted="false">"Impossible de récupérer les modèles (HTTP "</string>
@@ -459,23 +459,23 @@
     <string name="ui_copiar_descricao_aa38b195" formatted="false">Copier la description</string>
     <string name="ui_guardar_como_pdf_95b84807" formatted="false">Enregistrer au format PDF</string>
     <string name="ui_guardar_como_txt_84b29912" formatted="false">Enregistrer au format TXT</string>
-    <string name="ui_guardar_como_word_ba033f20" formatted="false">Enregistrer sous Word</string>
+    <string name="ui_guardar_como_word_ba033f20" formatted="false">Enregistrer au format Word</string>
     <string name="ui_guardar_codigo_como_txt_b8870de2" formatted="false">Enregistrer le code au format TXT</string>
     <string name="ui_partilhar_descricao_f4bba6c1" formatted="false">Description du partage</string>
     <string name="ui_partilhar_imagem_e_descricao_9dfd234f" formatted="false">Partager l\'image et la description</string>
     <string name="ui_salvar_descricao_66e775e3" formatted="false">Enregistrer la description</string>
     <string name="ui_salvar_descricao_pdf_882ad297" formatted="false">Enregistrer la description au format PDF</string>
-    <string name="ui_tentar_enviar_novamente_d077005c" formatted="false">Réessayez d\'envoyer</string>
+    <string name="ui_tentar_enviar_novamente_d077005c" formatted="false">Réessayer l’envoi</string>
     <string name="ui_traduzir_descricao_597421ee" formatted="false">Traduire la description</string>
     <string name="ui_voltar_a_conversa_31171b21" formatted="false">Revenir à la conversation</string>
     <string name="ui_a_conta_nao_devolveu_modelos_977d6310" formatted="false">Le compte n\'a renvoyé aucun modèle.</string>
     <string name="ui_as_margens_nao_deixam_uma_area_util_da_i_55fd2bc5" formatted="false">Les marges ne laissent aucune zone d\'image utilisable.</string>
-    <string name="ui_a_chave_antiga_nao_pode_ser_migrada_com_88db5e56" formatted="false">L\'ancienne clé n\'a pas pu être migrée en toute sécurité. Saisissez-le à nouveau pour le sauvegarder crypté.</string>
+    <string name="ui_a_chave_antiga_nao_pode_ser_migrada_com_88db5e56" formatted="false">L’ancienne clé n’a pas pu être migrée en toute sécurité. Saisissez-la à nouveau pour l’enregistrer chiffrée.</string>
     <string name="ui_recortar_5f33afb1" formatted="false">Recadrer</string>
-    <string name="ui_a_mistral_limitou_os_pedidos_aguarda_ant_ffa04c8e" formatted="false">Mistral a des demandes à débit limité. Attendez avant de réessayer.</string>
+    <string name="ui_a_mistral_limitou_os_pedidos_aguarda_ant_ffa04c8e" formatted="false">Mistral a limité le nombre de requêtes. Attendez avant de réessayer.</string>
     <string name="ui_a_conversa_foi_apagada_a_resposta_nao_fo_4f8447c1" formatted="false">La conversation a été supprimée ; la réponse n\'a pas été enregistrée.</string>
     <string name="ui_a_preparar_o_documento_ce11165f" formatted="false">Préparation du document…</string>
-    <string name="ui_a_recortar_a_imagem_39979826" formatted="false">Recadrer l\'image…</string>
+    <string name="ui_a_recortar_a_imagem_39979826" formatted="false">Recadrage de l’image…</string>
     <string name="ui_aguarda_que_termine_o_recorte_da_imagem_15b49e24" formatted="false">Attendez la fin du recadrage de l’image.</string>
     <string name="ui_apagar_tudo_062d520c" formatted="false">Supprimer tout</string>
     <string name="ui_enviar_mesmo_assim_35e1e9d8" formatted="false">Envoyer quand même</string>
@@ -486,60 +486,60 @@
     <string name="ui_mensagem_do_assistente_4cd357c7" formatted="false">Message de l\'assistant</string>
     <string name="ui_mensagem_bdb28f20" formatted="false">"Message "</string>
     <string name="ui_de_cf4d5edc" formatted="false">" de "</string>
-    <string name="ui_na_analise_07e04f3c" formatted="false">"dans l\'analyse"</string>
+    <string name="ui_na_analise_07e04f3c" formatted="false"> dans l’analyse</string>
     <string name="ui_de_imagem_4ef4377b" formatted="false"> image</string>
     <string name="ui_pre_visualizada_64190321" formatted="false">Aperçu</string>
     <string name="ui_pre_visualizar_4c329fa7" formatted="false">Aperçu</string>
-    <string name="ui_enviada_em_bc10442e" formatted="false">"Envoyé le"</string>
-    <string name="ui_enviado_em_5cb4c8ba" formatted="false">"Envoyé le"</string>
+    <string name="ui_enviada_em_bc10442e" formatted="false">Envoyée le </string>
+    <string name="ui_enviado_em_5cb4c8ba" formatted="false">Envoyé le </string>
     <string name="ui_mantem_pressionado_para_copiar_ou_apagar_20e6ca12" formatted="false">. Appuyez longuement pour copier ou supprimer.</string>
     <string name="ui_toca_para_abrir_mantem_pressionado_para_d0b3d5c4" formatted="false">. Appuyez pour ouvrir ; appuyez longuement pour les options.</string>
-    <string name="ui_aberta_cb6af384" formatted="false">, ouvrir</string>
-    <string name="ui_favorito_9b48ec17" formatted="false">"Préféré. "</string>
+    <string name="ui_aberta_cb6af384" formatted="false">, ouverte</string>
+    <string name="ui_favorito_9b48ec17" formatted="false">Favori. </string>
     <string name="ui_modelo_27590799" formatted="false">". Modèle: "</string>
-    <string name="ui_mantem_premido_para_abrir_as_opcoes_dest_0b52510e" formatted="false">. Appuyez longuement sur les options de cette analyse.</string>
+    <string name="ui_mantem_premido_para_abrir_as_opcoes_dest_0b52510e" formatted="false">. Appuyez longuement pour ouvrir les options de cette analyse.</string>
     <string name="ui_descricao_pronta_escolhe_onde_guardar_o_b1c2423d" formatted="false">Contenu prêt. Choisissez où enregistrer le document.</string>
     <string name="ui_a_imagem_6418cf14" formatted="false">"Image "</string>
     <string name="ui_alto_contraste_fundo_preto_texto_branco_78ae6c6e" formatted="false">Contraste élevé : fond noir, texte blanc et contours de contrôle clairs pour distinguer chaque élément.</string>
-    <string name="ui_escuro_suave_fundo_escuro_e_texto_claro_29c6cb02" formatted="false">Soft dark : fond sombre et texte clair, avec des couleurs tamisées pour une lecture confortable.</string>
+    <string name="ui_escuro_suave_fundo_escuro_e_texto_claro_29c6cb02" formatted="false">Mode sombre doux : fond sombre et texte clair, avec des couleurs atténuées pour une lecture confortable.</string>
     <string name="ui_claro_fundo_claro_texto_escuro_e_cores_e_1a47fac1" formatted="false">Clair : arrière-plan clair, texte sombre, couleurs et contours qui distinguent les contrôles.</string>
     <string name="ui_maxima_58cc48ab" formatted="false">Maximale</string>
-    <string name="ui_em_analise_344676d3" formatted="false">Analyser</string>
-    <string name="ui_a_preparar_e_enviar_a_mensagem_com_image_6a88690d" formatted="false">Préparer et envoyer le message avec une image…</string>
-    <string name="ui_a_contar_imagens_deafd086" formatted="false">Compter les images</string>
+    <string name="ui_em_analise_344676d3" formatted="false">En cours d’analyse</string>
+    <string name="ui_a_preparar_e_enviar_a_mensagem_com_image_6a88690d" formatted="false">Préparation et envoi du message avec une image…</string>
+    <string name="ui_a_contar_imagens_deafd086" formatted="false">Comptage des images</string>
     <string name="ui_image_619fe1ae" formatted="false">"Image "</string>
-    <string name="ui_pagina_94d4fd98" formatted="false">"Page"</string>
-    <string name="ui_analisada_a_continuar_234b8bdf" formatted="false">" analysé ; continuant. "</string>
+    <string name="ui_pagina_94d4fd98" formatted="false">Page </string>
+    <string name="ui_analisada_a_continuar_234b8bdf" formatted="false"> analysée ; poursuite de l’analyse.</string>
     <string name="ui_a_descricao_da_imagem_recebida_37704776" formatted="false">Description de l\'image reçue.</string>
     <string name="ui_a_resposta_foi_interrompida_a_parte_rece_163fc5f1" formatted="false">La réponse a été interrompue. La pièce reçue a été enregistrée ; vérifiez la conversation avant de réessayer de l\'envoyer.</string>
-    <string name="ui_carregue_os_modelos_nas_configuracoes_a2515bc3" formatted="false">Charger des modèles dans Paramètres</string>
-    <string name="ui_centralize_o_rosto_no_oval_mantenha_o_in_3b5e4e1e" formatted="false">Centrez votre visage dans l’ovale, gardez-le entièrement dans le cadre et trouvez un bon éclairage.</string>
+    <string name="ui_carregue_os_modelos_nas_configuracoes_a2515bc3" formatted="false">Chargez les modèles dans les Paramètres</string>
+    <string name="ui_centralize_o_rosto_no_oval_mantenha_o_in_3b5e4e1e" formatted="false">Centrez votre visage dans l’ovale, gardez-le entièrement dans le cadre et veillez à ce que l’éclairage soit bon.</string>
     <string name="ui_pouse_a_folha_numa_superficie_plana_apon_d13b446c" formatted="false">Placez la page sur une surface plane. Visez l\'appareil photo par le haut, gardez les quatre coins visibles et déplacez lentement le téléphone jusqu\'à ce que la page entière soit détectée.</string>
     <string name="ui_descreva_o_conteudo_da_imagem_e_os_detal_7ee4ca4c" formatted="false">Décrivez le contenu de l\'image et les détails importants.</string>
-    <string name="ui_imagem_ns_incluida_s_na_analise_454c0adc" formatted="false">image(s) incluse(s) dans l\'analyse</string>
+    <string name="ui_imagem_ns_incluida_s_na_analise_454c0adc" formatted="false">image(s) incluse(s) dans l’analyse</string>
     <string name="ui_de_600ccd1b" formatted="false">de</string>
     <string name="ui_pre_visualizacao_da_imagem_selecionada_296f5110" formatted="false">Aperçu de l\'image sélectionnée</string>
     <string name="ui_text_only_9ccbd022" formatted="false">Texte uniquement</string>
     <string name="ui_csv_32811883" formatted="false">CSV</string>
-    <string name="ui_salvar_93bf2d32" formatted="false">Sauvegarder</string>
+    <string name="ui_salvar_93bf2d32" formatted="false">Enregistrer</string>
     <string name="ui_image_50e19fda" formatted="false">Image</string>
     <string name="ui_document_e214b8a2" formatted="false">Document</string>
     <string name="ui_person_8c41ae88" formatted="false">Personne</string>
     <string name="ui_english_649df08a" formatted="false">Anglais</string>
-    <string name="ui_espanol_2001ca08" formatted="false">espagnol</string>
+    <string name="ui_espanol_2001ca08" formatted="false">Espagnol</string>
     <string name="ui_francais_francais_35662b4c" formatted="false">Français — Français</string>
     <string name="ui_deutsch_deutsch_2749da27" formatted="false">Allemand — Allemand</string>
     <string name="ui_italiano_italiano_eb6ca146" formatted="false">Italien — Italien</string>
     <string name="ui_text_1f57ad00" formatted="false">Russe — Russe</string>
-    <string name="ui_text_56e75c81" formatted="false">Chinois — Mandarin</string>
-    <string name="ui_text_7dbe0bad" formatted="false">Japonais — Japonais</string>
-    <string name="ui_text_9c42ae2c" formatted="false">Coréen — Coréen</string>
+    <string name="ui_text_56e75c81" formatted="false">Chinois — mandarin</string>
+    <string name="ui_text_7dbe0bad" formatted="false">Japonais — japonais</string>
+    <string name="ui_text_9c42ae2c" formatted="false">Coréen — coréen</string>
     <string name="ui_kiswahili_kiswahili_cdee7c47" formatted="false">Swahili — Swahili</string>
-    <string name="ui_turkce_turkce_ffb6f4e6" formatted="false">Turc — Turc</string>
-    <string name="ui_text_2626b4f2" formatted="false">Ourdou — Ourdou</string>
+    <string name="ui_turkce_turkce_ffb6f4e6" formatted="false">Turc — turc</string>
+    <string name="ui_text_2626b4f2" formatted="false">Ourdou — ourdou</string>
     <string name="ui_soomaali_soomaali_f5e84c44" formatted="false">Somali — Somali</string>
-    <string name="ui_nederlands_nederlands_af4cce91" formatted="false">Néerlandais — Néerlandais</string>
-    <string name="ui_polski_polski_729ac748" formatted="false">Polonais — Polonais</string>
+    <string name="ui_nederlands_nederlands_af4cce91" formatted="false">Néerlandais — néerlandais</string>
+    <string name="ui_polski_polski_729ac748" formatted="false">Polonais — polonais</string>
     <string name="ui_cores_8c42d3b1" formatted="false">Couleurs</string>
     <string name="ui_translation_progress_dynamic">Traduction de la description en %1$s…</string>
     <string name="ui_translation_complete_dynamic">Traduction en %1$s terminée.</string>
@@ -552,13 +552,13 @@
     <string name="ui_accessibility_stop_dictation" formatted="false">Arrêter la dictée vocale</string>
     <string name="ui_chat_interrupted_empty" formatted="false">Réponse interrompue avant la réception d’un message.</string>
     <string name="ui_chat_interrupted_partial" formatted="false">Réponse interrompue ; texte partiel enregistré.</string>
-    <string name="ui_chat_speaker_user" formatted="false">Toi</string>
+    <string name="ui_chat_speaker_user" formatted="false">Vous</string>
     <string name="ui_camera_saved_preview_only" formatted="false">Photo capturée et enregistrée ; certaines applications d\'appareil photo peuvent fournir uniquement une vignette.</string>
     <string name="ui_camera_photo_saved" formatted="false">Photo enregistrée.</string>
     <string name="ui_camera_photo_not_saved" formatted="false">Impossible d’enregistrer la photo.</string>
     <string name="ui_camera_photo_captured" formatted="false">Photo capturée.</string>
     <string name="ui_camera_flash_on" formatted="false">Flash activé</string>
-    <string name="ui_camera_flash_off" formatted="false">Flash éteint</string>
+    <string name="ui_camera_flash_off" formatted="false">Flash désactivé</string>
     <string name="ui_translation_heading">%1$s · Traduction terminée.</string>
     <string name="ui_previewed_image_description">%1$s, actuellement en prévisualisation.</string>
     <string name="ui_editing_options_image_preview">Les options d\'édition s\'appliquent à l\'image %1$d, actuellement prévisualisée.</string>
@@ -575,7 +575,7 @@
     <string name="ui_imagem_anexada_mensagem_1_d__db6e4dfb" formatted="false">Image jointe au message %1$d. Maintenez enfoncé pour copier ou supprimer le message.</string>
     <string name="ui_o_servi_o_de_reconhecimento__dab06953" formatted="false">Le service de reconnaissance vocale n\'a pas pu se connecter au réseau.</string>
     <string name="ui_o_servi_o_de_voz_est_ocupado_7463e9c7" formatted="false">Le service vocal est occupé. Attendez un moment et réessayez.</string>
-    <string name="ui_o_ditado_foi_interrompido_te_c0f93a80" formatted="false">La dictée a été interrompue. Essayer à nouveau.</string>
+    <string name="ui_o_ditado_foi_interrompido_te_c0f93a80" formatted="false">La dictée a été interrompue. Réessayez.</string>
     <string name="ui_documento_preparado_escolhe__6dfe3f9c" formatted="false">Document prêt. Choisissez si vous souhaitez l\'enregistrer au format TXT, Word ou PDF.</string>
     <string name="ui_assistente_1_s_20d114bd" formatted="false">Assistant : %1$s</string>
     <string name="ui_produto_r_tulo_09753297" formatted="false">Produit ou étiquette</string>
@@ -596,7 +596,7 @@
     <string name="ui_review_unsupported_vision_model">Le modèle sélectionné n\'a pas été confirmé comme étant compatible avec les images. Chargez les modèles et choisissez-en un autre.</string>
     <string name="ui_review_selection_update">%1$d image(s) ajoutée(s) ; total : %2$d sur %3$d.</string>
     <string name="ui_review_selection_duplicates">%1$d étaient déjà dans la sélection.</string>
-    <string name="ui_review_selection_limit">Limite de quatre images ; %1$d non ajoutée(s).</string>
+    <string name="ui_review_selection_limit">Limite de quatre images ; %1$d image(s) non ajoutée(s).</string>
     <string name="ui_review_image_only_question">Qu\'y a-t-il dans cette image ?</string>
     <string name="ui_review_vision_http_error">Mistral a renvoyé HTTP %1$d. Vérifiez la connexion et le modèle avant de réessayer.</string>
     <string name="ui_review_page_heading">Page %1$d sur %2$d</string>
@@ -606,6 +606,4 @@
     <string name="ui_media_thumbnail_capture_label">Capture en résolution miniature</string>
     <string name="ui_language_label">Langue de l’interface</string>
     <string name="ui_new_chat_title">Nouvelle conversation</string>
-    <string name="ui_language_spanish">Espagnol</string>
-    <string name="ui_language_french">Français</string>
 </resources>
