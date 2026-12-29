@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><string name="camera_status_front">دوربین جلو انتخاب شد.</string>
+    <string name="camera_status_back">دوربین پشت انتخاب شد.</string>
+    <string name="camera_status_flash_on">فلاش روشن است.</string>
+    <string name="camera_status_flash_off">فلاش خاموش است.</string>
+    <string name="camera_status_flash_unavailable">فلاش برای این دوربین در دسترس نیست.</string>
+    <string name="camera_status_flash_failed">تغییر فلاش ممکن نشد.</string>
+    <string name="camera_status_face_detected">چهره پیدا شد. کادر را تنظیم کنید.</string>
+    <string name="camera_status_document_detected">برگه پیدا شد. کادر را تنظیم کنید.</string>
+    <string name="camera_status_face_missing">هنوز چهره را پیدا نکردم. گوشی را به سوی خود بگیرید.</string>
+    <string name="camera_status_document_missing">هنوز برگه را پیدا نکردم. آن را صاف بگذارید، نور کافی فراهم کنید و هر چهار گوشه را نشان دهید.</string>
+    <string name="camera_status_move_left">گوشی را کمی به چپ ببرید.</string>
+    <string name="camera_status_move_right">گوشی را کمی به راست ببرید.</string>
+    <string name="camera_status_move_up">گوشی را کمی بالا ببرید.</string>
+    <string name="camera_status_move_down">گوشی را کمی پایین بیاورید.</string>
+    <string name="camera_status_move_near">گوشی را کمی نزدیک‌تر کنید.</string>
+    <string name="camera_status_move_far">گوشی را کمی دورتر کنید.</string>
+    <string name="camera_status_face_ready_auto">چهره در کادر است. عکس گرفته می‌شود.</string>
+    <string name="camera_status_face_ready_manual">چهره در کادر است. می‌توانید عکس بگیرید.</string>
+    <string name="camera_status_document_ready_auto">برگه در کادر است. عکس گرفته می‌شود.</string>
+    <string name="camera_status_document_ready_manual">برگه در کادر است. می‌توانید عکس بگیرید.</string>
+    <string name="camera_status_person_start">گوشی را به سوی چهره بگیرید. برای تنظیم کادر راهنمایی می‌کنم.</string>
+    <string name="camera_status_document_start">گوشی را به سوی برگه بگیرید. برای تنظیم کادر راهنمایی می‌کنم.</string>
+    <string name="camera_status_face_detection_unavailable">تشخیص چهره در دسترس نیست. می‌توانید کادر را تنظیم کنید و عکس را دستی بگیرید.</string>
+</resources>
