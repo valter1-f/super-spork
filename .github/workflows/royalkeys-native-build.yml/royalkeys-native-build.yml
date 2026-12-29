@@ -1,0 +1,32 @@
+name: Build RoyalKeys native Android
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'royalkeys-native/**'
+      - '.github/workflows/royalkeys-native-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Extract RoyalKeys native project
+        run: mkdir -p royalkeys-native/build-src && unzip -q royalkeys-native/royalkeys-native-project.zip -d royalkeys-native/build-src
+      - name: Build native debug APK
+        working-directory: royalkeys-native/build-src/RoyalKeys
+        run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: RoyalKeys-native-debug-WIP
+          path: royalkeys-native/build-src/RoyalKeys/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: ignore
+          retention-days: 14
