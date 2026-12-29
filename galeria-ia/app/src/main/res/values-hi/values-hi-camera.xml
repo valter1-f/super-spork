@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><string name="camera_status_front">सामने वाला कैमरा चुना गया।</string>
+    <string name="camera_status_back">पीछे वाला कैमरा चुना गया।</string>
+    <string name="camera_status_flash_on">फ्लैश चालू है।</string>
+    <string name="camera_status_flash_off">फ्लैश बंद है।</string>
+    <string name="camera_status_flash_unavailable">इस कैमरे में फ्लैश उपलब्ध नहीं है।</string>
+    <string name="camera_status_flash_failed">फ्लैश नहीं बदला जा सका।</string>
+    <string name="camera_status_face_detected">चेहरा मिल गया। फ्रेम ठीक करें।</string>
+    <string name="camera_status_document_detected">पन्ना मिल गया। फ्रेम ठीक करें।</string>
+    <string name="camera_status_face_missing">अभी चेहरा नहीं मिला। फोन अपनी ओर करें।</string>
+    <string name="camera_status_document_missing">अभी पन्ना नहीं मिला। उसे समतल रखें, अच्छी रोशनी दें और चारों कोने दिखाएँ।</string>
+    <string name="camera_status_move_left">फोन थोड़ा बाईं ओर करें।</string>
+    <string name="camera_status_move_right">फोन थोड़ा दाईं ओर करें।</string>
+    <string name="camera_status_move_up">फोन थोड़ा ऊपर करें।</string>
+    <string name="camera_status_move_down">फोन थोड़ा नीचे करें।</string>
+    <string name="camera_status_move_near">फोन थोड़ा पास लाएँ।</string>
+    <string name="camera_status_move_far">फोन थोड़ा दूर करें।</string>
+    <string name="camera_status_face_ready_auto">चेहरा सही फ्रेम में है। फोटो ले रहा हूँ।</string>
+    <string name="camera_status_face_ready_manual">चेहरा सही फ्रेम में है। अब फोटो ले सकते हैं।</string>
+    <string name="camera_status_document_ready_auto">पन्ना सही फ्रेम में है। फोटो ले रहा हूँ।</string>
+    <string name="camera_status_document_ready_manual">पन्ना सही फ्रेम में है। अब फोटो ले सकते हैं।</string>
+    <string name="camera_status_person_start">चेहरे की ओर फोन करें। मैं फ्रेम बनाने में मदद करूँगा।</string>
+    <string name="camera_status_document_start">पन्ने की ओर फोन करें। मैं फ्रेम बनाने में मदद करूँगा।</string>
+    <string name="camera_status_face_detection_unavailable">चेहरा पहचान उपलब्ध नहीं है। आप फ्रेम बनाकर मैन्युअल रूप से फोटो ले सकते हैं।</string>
+</resources>
