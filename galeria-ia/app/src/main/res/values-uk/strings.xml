@@ -1,0 +1,609 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Ai Gallery</string>
+    <string name="ui_language_portuguese" formatted="false">Português</string>
+    <string name="ui_language_english" formatted="false">English</string>
+    <string name="home_title">Виберіть розділ</string>
+    <string name="tab_home">Головна</string>
+    <string name="tab_assistant">Помічник</string>
+    <string name="tab_gallery">Галерея</string>
+    <string name="tab_history">Історія</string>
+    <string name="tab_settings">Налаштування</string>
+    <string name="action_back">Назад</string>
+    <string name="action_open_gallery">Відкрити галерею</string>
+    <string name="action_open_camera">Відкрити камеру</string>
+    <string name="action_select_images">Вибрати зображення</string>
+    <string name="action_analyze">Аналізувати</string>
+    <string name="action_send">Надіслати</string>
+    <string name="action_cancel">Скасувати</string>
+    <string name="action_confirm">Підтвердити</string>
+    <string name="action_save">Зберегти</string>
+    <string name="action_delete">Видалити</string>
+    <string name="action_rename">Перейменувати</string>
+    <string name="action_copy">Копіювати</string>
+    <string name="action_share">Поділитися</string>
+    <string name="settings_interface_language">Мова інтерфейсу</string>
+    <string name="settings_response_language">Мова відповіді</string>
+    <string name="settings_document_options">Параметри документа</string>
+    <string name="settings_accessibility">Підключення до Mistral і доступність</string>
+    <string name="settings_theme">Виберіть тему</string>
+    <string name="settings_high_contrast">Високий контраст</string>
+    <string name="settings_soft_dark">М’який темний</string>
+    <string name="settings_light">Світлий</string>
+    <string name="settings_font_size">Виберіть розмір тексту</string>
+    <string name="settings_screen_reader_announce">Автоматично озвучувати описи та відповіді за допомогою програми зчитування з екрана</string>
+    <string name="settings_speech_speed">Виберіть швидкість читання</string>
+    <string name="settings_image_quality">Виберіть якість зображення</string>
+    <string name="settings_capture_mode">Виберіть режим зйомки</string>
+    <string name="settings_auto">Авто</string>
+    <string name="settings_manual">Вручну</string>
+    <string name="camera_document_guidance">Покладіть аркуш на рівну поверхню. Наведіть камеру згори, тримайте всі чотири кути в кадрі й повільно рухайте телефоном, доки весь аркуш не потрапить у кадр.</string>
+    <string name="camera_person_guidance">Розташуйте обличчя по центру кадру, щоб воно було повністю видиме, і подбайте про добре освітлення.</string>
+    <string name="camera_no_document">Аркуш ще не знайдено. Покладіть його рівно, забезпечте добре освітлення та тримайте в кадрі всі чотири кути.</string>
+    <string name="camera_move_left">Перемістіть телефон ліворуч</string>
+    <string name="camera_move_right">Перемістіть телефон праворуч</string>
+    <string name="camera_move_up">Перемістіть телефон угору</string>
+    <string name="camera_move_down">Перемістіть телефон униз</string>
+    <string name="camera_move_closer">Трохи наблизьте телефон</string>
+    <string name="camera_move_farther">Трохи відсуньте телефон</string>
+    <string name="camera_ready_auto">Чудово. Зачекайте…</string>
+    <string name="camera_ready_manual">Чудово. Торкніться кнопки, щоб зробити фото.</string>
+    <string name="camera_start_error">Не вдалося запустити камеру з підказками. Перевірте дозвіл і спробуйте ще раз.</string>
+    <string name="camera_capture_error">Неможливо зробити фото. Спробуйте ще раз.</string>
+    <string name="camera_permission_error">Для відкриття камери з підказками потрібен дозвіл на використання камери.</string>
+    <string name="empty_gallery">Зображення не вибрано</string>
+    <string name="empty_chat">У цій темі ще немає повідомлень.</string>
+    <string name="chat_message_hint">Написати повідомлення</string>
+    <string name="description_read">Читати опис</string>
+    <string name="description_stop_reading">Припинити читати</string>
+    <string name="history_title">Історія розмов</string>
+    <string name="dialog_reset_title">Скинути налаштування за замовчуванням</string>
+    <string name="dialog_reset_message">Це скидає налаштування та очищає кеш опису. Ключ API, мова, розмови та історія зберігаються. Продовжити?</string>
+    <string name="status_today_analyses">Аналіз завершено сьогодні: %1$d</string>
+    <string name="status_model_current">Поточна модель: %1$s</string>
+    <plurals name="status_image_count">
+        <item quantity="one">Вибрано %1$d зображення</item>
+        <item quantity="other">Вибрано %1$d зображень</item>
+    </plurals>
+    <string name="ui_ai_gallery_8c9ef166" formatted="false">Ai Gallery</string>
+    <string name="ui_escolhe_onde_queres_entrar_dc143a4a" formatted="false">Виберіть розділ, який хочете відкрити</string>
+    <string name="ui_assistente_4bd9b3f3" formatted="false">Асистент</string>
+    <string name="ui_galeria_96dcc168" formatted="false">Галерея</string>
+    <string name="ui_historico_bea29e92" formatted="false">Історія</string>
+    <string name="ui_definicoes_f428da23" formatted="false">Налаштування</string>
+    <string name="ui_inicio_fc2c7400" formatted="false">Головна</string>
+    <string name="ui_voltar_6da1db5a" formatted="false">Назад</string>
+    <string name="ui_conversa_com_ia_0ee741b8" formatted="false">Чат із ШІ</string>
+    <string name="ui_mensagens_d3b297e4" formatted="false">Повідомлення</string>
+    <string name="ui_ainda_nao_ha_mensagens_nesta_conversa_d7f52441" formatted="false">У цій темі ще немає повідомлень.</string>
+    <string name="ui_escreve_uma_mensagem_a42d56ba" formatted="false">Написати повідомлення</string>
+    <string name="ui_enviar_mensagem_87ae45ef" formatted="false">Надіслати повідомлення</string>
+    <string name="ui_enviar_mensagem_ao_assistente_577a650c" formatted="false">Надіслати повідомлення Асистенту</string>
+    <string name="ui_voltar_ao_inicio_e_escolher_uma_seccao_a5d518bf" formatted="false">Повернутися на початок і вибрати розділ</string>
+    <string name="ui_voltar_ao_inicio_para_escolher_uma_secca_fafb7a1f" formatted="false">Поверніться на початок, щоб вибрати розділ</string>
+    <string name="ui_historico_de_conversas_d3ec264a" formatted="false">Історія бесід</string>
+    <string name="ui_iniciar_nova_conversa_17db308f" formatted="false">Почати нову бесіду</string>
+    <string name="ui_a_sua_galeria_com_inteligencia_71b9ffd9" formatted="false">Ваша галерея зі штучним інтелектом</string>
+    <string name="ui_abrir_galeria_82670a3e" formatted="false">Відкрити галерею</string>
+    <string name="ui_abrir_camara_10b5631d" formatted="false">Відкрити камеру</string>
+    <string name="ui_pessoa_7c409fe6" formatted="false">Людина</string>
+    <string name="ui_documento_8ae11c99" formatted="false">Документ</string>
+    <string name="ui_orientar_a_camara_para_uma_pessoa_b2ced159" formatted="false">Наведіть камеру на людину</string>
+    <string name="ui_orientar_a_camara_para_um_documento_80cb7fcd" formatted="false">Наведіть камеру на документ</string>
+    <string name="ui_endireitar_foto_d6216c00" formatted="false">Вирівняти фото</string>
+    <string name="ui_descricao_46976859" formatted="false">Опис</string>
+    <string name="ui_descrever_imagem_39c8ae87" formatted="false">Описати зображення</string>
+    <string name="ui_analisar_2fc3aa68" formatted="false">Аналіз</string>
+    <string name="ui_selecionar_imagens_fae465fc" formatted="false">Вибрати зображення</string>
+    <string name="ui_nenhuma_imagem_selecionada_d8faf1de" formatted="false">Зображення не вибрано</string>
+    <string name="ui_opcoes_da_galeria_b18b892f" formatted="false">Параметри галереї</string>
+    <string name="ui_ligacao_mistral_e_acessibilidade_1fdc90c2" formatted="false">Підключення до Mistral і доступність</string>
+    <string name="ui_idioma_da_interface_bb397187" formatted="false">Мова інтерфейсу</string>
+    <string name="ui_idioma_das_respostas_0057729d" formatted="false">Мова відповіді</string>
+    <string name="ui_portugues_053aa1d8" formatted="false">португальська</string>
+    <string name="ui_alto_contraste_aa617875" formatted="false">Висока контрастність</string>
+    <string name="ui_escuro_suave_41873bdc" formatted="false">М’який темний</string>
+    <string name="ui_claro_21f72c3c" formatted="false">Світлий</string>
+    <string name="ui_repor_configuracoes_padrao_63a83969" formatted="false">Скинути налаштування за замовчуванням</string>
+    <string name="ui_so_texto_sem_miniaturas_dbcbcaba" formatted="false">Лише текст, без мініатюр</string>
+    <string name="ui_mostrar_chave_enquanto_escrevo_91208db9" formatted="false">Показувати ключ під час введення</string>
+    <string name="ui_guardar_chave_cifrada_3291238f" formatted="false">Зберегти ключ у зашифрованому вигляді</string>
+    <string name="ui_criar_nova_chave_api_3d343efe" formatted="false">Створити новий ключ API</string>
+    <string name="ui_carregar_modelos_da_conta_11c91feb" formatted="false">Завантажити моделі облікового запису</string>
+    <string name="ui_modelo_automatico_ce6b1abf" formatted="false">Автоматичний вибір моделі</string>
+    <string name="ui_escolher_automaticamente_um_modelo_com_v_faf3a9f6" formatted="false">Автоматично вибирати модель із підтримкою зображень</string>
+    <string name="ui_analises_concluidas_hoje_99c6d2e2" formatted="false">"Сьогодні завершено аналізів: "</string>
+    <string name="ui_sobre_23930282" formatted="false">Про</string>
+    <string name="ui_pequeno_be1abd73" formatted="false">Маленький</string>
+    <string name="ui_normal_45e118d0" formatted="false">Нормальний</string>
+    <string name="ui_grande_0b6d3bae" formatted="false">Великий</string>
+    <string name="ui_muito_grande_66bcd6b4" formatted="false">Дуже великий</string>
+    <string name="ui_lenta_208fab55" formatted="false">Повільний</string>
+    <string name="ui_rapida_b9457f41" formatted="false">Швидкий</string>
+    <string name="ui_pequena_4f6fe2d4" formatted="false">Маленький</string>
+    <string name="ui_muito_extensa_9ca6e885" formatted="false">Дуже великий</string>
+    <string name="ui_automatico_c9c992be" formatted="false">Автоматично</string>
+    <string name="ui_manual_4e836fdc" formatted="false">Вручну</string>
+    <string name="ui_guardar_foto_f68972be" formatted="false">Зберегти фото</string>
+    <string name="ui_recortar_imagem_587f1cc7" formatted="false">Обрізати зображення</string>
+    <string name="ui_girar_imagem_90_6f6958d2" formatted="false">Повернути зображення на 90°</string>
+    <string name="ui_cancelar_c111e0ab" formatted="false">Скасувати</string>
+    <string name="ui_aplicar_recorte_5dd161d3" formatted="false">Застосувати кадрування</string>
+    <string name="ui_mensagem_eaffb630" formatted="false">Повідомлення</string>
+    <string name="ui_copiar_88541077" formatted="false">Копіювати</string>
+    <string name="ui_apagar_5733a8c2" formatted="false">Видалити</string>
+    <string name="ui_renomear_5f9fc71a" formatted="false">Перейменувати</string>
+    <string name="ui_guardar_a0b626d6" formatted="false">Зберегти</string>
+    <string name="ui_confirmar_81b4b67f" formatted="false">Підтвердити</string>
+    <string name="ui_continuar_b8cb6f8b" formatted="false">Продовжити</string>
+    <string name="ui_agora_nao_98b02f10" formatted="false">Не зараз</string>
+    <string name="ui_voltar_a_conversa_do_assistente_5df0203a" formatted="false">Повернутися до розмови Асистента</string>
+    <string name="ui_apagar_todas_as_conversas_9da07f24" formatted="false">Видалити всі розмови</string>
+    <string name="ui_escolha_o_modelo_mistral_1b922e29" formatted="false">Виберіть модель Mistral</string>
+    <string name="ui_resposta_recebida_do_assistente_cdcd3459" formatted="false">Отримано відповідь від помічника.</string>
+    <string name="ui_a_enviar_mensagem_ao_assistente_ef2dc6ad" formatted="false">Надсилання повідомлення Асистенту…</string>
+    <string name="ui_a_resposta_esta_a_chegar_4ca2929d" formatted="false">Надходить відповідь…</string>
+    <string name="ui_nenhuma_chave_api_guardada_46adaece" formatted="false">Ключ API не збережено.</string>
+    <string name="ui_uma_chave_api_esta_guardada_neste_dispos_d6b5d77b" formatted="false">На цьому пристрої збережено ключ API.</string>
+    <string name="ui_selecionar_tema_991f2d61" formatted="false">Виберіть тему</string>
+    <string name="ui_selecionar_tamanho_do_texto_9a9a28bb" formatted="false">Виберіть розмір тексту</string>
+    <string name="ui_selecionar_velocidade_da_leitura_808377a0" formatted="false">Виберіть швидкість читання</string>
+    <string name="ui_selecionar_extensao_da_descricao_8ca3fbb7" formatted="false">Виберіть довжину опису</string>
+    <string name="ui_selecionar_qualidade_de_imagem_153c296d" formatted="false">Вибрати якість зображення</string>
+    <string name="ui_selecionar_modo_de_captura_abc9f750" formatted="false">Виберіть режим зйомки</string>
+    <string name="ui_idioma_preferido_para_reconhecimento_de_b00c96eb" formatted="false">Бажана мова для розпізнавання мовлення</string>
+    <string name="ui_anunciar_automaticamente_descricao_e_res_e30fb5f3" formatted="false">Автоматично оголошувати опис і відповідь за допомогою програми зчитування з екрана</string>
+    <string name="ui_vibracao_ao_concluir_e_ao_enquadrar_c73e5253" formatted="false">Вібрація після завершення й під час наведення камери</string>
+    <string name="ui_acesso_ao_microfone_recusado_2c141ee4" formatted="false">Доступ до мікрофона заборонено</string>
+    <string name="ui_permitir_acesso_ao_microfone_4a847e99" formatted="false">Дозволити доступ до мікрофона</string>
+    <string name="ui_abrir_definicoes_6a8150f4" formatted="false">Відкрити налаштування</string>
+    <string name="ui_descricao_apagada_76b47f0c" formatted="false">Опис видалено.</string>
+    <string name="ui_historico_apagado_08fe1fe3" formatted="false">Історію видалено.</string>
+    <string name="ui_imagem_anexada_ao_proximo_pedido_15e5e2a6" formatted="false">Зображення буде додано до наступного запиту.</string>
+    <string name="ui_fotografia_capturada_3dae5c89" formatted="false">Фото зроблено.</string>
+    <string name="ui_nao_foi_recebida_nenhuma_imagem_partilha_b96dac05" formatted="false">Не отримано жодного зображення для спільного доступу.</string>
+    <string name="ui_a_camara_nao_devolveu_uma_fotografia_uti_99f9600c" formatted="false">Камера не повернула придатне для використання фото.</string>
+    <string name="ui_mensagem_copiada_f20bd423" formatted="false">Повідомлення скопійовано.</string>
+    <string name="ui_mensagem_apagada_da_conversa_4bcda34a" formatted="false">Повідомлення видалено з бесіди.</string>
+    <string name="ui_conversa_apagada_813714f7" formatted="false">Розмову видалено.</string>
+    <string name="ui_todas_as_conversas_foram_apagadas_deste_0ee2c896" formatted="false">Усі розмови видалено з цього пристрою.</string>
+    <string name="ui_seleciona_um_modelo_mistral_nas_definico_1deea42f" formatted="false">Виберіть модель Mistral у налаштуваннях перед спілкуванням.</string>
+    <string name="ui_guarda_uma_chave_mistral_nas_definicoes_717bb95f" formatted="false">Збережіть ключ Mistral у налаштуваннях, перш ніж надсилати повідомлення.</string>
+    <string name="ui_escreve_uma_mensagem_ou_anexa_uma_imagem_37cf5228" formatted="false">Напишіть повідомлення або прикріпіть зображення.</string>
+    <string name="ui_a_mensagem_anterior_ainda_esta_a_ser_pro_310895df" formatted="false">Попереднє повідомлення ще обробляється.</string>
+    <string name="ui_aguarda_o_fim_do_pedido_antes_de_apagar_6c57976f" formatted="false">Зачекайте, поки запит завершиться, перш ніж видаляти повідомлення.</string>
+    <string name="ui_descricao_da_imagem_recebida_30bfd690" formatted="false">Опис отриманого зображення.</string>
+    <string name="ui_a_descrever_a_imagem_5986c4c9" formatted="false">Опис зображення…</string>
+    <string name="ui_analise_cancelada_e16b3578" formatted="false">Аналіз скасовано.</string>
+    <string name="ui_pessoa_selecionada_838f0230" formatted="false">Людину вибрано.</string>
+    <string name="ui_orientacao_para_pessoa_selecionada_c3f320ad" formatted="false">Камеру наведено на людину.</string>
+    <string name="ui_orientacao_para_documento_selecionada_a84be20c" formatted="false">Камеру наведено на документ.</string>
+    <string name="ui_a_resposta_do_assistente_esta_a_chegar_32530650" formatted="false">Надходить відповідь Асистента.</string>
+    <string name="ui_anexar_imagem_04a51ad1" formatted="false">Додати зображення</string>
+    <string name="ui_apagar_esta_conversa_c2b9c67b" formatted="false">Видалити цю розмову?</string>
+    <string name="ui_apagar_esta_descricao_do_historico_b602ec16" formatted="false">Видалити цей опис з історії?</string>
+    <string name="ui_apagar_esta_mensagem_da_conversa_guardad_d5d675ca" formatted="false">Видалити це повідомлення зі збереженої розмови?</string>
+    <string name="ui_apagar_todas_as_conversas_guardadas_do_a_23336703" formatted="false">Видалити всі збережені розмови з Асистента</string>
+    <string name="ui_apagar_todas_as_conversas_e64115ce" formatted="false">Видалити всі розмови?</string>
+    <string name="ui_apagar_todas_as_descricoes_guardadas_bc4657d6" formatted="false">Видалити всі збережені описи?</string>
+    <string name="ui_cache_de_descricoes_30953153" formatted="false">Кеш опису</string>
+    <string name="ui_cancelar_analise_dfba83ba" formatted="false">Скасувати аналіз</string>
+    <string name="ui_ditado_por_voz_5d62597c" formatted="false">Голосове введення</string>
+    <string name="ui_escolher_automaticamente_um_modelo_mistr_3003e125" formatted="false">Автоматично вибирати модель Mistral із підтримкою зображень</string>
+    <string name="ui_escolher_uma_imagem_para_perguntar_ao_as_8c3d93e8" formatted="false">Виберіть зображення, про яке хочете запитати Асистента</string>
+    <string name="ui_flash_b6248223" formatted="false">Спалах</string>
+    <string name="ui_ha_perigo_3b056c67" formatted="false">Чи є тут щось небезпечне?</string>
+    <string name="ui_idioma_de_destino_da_traducao_01866aaa" formatted="false">Цільова мова перекладу</string>
+    <string name="ui_imagem_analisada_1773a9b0" formatted="false">Проаналізоване зображення</string>
+    <string name="ui_incluir_na_analise_057c18d8" formatted="false">Включити в аналіз</string>
+    <string name="ui_indica_a_percentagem_a_remover_de_cada_m_f7fdab81" formatted="false">Укажіть відсоток обрізання для кожного краю.</string>
+    <string name="ui_iniciar_ditado_por_voz_para_a_mensagem_a9bd99ad" formatted="false">Почати голосове введення повідомлення</string>
+    <string name="ui_instrucao_opcional_para_analisar_a_image_5b08937f" formatted="false">Додаткова інструкція для аналізу зображення</string>
+    <string name="ui_isto_repoe_as_configuracoes_e_limpa_a_ca_ce7af64f" formatted="false">Налаштування буде скинуто, а кеш описів очищено. Ключ API, мову, розмови й історію буде збережено. Продовжити?</string>
+    <string name="ui_ler_descricao_32af7bdd" formatted="false">Прочитати опис</string>
+    <string name="ui_ligar_ou_desligar_o_flash_da_camara_tras_05effc01" formatted="false">Увімкнути або вимкнути спалах задньої камери</string>
+    <string name="ui_mostrar_apenas_favoritos_8d9f1b8a" formatted="false">Показати лише вибране</string>
+    <string name="ui_o_microfone_e_ativado_durante_o_ditado_o_7d7754f5" formatted="false">Під час голосового введення мікрофон увімкнено. Вибрана служба розпізнавання мовлення обробляє голос і може надсилати аудіо через інтернет. Текст додається до поля й не надсилається в розмову автоматично.</string>
+    <string name="ui_ocr_em_duas_passagens_layout_e_blocos_b02aa9ff" formatted="false">Двопрохідне OCR (макет і блоки)</string>
+    <string name="ui_opcoes_da_analise_570ebef9" formatted="false">Параметри аналізу</string>
+    <string name="ui_para_usar_o_ditado_permite_o_microfone_n_282d5e3a" formatted="false">Щоб користуватися голосовим введенням, надайте доступ до мікрофона в налаштуваннях Android. Без цього дозволу ви можете й далі вводити текст звичайним способом.</string>
+    <string name="ui_parar_leitura_97f9efe8" formatted="false">Зупинити читання</string>
+    <string name="ui_pre_processar_documento_antes_do_envio_ba0c91bd" formatted="false">Попередньо обробити документ перед надсиланням</string>
+    <string name="ui_pre_visualizacao_da_camara_orientadora_d051b6d8" formatted="false">Попередній перегляд камери з підказками</string>
+    <string name="ui_pre_visualizacao_das_imagens_selecionada_98ff3af7" formatted="false">Попередній перегляд вибраних зображень</string>
+    <string name="ui_que_horas_mostra_e462b15c" formatted="false">Котра година?</string>
+    <string name="ui_recortar_imagem_anexada_cd7d01cf" formatted="false">Обрізати прикріплене зображення</string>
+    <string name="ui_remover_4bd4ea83" formatted="false">Видалити</string>
+    <string name="ui_remover_a_chave_api_deste_dispositivo_20d72018" formatted="false">Видалити ключ API з цього пристрою?</string>
+    <string name="ui_renomear_analise_e284002f" formatted="false">Перейменувати аналіз</string>
+    <string name="ui_renomear_conversa_4fd6e230" formatted="false">Перейменувати бесіду</string>
+    <string name="ui_selecionar_modo_de_analise_da_imagem_a4b94122" formatted="false">Вибрати режим аналізу зображення</string>
+    <string name="ui_so_texto_sem_miniaturas_no_historico_ger_03737f04" formatted="false">Лише текст, без мініатюр у загальній історії галереї</string>
+    <string name="ui_tem_texto_274c48ec" formatted="false">Чи є текст?</string>
+    <string name="ui_tentar_analise_novamente_e73ac32c" formatted="false">Повторити аналіз</string>
+    <string name="ui_tirar_foto_0f23e2ed" formatted="false">Зробіть фото</string>
+    <string name="ui_tirar_foto_manualmente_sem_aguardar_a_ca_57eb5185" formatted="false">Зробити фото вручну, не чекаючи автоматичного знімка</string>
+    <string name="ui_todas_as_conversas_e_mensagens_guardadas_f646c291" formatted="false">Усі розмови та повідомлення, збережені на цьому пристрої, буде видалено, включно з ненадісланим текстом поточної розмови. Це не вплине на історію аналізів. Цю дію не можна скасувати.</string>
+    <string name="ui_trocar_camara_80e12986" formatted="false">Перемикання камери</string>
+    <string name="ui_trocar_entre_camara_traseira_e_camara_fr_a2ed77e3" formatted="false">Перемкнутися між задньою та передньою камерами</string>
+    <string name="ui_verificar_nitidez_caca9578" formatted="false">Перевірити різкість</string>
+    <string name="ui_voltar_da_camara_para_a_galeria_9c8ba52f" formatted="false">Повернутися з камери до галереї</string>
+    <string name="ui_text_bd7bf5bc" formatted="false">🎙</string>
+    <string name="ui_text_da39a3ee" formatted="false" />
+    <string name="ui_0_b6589fc6" formatted="false">0</string>
+    <string name="ui_descricao_geral_81e33359" formatted="false">Огляд</string>
+    <string name="ui_ler_texto_ocr_662f0b66" formatted="false">Читати текст (OCR)</string>
+    <string name="ui_documento_multipagina_195ac687" formatted="false">Багатосторінковий документ</string>
+    <string name="ui_produto_ou_rotulo_0bfa2481" formatted="false">Продукт або етикетка</string>
+    <string name="ui_comparar_imagens_dabc966e" formatted="false">Порівняти зображення</string>
+    <string name="ui_a_outra_camara_nao_esta_disponivel_a0cf446c" formatted="false">Інша камера недоступна.</string>
+    <string name="ui_flash_indisponivel_para_esta_camara_92cf4067" formatted="false">Спалах недоступний для цієї камери.</string>
+    <string name="ui_flash_indisponivel_19aa36c8" formatted="false">Спалах недоступний.</string>
+    <string name="ui_flash_ligado_c9c08a60" formatted="false">Спалах увімкнено</string>
+    <string name="ui_flash_desligado_d5ef87f8" formatted="false">Спалах вимкнено</string>
+    <string name="ui_nao_foi_possivel_alterar_o_flash_6f1d99b9" formatted="false">Неможливо змінити спалах.</string>
+    <string name="ui_aguarde_a_camara_ficar_pronta_ed9126ed" formatted="false">Зачекайте, поки камера буде готова.</string>
+    <string name="ui_nao_foi_possivel_iniciar_a_camara_orient_0e514753" formatted="false">Не вдалося запустити камеру з підказками. Перевірте дозвіл і спробуйте ще раз.</string>
+    <string name="ui_a_detecao_de_rosto_nao_esta_disponivel_p_f53fb492" formatted="false">Розпізнавання обличчя недоступне. Ви можете самостійно скомпонувати кадр і зробити фото.</string>
+    <string name="ui_rosto_nao_detectado_traga_o_telefone_par_51cf20c0" formatted="false">Обличчя не виявлено. Пересуньте телефон уперед.</string>
+    <string name="ui_rosto_nao_detectado_c0bb6d67" formatted="false">Обличчя не виявлено.</string>
+    <string name="ui_mova_o_telefone_para_a_esquerda_a2cdbf7c" formatted="false">Перемістіть телефон ліворуч</string>
+    <string name="ui_mova_o_telefone_para_a_direita_b54a593f" formatted="false">Перемістіть телефон праворуч</string>
+    <string name="ui_mova_o_telefone_para_cima_085d5db5" formatted="false">Перемістіть телефон вгору</string>
+    <string name="ui_mova_o_telefone_para_baixo_563e9c52" formatted="false">Перемістіть телефон вниз</string>
+    <string name="ui_aproxime_um_pouco_o_telefone_039bbc0f" formatted="false">Трохи наблизьте телефон</string>
+    <string name="ui_afaste_um_pouco_o_telefone_717cd335" formatted="false">Трохи відсуньте телефон</string>
+    <string name="ui_perfeito_aguarde_477b5052" formatted="false">Чудово. Зачекайте…</string>
+    <string name="ui_perfeito_pode_tocar_no_botao_para_tirar_79e323b9" formatted="false">Чудово. Торкніться кнопки, щоб зробити фото.</string>
+    <string name="ui_ainda_nao_localizo_a_folha_coloque_a_pla_6d3a8606" formatted="false">Я все ще не можу знайти аркуш. Розмістіть його рівно, з хорошим освітленням і видимими всіма чотирма кутами.</string>
+    <string name="ui_para_enquadrar_a_folha_74851496" formatted="false">"Як умістити аркуш у кадр: "</string>
+    <string name="ui_pouse_a_folha_numa_superficie_plana_apon_073087f2" formatted="false">Покладіть аркуш на рівну поверхню. Наведіть камеру згори й тримайте в кадрі всі чотири кути.</string>
+    <string name="ui_centralize_o_rosto_no_enquadramento_e_pr_09aaf6a9" formatted="false">Розташуйте обличчя по центру кадру та подбайте про добре освітлення.</string>
+    <string name="ui_nao_foi_possivel_focar_tente_novamente_bc2e6d7c" formatted="false">Не вдається сфокусуватися. Спробуйте ще раз.</string>
+    <string name="ui_nao_foi_possivel_tirar_a_foto_tente_nova_f6588765" formatted="false">Не вдалося зробити фото. Спробуйте ще раз.</string>
+    <string name="ui_modo_de_analise_a644898c" formatted="false">"Режим аналізу: "</string>
+    <string name="ui_opcoes_de_documento_778295f6" formatted="false">Параметри документа</string>
+    <string name="ui_tipo_de_documento_ac7906ca" formatted="false">Тип документа</string>
+    <string name="ui_tipo_de_documento_ca668a57" formatted="false">"Тип документа: "</string>
+    <string name="ui_formato_da_resposta_de_documento_0aa9579e" formatted="false">Формат відповіді документа</string>
+    <string name="ui_formato_da_resposta_de_documento_6252bb2a" formatted="false">"Формат відповіді документа: "</string>
+    <string name="ui_texto_simples_fcce5c3a" formatted="false">Звичайний текст</string>
+    <string name="ui_estruturado_6d42d8b0" formatted="false">Структурований</string>
+    <string name="ui_csv_para_tabelas_5c0b2c72" formatted="false">CSV для таблиць</string>
+    <string name="ui_idioma_do_texto_no_documento_ca3df5e7" formatted="false">Мова тексту в документі</string>
+    <string name="ui_idioma_do_texto_no_documento_cb539ee3" formatted="false">"Мова тексту в документі: "</string>
+    <string name="ui_fatura_a34cd280" formatted="false">Рахунок-фактура</string>
+    <string name="ui_identificacao_3482b062" formatted="false">Ідентифікація</string>
+    <string name="ui_livro_25ce9b13" formatted="false">Книга</string>
+    <string name="ui_formulario_232c0e50" formatted="false">Форма</string>
+    <string name="ui_manuscrito_efc2c330" formatted="false">Рукопис</string>
+    <string name="ui_tabela_e5601b48" formatted="false">Таблиця</string>
+    <string name="ui_carta_c6cc90f5" formatted="false">Літера</string>
+    <string name="ui_qualidade_da_imagem_9fc9737d" formatted="false">Якість зображення</string>
+    <string name="ui_modo_de_analise_dc3915f1" formatted="false">Режим аналізу</string>
+    <string name="ui_manual_a_app_orienta_o_enquadramento_e_e_a51612fd" formatted="false">Вручну: застосунок підказує, як скомпонувати кадр, і чекає, поки ви торкнетеся «Зробити фото».</string>
+    <string name="ui_versao_em_desenvolvimento_0_1_0_wip_1fcfb411" formatted="false">Версія розробки: 0.1.0-wip</string>
+    <string name="ui_desenvolvedor_valter_fernando_manuessa_d_c93bd25f" formatted="false">Розробник: Valter Fernando Manuessa (Dr. Mário)</string>
+    <string name="ui_20262027_direitos_preservados_621f8f4b" formatted="false">© 2026–2027. Права збережено.</string>
+    <string name="ui_modelo_atual_6c714836" formatted="false">"Поточна модель: "</string>
+    <string name="ui_nao_selecionado_503a1765" formatted="false">не вибрано</string>
+    <string name="ui_introduza_ou_substitua_a_chave_api_mistr_a5a25f93" formatted="false">Введіть або замініть ключ API Mistral</string>
+    <string name="ui_introduza_uma_chave_antes_de_guardar_7a136d0d" formatted="false">Введіть ключ перед збереженням.</string>
+    <string name="ui_chave_cifrada_e_guardada_neste_dispositi_f710875b" formatted="false">Ключ зашифровано та збережено на цьому пристрої.</string>
+    <string name="ui_remover_chave_guardada_ddab92d8" formatted="false">Видалити збережений ключ</string>
+    <string name="ui_guardar_como_markdown_f42ade06" formatted="false">Зберегти як Markdown</string>
+    <string name="ui_guardar_como_html_2a76c0f0" formatted="false">Зберегти як HTML</string>
+    <string name="ui_perguntar_sobre_a_imagem_26862c05" formatted="false">Запитати про зображення</string>
+    <string name="ui_copiar_apenas_tabelas_csv_0fc98014" formatted="false">Копіювати лише таблиці (CSV)</string>
+    <string name="ui_tabelas_copiadas_1614e824" formatted="false">Таблиці скопійовано.</string>
+    <string name="ui_esquerda_455347fa" formatted="false">Ліворуч (%)</string>
+    <string name="ui_topo_0938a14b" formatted="false">Згори (%)</string>
+    <string name="ui_direita_2aeebfaf" formatted="false">Праворуч (%)</string>
+    <string name="ui_base_a63c10fa" formatted="false">Знизу (%)</string>
+    <string name="ui_margem_esquerda_a_remover_em_percentagem_6608c68a" formatted="false">Відсоток обрізання зліва</string>
+    <string name="ui_margem_superior_a_remover_em_percentagem_5c60c79c" formatted="false">Відсоток обрізання згори</string>
+    <string name="ui_margem_direita_a_remover_em_percentagem_dc2b24ba" formatted="false">Відсоток обрізання справа</string>
+    <string name="ui_margem_inferior_a_remover_em_percentagem_22f33b70" formatted="false">Відсоток обрізання знизу</string>
+    <string name="ui_aguardar_eb882849" formatted="false">Зачекайте</string>
+    <string name="ui_nenhuma_76171631" formatted="false">Немає</string>
+    <string name="ui_selecionar_idioma_do_documento_ee701a53" formatted="false">Виберіть мову документа</string>
+    <string name="ui_modelo_de_ia_61bc7398" formatted="false">"Модель ШІ: "</string>
+    <string name="ui_conversa_d8ca8cdb" formatted="false">"Розмова: "</string>
+    <string name="ui_imagem_2e8bb1f8" formatted="false">"Зображення "</string>
+    <string name="ui_incluir_imagem_d78817ed" formatted="false">"Додати зображення "</string>
+    <string name="ui_pre_visualizar_imagem_b6827dc1" formatted="false">"Попередній перегляд зображення "</string>
+    <string name="ui_remover_imagem_f93e67a8" formatted="false">"Видалити зображення "</string>
+    <string name="ui_resposta_parcial_do_assistente_ddf93284" formatted="false">"Часткова відповідь майстра: "</string>
+    <string name="ui_resultado_da_analise_mais_recente_870ae99f" formatted="false">"Останній результат аналізу: "</string>
+    <string name="ui_descricao_guardada_e34b1034" formatted="false">"Збережений опис, "</string>
+    <string name="ui_traducao_a6ea0bf2" formatted="false">"Переклад — "</string>
+    <string name="ui_as_opcoes_de_edicao_aplicam_se_a_imagem_175502a4" formatted="false">"Параметри редагування застосовано до зображення "</string>
+    <string name="ui_ainda_nao_existem_conversas_guardadas_815b0d69" formatted="false">Ще немає збережених розмов.</string>
+    <string name="ui_ainda_nao_ha_descricoes_guardadas_1f35977f" formatted="false">Описів ще не збережено.</string>
+    <string name="ui_as_descricoes_recentes_ficam_guardadas_n_1d5d184b" formatted="false">Останні описи зберігаються на цьому пристрої.</string>
+    <string name="ui_escolhe_o_formato_para_guardar_o_documen_e3c10ac3" formatted="false">Виберіть формат збереження документа.</string>
+    <string name="ui_nao_foram_encontrados_resultados_df2bb61c" formatted="false">Результатів не знайдено.</string>
+    <string name="ui_text_34903713" formatted="false">▧</string>
+    <string name="ui_a_mistral_limitou_os_pedidos_aguarde_um_56b229da" formatted="false">Mistral обмежив кількість запитів. Зачекайте трохи й спробуйте ще раз.</string>
+    <string name="ui_a_carregar_modelos_mistral_edf4a894" formatted="false">Завантаження моделей Mistral…</string>
+    <string name="ui_a_imagem_nao_esta_disponivel_neste_item_44c1af4b" formatted="false">Зображення недоступне для цього елемента.</string>
+    <string name="ui_a_ouvir_a_tua_fala_13fe71b5" formatted="false">Слухаю ваше мовлення…</string>
+    <string name="ui_a_permissao_do_microfone_foi_recusada_o_bd84c15a" formatted="false">У доступі до мікрофона відмовлено. Голосове введення не розпочато.</string>
+    <string name="ui_a_processar_o_ditado_9cfab296" formatted="false">Обробка голосового введення…</string>
+    <string name="ui_a_selecao_ja_contem_quatro_imagens_remov_130f1ad9" formatted="false">Вибрано вже чотири зображення. Видаліть одне, щоб додати інше.</string>
+    <string name="ui_a_terminar_o_ditado_c61a2634" formatted="false">Завершення голосового введення…</string>
+    <string name="ui_a_verificar_a_nitidez_das_imagens_89d14a2e" formatted="false">Перевірка чіткості зображення…</string>
+    <string name="ui_anexa_uma_imagem_primeiro_9bf183f1" formatted="false">Спершу додайте зображення.</string>
+    <string name="ui_analise_renomeada_5d61b220" formatted="false">Аналіз перейменовано.</string>
+    <string name="ui_chave_removida_deste_dispositivo_46e05de8" formatted="false">Ключ видалено з цього пристрою.</string>
+    <string name="ui_configuracoes_repostas_a_chave_as_conver_722b1898" formatted="false">Налаштування скинуто. Ключ, розмови та історію збережено.</string>
+    <string name="ui_conversa_renomeada_5f486be5" formatted="false">Розмову перейменовано.</string>
+    <string name="ui_descricao_copiada_47c2a2b8" formatted="false">Опис скопійовано.</string>
+    <string name="ui_descricao_salva_7fdd93ae" formatted="false">Опис збережено.</string>
+    <string name="ui_ditado_acrescentado_a_instrucao_da_galer_e652af1c" formatted="false">Голосовий текст додано до інструкції для Галереї. Перевірте або відредагуйте текст; аналіз не надіслано.</string>
+    <string name="ui_ditado_acrescentado_a_mensagem_reve_o_te_059c2864" formatted="false">Голосовий текст додано до повідомлення. Перевірте його й торкніться «Надіслати повідомлення», коли будете готові.</string>
+    <string name="ui_documento_guardado_55d2a798" formatted="false">Документ збережено.</string>
+    <string name="ui_escolha_um_idioma_diferente_do_idioma_at_f034621b" formatted="false">Виберіть мову, окрім поточної.</string>
+    <string name="ui_falha_na_analise_d4a64c02" formatted="false">"Помилка аналізу: "</string>
+    <string name="ui_falha_ao_carregar_modelos_4fdf5fd4" formatted="false">"Не вдалося завантажити моделі: "</string>
+    <string name="ui_foram_recebidas_apenas_as_primeiras_quat_718f5ad1" formatted="false">Отримано лише перші чотири зображення. Починається їх розпізнавання.</string>
+    <string name="ui_guarde_uma_chave_mistral_primeiro_6537719c" formatted="false">Спершу збережіть ключ Mistral.</string>
+    <string name="ui_historico_exportado_6ec60e0e" formatted="false">Історія експортована.</string>
+    <string name="ui_historico_guardado_em_ficheiro_csv_0fd71293" formatted="false">Історія збережена у файлі CSV.</string>
+    <string name="ui_imagem_removida_da_mensagem_0b242b60" formatted="false">Зображення видалено з повідомлення.</string>
+    <string name="ui_imagem_removida_da_selecao_f59e38ed" formatted="false">Зображення видалено з виділення.</string>
+    <string name="ui_introduza_um_nome_para_a_analise_1367baa6" formatted="false">Введіть назву для аналізу.</string>
+    <string name="ui_ja_existe_uma_analise_em_curso_488d30d0" formatted="false">Аналіз уже виконується.</string>
+    <string name="ui_marque_pelo_menos_uma_imagem_para_analis_d6028253" formatted="false">Позначте щонайменше одне зображення для аналізу.</string>
+    <string name="ui_marque_uma_imagem_primeiro_9ef2ab4b" formatted="false">Спершу виберіть зображення.</string>
+    <string name="ui_microfone_ativo_fala_agora_o_texto_sera_44054d1a" formatted="false">Активний мікрофон. Говоріть зараз; текст буде додано і не буде надіслано автоматично.</string>
+    <string name="ui_nova_conversa_criada_16a596e1" formatted="false">Створено нову бесіду.</string>
+    <string name="ui_nao_foi_escolhida_nenhuma_imagem_c9259151" formatted="false">Зображення не вибрано.</string>
+    <string name="ui_nao_foi_indicado_um_ficheiro_para_guarda_999ce708" formatted="false">Не вказано жодного файлу для збереження.</string>
+    <string name="ui_nao_foi_possivel_abrir_a_plataforma_mist_380a74fd" formatted="false">Неможливо відкрити платформу Mistral.</string>
+    <string name="ui_nao_foi_possivel_abrir_as_definicoes_da_8d1d3075" formatted="false">Неможливо відкрити налаштування програми.</string>
+    <string name="ui_nao_foi_possivel_abrir_o_local_para_guar_2f29ae56" formatted="false">Не вдалося відкрити місце для збереження документа.</string>
+    <string name="ui_nao_foi_possivel_abrir_o_seletor_de_fich_d2e20ef5" formatted="false">Неможливо відкрити засіб вибору файлів.</string>
+    <string name="ui_nao_foi_possivel_abrir_o_seletor_de_fich_1b5c0608" formatted="false">"Не вдається відкрити засіб вибору файлів: "</string>
+    <string name="ui_nao_foi_possivel_abrir_o_seletor_de_imag_e3d74971" formatted="false">Не вдається відкрити засіб вибору зображень.</string>
+    <string name="ui_nao_foi_possivel_exportar_o_historico_f3778d2b" formatted="false">Не вдалося експортувати історію.</string>
+    <string name="ui_nao_foi_possivel_guardar_a_descricao_4e709446" formatted="false">Не вдалося зберегти опис.</string>
+    <string name="ui_nao_foi_possivel_guardar_a_resposta_cdc036b5" formatted="false">Не вдалося зберегти відповідь.</string>
+    <string name="ui_nao_foi_possivel_guardar_o_documento_7b7863db" formatted="false">Не вдалося зберегти документ.</string>
+    <string name="ui_nao_foi_possivel_guardar_o_ficheiro_csv_477cffee" formatted="false">"Не вдалося зберегти файл CSV: "</string>
+    <string name="ui_nao_foi_possivel_iniciar_o_ditado_verifi_ce8a36b2" formatted="false">Не вдалося почати голосове введення. Перевірте службу розпізнавання мовлення Android.</string>
+    <string name="ui_nao_foi_possivel_partilhar_a_imagem_e_a_af849918" formatted="false">Не вдалося поділитися зображенням і описом.</string>
+    <string name="ui_nao_foi_possivel_partilhar_a_imagem_guar_b40f5005" formatted="false">Не вдалося поділитися збереженим зображенням.</string>
+    <string name="ui_nao_foi_possivel_preparar_a_resposta_em_bc721ce8" formatted="false">Не вдалося підготувати потокову відповідь.</string>
+    <string name="ui_nao_foi_possivel_preparar_o_documento_a_e71eb3a6" formatted="false">Не вдалося підготувати документ. Відповідь залишилася в розмові.</string>
+    <string name="ui_nao_foi_possivel_processar_a_fotografia_1f193b16" formatted="false">Не вдалося обробити фото. Спробуйте ще раз.</string>
+    <string name="ui_nao_foi_possivel_proteger_a_chave_com_o_65f879bc" formatted="false">Не вдалося зашифрувати ключ за допомогою захищеного сховища Android.</string>
+    <string name="ui_nao_foi_possivel_recortar_a_imagem_origi_c9e16916" formatted="false">Не вдалося обрізати зображення. Оригінал збережено.</string>
+    <string name="ui_nao_foi_possivel_renomear_as_analises_gu_ae900202" formatted="false">Не вдалося перейменувати; збережені аналізи залишилися без змін.</string>
+    <string name="ui_nao_foi_possivel_terminar_o_ditado_3e63ab82" formatted="false">Не вдалося завершити голосове введення.</string>
+    <string name="ui_nao_foi_possivel_transformar_a_imagem_ad6e82a7" formatted="false">Не вдалося перетворити зображення.</string>
+    <string name="ui_nao_foi_reconhecida_nenhuma_fala_18b1abcb" formatted="false">Мовлення не розпізнано.</string>
+    <string name="ui_nao_ha_um_servico_de_reconhecimento_de_v_490e7123" formatted="false">На цьому пристрої немає доступної служби розпізнавання мовлення.</string>
+    <string name="ui_seleciona_um_modelo_mistral_nas_definico_9ff71e84" formatted="false">Виберіть модель Mistral у налаштуваннях перед надсиланням.</string>
+    <string name="ui_selecione_um_modelo_mistral_nas_definico_69a87ab4" formatted="false">Виберіть модель Mistral у налаштуваннях перед аналізом.</string>
+    <string name="ui_selecao_removida_a6ec76e5" formatted="false">Зображення вилучено з вибраного.</string>
+    <string name="ui_a_resposta_nao_contem_tabelas_fa2e6142" formatted="false">У відповіді немає таблиць.</string>
+    <string name="ui_a_voz_do_android_ainda_nao_esta_disponiv_6c36de74" formatted="false">Голос Android поки недоступний.</string>
+    <string name="ui_carregue_e_selecione_um_modelo_nas_confi_7ca40d56" formatted="false">Завантажте моделі в налаштуваннях і виберіть одну з них.</string>
+    <string name="ui_guarde_a_sua_chave_api_nas_configuracoes_cbca4bcb" formatted="false">Збережіть ключ API в налаштуваннях.</string>
+    <string name="ui_guarde_uma_chave_mistral_nas_definicoes_010167ea" formatted="false">Збережіть ключ Mistral у налаштуваннях перед початком аналізу.</string>
+    <string name="ui_escolha_uma_imagem_para_partilhar_juntam_86d9c6fe" formatted="false">Виберіть зображення, щоб поділитися разом із описом.</string>
+    <string name="ui_indica_margens_validas_cada_par_deve_som_9b4fb906" formatted="false">Укажіть коректні поля обрізання; сума кожної пари має бути меншою за 95%.</string>
+    <string name="ui_indica_percentagens_validas_889d0af7" formatted="false">Укажіть коректні відсотки.</string>
+    <string name="ui_texto_em_voz_70c5e250" formatted="false">Озвучити текст</string>
+    <string name="ui_remover_imagem_anexada_201b1be8" formatted="false">Видалити прикріплене зображення</string>
+    <string name="ui_remover_todas_as_imagens_f156bf87" formatted="false">Видалити всі зображення</string>
+    <string name="ui_recortar_imagem_antes_de_enviar_5a8f9949" formatted="false">Обрізати зображення перед надсиланням</string>
+    <string name="ui_a_cancelar_analise_aguarde_56e064a0" formatted="false">Скасування аналізу, зачекайте…</string>
+    <string name="ui_a_analise_vai_continuar_09e2ce9b" formatted="false">Аналіз продовжиться.</string>
+    <string name="ui_a_api_nao_devolveu_texto_de_resposta_8b8f1059" formatted="false">API не повернув текст відповіді.</string>
+    <string name="ui_a_mistral_nao_devolveu_uma_descricao_48f5bc93" formatted="false">Mistral не повернув опис.</string>
+    <string name="ui_o_fluxo_terminou_antes_da_confirmacao_de_1baa60c7" formatted="false">Потік завершився до підтвердження завершення.</string>
+    <string name="ui_o_servico_interrompeu_o_fluxo_de_respost_9142e55c" formatted="false">Служба припинила потік відповідей.</string>
+    <string name="ui_erro_ao_aceder_ao_microfone_verifica_se_4ca80a1c" formatted="false">Помилка доступу до мікрофона. Перевірте, чи не використовує його інший застосунок.</string>
+    <string name="ui_a_permissao_do_microfone_e_necessaria_pa_bb837108" formatted="false">Для голосового введення потрібен дозвіл на доступ до мікрофона.</string>
+    <string name="ui_nao_foi_reconhecida_fala_toca_no_botao_e_a211cfd0" formatted="false">Мовлення не розпізнано. Торкніться кнопки й спробуйте ще раз.</string>
+    <string name="ui_imagem_indisponivel_26eb9f59" formatted="false">Зображення недоступне</string>
+    <string name="ui_imagem_invalida_8e4dc2fc" formatted="false">Недійсне зображення</string>
+    <string name="ui_imagem_recortada_para_a_proxima_mensagem_8ab58478" formatted="false">Зображення обрізано для наступного повідомлення.</string>
+    <string name="ui_pre_visualizacao_da_imagem_a_anexar_b417f710" formatted="false">Попередній перегляд зображення для прикріплення</string>
+    <string name="ui_miniaturas_ocultas_no_historico_0519fe8f" formatted="false">Мініатюри приховано в історії.</string>
+    <string name="ui_miniaturas_visiveis_no_historico_0d907e0c" formatted="false">Мініатюри показано в історії.</string>
+    <string name="ui_pesquisar_descricoes_guardadas_8c0d26ac" formatted="false">Пошук у збережених описах</string>
+    <string name="ui_conversas_guardadas_toca_num_nome_para_a_9b28564e" formatted="false">Збережені розмови. Торкніться назви, щоб відкрити розмову; натисніть і утримуйте назву, щоб перейменувати або видалити її.</string>
+    <string name="ui_mantem_premido_para_abrir_as_opcoes_dest_d4b6255f" formatted="false">Натисніть і утримуйте, щоб відкрити параметри цього аналізу.</string>
+    <string name="ui_mantem_pressionado_para_copiar_ou_apagar_ad69b9f5" formatted="false">Натисніть і утримуйте, щоб скопіювати або видалити повідомлення.</string>
+    <string name="ui_mantem_pressionado_para_copiar_ou_apagar_9e552a14" formatted="false">Натисніть і утримуйте, щоб скопіювати або видалити.</string>
+    <string name="ui_toca_para_abrir_mantem_pressionado_para_90c4e148" formatted="false">Торкніться, щоб відкрити; натисніть і утримуйте, щоб відкрити параметри.</string>
+    <string name="ui_conteudo_pronto_escolhe_onde_guardar_o_d_42b8f5a5" formatted="false">Вміст готовий. Виберіть місце для збереження документа.</string>
+    <string name="ui_nao_foi_possivel_traduzir_para_803bd777" formatted="false">"Не вдалося перекласти мовою "</string>
+    <string name="ui_traducao_para_d9c78c59" formatted="false">"Переклад мовою "</string>
+    <string name="ui_a_traduzir_a_descricao_para_01522155" formatted="false">"Переклад опису мовою "</string>
+    <string name="ui_traducao_concluida_0ca11c71" formatted="false">Переклад завершено.</string>
+    <string name="ui_a_conta_nao_confirmou_modelos_compativei_28e4c9cf" formatted="false">Обліковий запис не підтвердив моделі, сумісні із зображеннями.</string>
+    <string name="ui_nao_foi_possivel_consultar_os_modelos_ht_30dcbebc" formatted="false">"Не вдалося отримати список моделей (HTTP "</string>
+    <string name="ui_a_resposta_nao_foi_guardada_a_mensagem_d_b50c7f7c" formatted="false">Відповідь не збережено: повідомлення більше не доступне.</string>
+    <string name="ui_a_resposta_terminou_sem_conclusao_normal_df6ad46b" formatted="false">"Відповідь завершилася некоректно: "</string>
+    <string name="ui_a_transformacao_foi_aplicada_a_imagem_qu_b1c71ef6" formatted="false">Перетворення застосовано до зображення, яке буде надіслано.</string>
+    <string name="ui_http_401_a_chave_mistral_foi_recusada_ve_545bded5" formatted="false">HTTP 401: ключ Mistral відхилено. Перевірте збережений у налаштуваннях ключ. Повідомлення збережено, автоматично його повторно не надіслано.</string>
+    <string name="ui_http_403_o_servico_recusou_este_pedido_c_a4fef83f" formatted="false">HTTP 403: служба відхилила цей запит. Перевірте дозволи, доступ до моделі й обліковий запис Mistral. Повідомлення збережено, автоматично його повторно не надіслано.</string>
+    <string name="ui_http_429_a_mistral_limitou_os_pedidos_ag_c2636a44" formatted="false">HTTP 429: Mistral обмежив кількість запитів. Зачекайте щонайменше 30 секунд і повторіть спробу вручну; повідомлення збережено, автоматично його повторно не надіслано.</string>
+    <string name="ui_falha_de_ligacao_a_mensagem_ficou_guarda_1a3a23fa" formatted="false">Помилка підключення. Повідомлення збережено. Служба могла отримати запит до переривання з’єднання, тому для запобігання дублікатам повідомлення не буде надіслано автоматично повторно. Перевірте розмову й використовуйте «Спробувати надіслати ще раз» лише за потреби.</string>
+    <string name="ui_falha_na_conversa_a_mensagem_ficou_guard_8c52f271" formatted="false">Помилка під час розмови. Повідомлення збережено, автоматично повторно його надіслано не буде. Перевірте підключення або модель; за потреби спробуйте ще раз вручну.</string>
+    <string name="ui_a_mensagem_anterior_nao_foi_respondida_t_b67400c5" formatted="false">На попереднє повідомлення не надійшла відповідь. Надішліть його ще раз або видаліть, перш ніж продовжити.</string>
+    <string name="ui_a_mensagem_ficou_guardada_verifica_a_lig_ad07e15f" formatted="false">Повідомлення збережено. Перевірте підключення та модель, перш ніж повторити спробу вручну.</string>
+    <string name="ui_mensagem_enviada_a_resposta_esta_a_chega_93a4d0a4" formatted="false">Повідомлення надіслано; відповідь приходить…</string>
+    <string name="ui_comparacao_precisa_de_pelo_menos_duas_im_1fa3ce3a" formatted="false">Для порівняння потрібні принаймні два позначені зображення.</string>
+    <string name="ui_documento_multipagina_precisa_de_pelo_me_eb5bed37" formatted="false">Для багатосторінкового документа потрібно принаймні два позначені зображення.</string>
+    <string name="ui_aguarde_a_conclusao_do_pedido_em_curso_a_784ca228" formatted="false">Перш ніж видаляти бесіди, зачекайте, поки завершиться поточний запит.</string>
+    <string name="ui_data_e_hora_nao_disponiveis_1ee4c31a" formatted="false">Дата й час недоступні</string>
+    <string name="ui_data_e_hora_nao_registadas_1ae6eb7d" formatted="false">Дата й час не зареєстровані</string>
+    <string name="ui_data_e_hora_nao_registadas_nesta_versao_40fad1c4" formatted="false">У цій версії не збережено дату й час.</string>
+    <string name="ui_esta_mensagem_antiga_nao_tem_data_e_hora_c11d423c" formatted="false">Для цього старого повідомлення не збережено дату й час.</string>
+    <string name="ui_descricao_obtida_da_cache_24c44777" formatted="false">Опис отримано з кешу.</string>
+    <string name="ui_descricao_guardada_641c70e9" formatted="false">Опис збережено.</string>
+    <string name="ui_documento_preparado_mantem_pressionado_p_56ba3d06" formatted="false">"Документ підготовлено. Натисніть і утримуйте, щоб скопіювати або видалити. "</string>
+    <string name="ui_a_permissao_da_camara_e_necessaria_para_5bbd9972" formatted="false">Щоб відкрити направляючу камеру, потрібен дозвіл камери.</string>
+    <string name="ui_nao_foi_possivel_criar_o_ficheiro_da_fot_3edf150c" formatted="false">Не вдалося створити файл фотографії.</string>
+    <string name="ui_nao_foi_possivel_descodificar_a_fotograf_0a09d078" formatted="false">Не вдалося декодувати фото.</string>
+    <string name="ui_nao_foi_possivel_guardar_a_fotografia_ba9e447c" formatted="false">Не вдалося зберегти фото.</string>
+    <string name="ui_fotografia_capturada_e_guardada_8c6b0fb1" formatted="false">Фото зроблено та збережено.</string>
+    <string name="ui_fotografia_capturada_nao_foi_guardada_na_289de0bd" formatted="false">Фото зроблено, але в цій версії Android його не збережено до галереї.</string>
+    <string name="ui_nao_foi_possivel_guardar_a_imagem_transf_32fc12dd" formatted="false">Не вдалося зберегти трансформоване зображення.</string>
+    <string name="ui_nao_foi_possivel_ler_a_imagem_11b3d4ad" formatted="false">Неможливо прочитати зображення.</string>
+    <string name="ui_copiar_descricao_aa38b195" formatted="false">Копіювати опис</string>
+    <string name="ui_guardar_como_pdf_95b84807" formatted="false">Зберегти як PDF</string>
+    <string name="ui_guardar_como_txt_84b29912" formatted="false">Зберегти як TXT</string>
+    <string name="ui_guardar_como_word_ba033f20" formatted="false">Зберегти як Word</string>
+    <string name="ui_guardar_codigo_como_txt_b8870de2" formatted="false">Зберегти код як TXT</string>
+    <string name="ui_partilhar_descricao_f4bba6c1" formatted="false">Поділитися описом</string>
+    <string name="ui_partilhar_imagem_e_descricao_9dfd234f" formatted="false">Поділитися зображенням і описом</string>
+    <string name="ui_salvar_descricao_66e775e3" formatted="false">Зберегти опис</string>
+    <string name="ui_salvar_descricao_pdf_882ad297" formatted="false">Зберегти PDF-опис</string>
+    <string name="ui_tentar_enviar_novamente_d077005c" formatted="false">Спробуйте надіслати ще раз</string>
+    <string name="ui_traduzir_descricao_597421ee" formatted="false">Перекласти опис</string>
+    <string name="ui_voltar_a_conversa_31171b21" formatted="false">Повернутися до бесіди</string>
+    <string name="ui_a_conta_nao_devolveu_modelos_977d6310" formatted="false">Обліковий запис не повернув моделі.</string>
+    <string name="ui_as_margens_nao_deixam_uma_area_util_da_i_55fd2bc5" formatted="false">Поля обрізання не залишають корисної ділянки зображення.</string>
+    <string name="ui_a_chave_antiga_nao_pode_ser_migrada_com_88db5e56" formatted="false">Не вдалося безпечно перенести старий ключ. Введіть його ще раз, щоб зберегти його в зашифрованому вигляді.</string>
+    <string name="ui_recortar_5f33afb1" formatted="false">Вирізати</string>
+    <string name="ui_a_mistral_limitou_os_pedidos_aguarda_ant_ffa04c8e" formatted="false">Mistral обмежив кількість запитів. Зачекайте, перш ніж спробувати ще раз.</string>
+    <string name="ui_a_conversa_foi_apagada_a_resposta_nao_fo_4f8447c1" formatted="false">Розмову видалено; відповідь не збереглася.</string>
+    <string name="ui_a_preparar_o_documento_ce11165f" formatted="false">Підготовка документа...</string>
+    <string name="ui_a_recortar_a_imagem_39979826" formatted="false">Обрізання зображення...</string>
+    <string name="ui_aguarda_que_termine_o_recorte_da_imagem_15b49e24" formatted="false">Зачекайте, поки завершиться кадрування зображення.</string>
+    <string name="ui_apagar_tudo_062d520c" formatted="false">Видалити все</string>
+    <string name="ui_enviar_mesmo_assim_35e1e9d8" formatted="false">Усе одно надіслати</string>
+    <string name="ui_acesso_negado_a_camara_verifique_a_permi_1318e061" formatted="false">Доступ до камери заборонено. Перевірте дозвіл і повторіть спробу.</string>
+    <string name="ui_todas_as_conversas_guardadas_do_assisten_2437eb73" formatted="false">Усі збережені розмови Асистента</string>
+    <string name="ui_conversas_86d0e6f3" formatted="false">Розмови</string>
+    <string name="ui_mensagem_tua_9f1e61ee" formatted="false">Повідомлення від вас</string>
+    <string name="ui_mensagem_do_assistente_4cd357c7" formatted="false">Повідомлення помічника</string>
+    <string name="ui_mensagem_bdb28f20" formatted="false">"Повідомлення "</string>
+    <string name="ui_de_cf4d5edc" formatted="false">" від "</string>
+    <string name="ui_na_analise_07e04f3c" formatted="false">" в аналізі"</string>
+    <string name="ui_de_imagem_4ef4377b" formatted="false">" зображення"</string>
+    <string name="ui_pre_visualizada_64190321" formatted="false">Попередній перегляд</string>
+    <string name="ui_pre_visualizar_4c329fa7" formatted="false">Переглянути</string>
+    <string name="ui_enviada_em_bc10442e" formatted="false">"Надіслано "</string>
+    <string name="ui_enviado_em_5cb4c8ba" formatted="false">"Надіслано "</string>
+    <string name="ui_mantem_pressionado_para_copiar_ou_apagar_20e6ca12" formatted="false">. Натисніть і утримуйте, щоб скопіювати або видалити.</string>
+    <string name="ui_toca_para_abrir_mantem_pressionado_para_d0b3d5c4" formatted="false">. Торкніться, щоб відкрити; натисніть і утримуйте, щоб відкрити параметри.</string>
+    <string name="ui_aberta_cb6af384" formatted="false">, відкрита</string>
+    <string name="ui_favorito_9b48ec17" formatted="false">"Вибране. "</string>
+    <string name="ui_modelo_27590799" formatted="false">". Модель: "</string>
+    <string name="ui_mantem_premido_para_abrir_as_opcoes_dest_0b52510e" formatted="false">. Натисніть і утримуйте, щоб відкрити параметри цього аналізу.</string>
+    <string name="ui_descricao_pronta_escolhe_onde_guardar_o_b1c2423d" formatted="false">Опис готовий. Виберіть місце для збереження документа.</string>
+    <string name="ui_a_imagem_6418cf14" formatted="false">"Зображення "</string>
+    <string name="ui_alto_contraste_fundo_preto_texto_branco_78ae6c6e" formatted="false">Високий контраст: чорний фон, білий текст і чіткі контури елементів керування, щоб краще розрізняти кожен елемент.</string>
+    <string name="ui_escuro_suave_fundo_escuro_e_texto_claro_29c6cb02" formatted="false">М’який темний: темний фон і світлий текст із менш інтенсивними кольорами для комфортного читання.</string>
+    <string name="ui_claro_fundo_claro_texto_escuro_e_cores_e_1a47fac1" formatted="false">Світлий: світлий фон, темний текст, а також кольори та контури, які відрізняють елементи керування.</string>
+    <string name="ui_maxima_58cc48ab" formatted="false">Максимальна</string>
+    <string name="ui_em_analise_344676d3" formatted="false">На аналізі</string>
+    <string name="ui_a_preparar_e_enviar_a_mensagem_com_image_6a88690d" formatted="false">Підготовка та надсилання повідомлення із зображенням…</string>
+    <string name="ui_a_contar_imagens_deafd086" formatted="false">Підрахунок зображень</string>
+    <string name="ui_image_619fe1ae" formatted="false">"Зображення "</string>
+    <string name="ui_pagina_94d4fd98" formatted="false">"Сторінка "</string>
+    <string name="ui_analisada_a_continuar_234b8bdf" formatted="false">" проаналізовано; продовжуємо."</string>
+    <string name="ui_a_descricao_da_imagem_recebida_37704776" formatted="false">Опис отриманого зображення.</string>
+    <string name="ui_a_resposta_foi_interrompida_a_parte_rece_163fc5f1" formatted="false">Відповідь перервано. Отриману частину збережено; перевірте розмову, перш ніж надсилати повідомлення повторно.</string>
+    <string name="ui_carregue_os_modelos_nas_configuracoes_a2515bc3" formatted="false">Завантажте моделі в налаштуваннях</string>
+    <string name="ui_centralize_o_rosto_no_oval_mantenha_o_in_3b5e4e1e" formatted="false">Центруйте обличчя в овалі, тримайте його в рамці та шукайте гарне освітлення.</string>
+    <string name="ui_pouse_a_folha_numa_superficie_plana_apon_d13b446c" formatted="false">Покладіть аркуш на рівну поверхню. Наведіть камеру зверху, тримайте всі чотири кути видимими та повільно рухайте телефоном, доки не знайдете весь аркуш.</string>
+    <string name="ui_descreva_o_conteudo_da_imagem_e_os_detal_7ee4ca4c" formatted="false">Опишіть, що зображено, і назвіть важливі деталі.</string>
+    <string name="ui_imagem_ns_incluida_s_na_analise_454c0adc" formatted="false">зображень у запиті</string>
+    <string name="ui_de_600ccd1b" formatted="false">з</string>
+    <string name="ui_pre_visualizacao_da_imagem_selecionada_296f5110" formatted="false">Попередній перегляд вибраного зображення</string>
+    <string name="ui_text_only_9ccbd022" formatted="false">Лише текст</string>
+    <string name="ui_csv_32811883" formatted="false">CSV</string>
+    <string name="ui_salvar_93bf2d32" formatted="false">Зберегти</string>
+    <string name="ui_image_50e19fda" formatted="false">Зображення</string>
+    <string name="ui_document_e214b8a2" formatted="false">Документ</string>
+    <string name="ui_person_8c41ae88" formatted="false">Людина</string>
+    <string name="ui_english_649df08a" formatted="false">English</string>
+    <string name="ui_espanol_2001ca08" formatted="false">Español</string>
+    <string name="ui_francais_francais_35662b4c" formatted="false">Français — Français</string>
+    <string name="ui_deutsch_deutsch_2749da27" formatted="false">Deutsch — Deutsch</string>
+    <string name="ui_italiano_italiano_eb6ca146" formatted="false">Italiano — Italiano</string>
+    <string name="ui_text_1f57ad00" formatted="false">Русский — Русский</string>
+    <string name="ui_text_56e75c81" formatted="false">中文 — 普通话</string>
+    <string name="ui_text_7dbe0bad" formatted="false">日本語 — 日本語</string>
+    <string name="ui_text_9c42ae2c" formatted="false">한국어 — 한국어</string>
+    <string name="ui_kiswahili_kiswahili_cdee7c47" formatted="false">Kiswahili — Kiswahili</string>
+    <string name="ui_turkce_turkce_ffb6f4e6" formatted="false">Türkçe — Türkçe</string>
+    <string name="ui_text_2626b4f2" formatted="false">اردو — اردو</string>
+    <string name="ui_soomaali_soomaali_f5e84c44" formatted="false">Soomaali — Soomaali</string>
+    <string name="ui_nederlands_nederlands_af4cce91" formatted="false">Nederlands — Nederlands</string>
+    <string name="ui_polski_polski_729ac748" formatted="false">Polski — Polski</string>
+    <string name="ui_cores_8c42d3b1" formatted="false">Кольори</string>
+    <string name="ui_translation_progress_dynamic">Перекладаємо опис мовою %1$s…</string>
+    <string name="ui_translation_complete_dynamic">Переклад мовою %1$s завершено.</string>
+    <string name="ui_translation_failed_dynamic">Не вдалося перекласти мовою %1$s.</string>
+    <string name="ui_wait_seconds_dynamic">Mistral обмежив кількість запитів. Зачекайте %1$d секунд і спробуйте ще раз.</string>
+    <string name="ui_page_progress_dynamic">Сторінка %1$d із %2$d проаналізована; продовжуємо.</string>
+    <string name="ui_notice_analysis_continues" formatted="false">Аналіз буде продовжено.</string>
+    <string name="ui_notice_favorite_added" formatted="false">Додано до вибраного.</string>
+    <string name="ui_notice_favorite_removed" formatted="false">Вибране видалено.</string>
+    <string name="ui_accessibility_stop_dictation" formatted="false">Зупинити голосове введення</string>
+    <string name="ui_chat_interrupted_empty" formatted="false">Відповідь перервано до отримання тексту.</string>
+    <string name="ui_chat_interrupted_partial" formatted="false">Відповідь перервано; частину тексту збережено.</string>
+    <string name="ui_chat_speaker_user" formatted="false">Ви</string>
+    <string name="ui_camera_saved_preview_only" formatted="false">Фото зроблено й збережено; деякі застосунки камери можуть повертати лише мініатюру.</string>
+    <string name="ui_camera_photo_saved" formatted="false">Фото збережено.</string>
+    <string name="ui_camera_photo_not_saved" formatted="false">Не вдалося зберегти фото.</string>
+    <string name="ui_camera_photo_captured" formatted="false">Фотографію зроблено.</string>
+    <string name="ui_camera_flash_on" formatted="false">Спалах увімкнено</string>
+    <string name="ui_camera_flash_off" formatted="false">Спалах вимкнено</string>
+    <string name="ui_translation_heading">%1$s · Переклад завершено.</string>
+    <string name="ui_previewed_image_description">%1$s, зараз на екрані попереднього перегляду.</string>
+    <string name="ui_editing_options_image_preview">Параметри редагування застосовуються до зображення %1$d, яке зараз відображається в попередньому перегляді.</string>
+    <string name="ui_camera_guided_saved">Фотографію зроблено та збережено.</string>
+    <string name="ui_camera_guided_not_saved">Фото зроблено, але в цій версії Android його не збережено до галереї.</string>
+    <string name="ui_translation_heading_full">Переклад — %1$s · Переклад завершено.</string>
+    <string name="ui_reduzir_pr_visualiza_o_8e995fa0" formatted="false">Зменшити попередній перегляд</string>
+    <string name="ui_ampliar_pr_visualiza_o_d4cb10e0" formatted="false">Збільшити попередній перегляд</string>
+    <string name="ui_remover_favorito_03446e95" formatted="false">Видалити з вибраного</string>
+    <string name="ui_adicionar_aos_favoritos_6caaee73" formatted="false">Додати до вибраного</string>
+    <string name="ui_exportar_todo_o_hist_rico_em_1e60e0af" formatted="false">Експортувати всю історію у TXT</string>
+    <string name="ui_exportar_hist_rico_em_csv_c2a93ecf" formatted="false">Експортувати історію у CSV</string>
+    <string name="ui_apagar_hist_rico_93f44765" formatted="false">Видалити історію</string>
+    <string name="ui_imagem_anexada_mensagem_1_d__db6e4dfb" formatted="false">Зображення, прикріплене до повідомлення %1$d. Натисніть і утримуйте, щоб скопіювати або видалити повідомлення.</string>
+    <string name="ui_o_servi_o_de_reconhecimento__dab06953" formatted="false">Службі розпізнавання мовлення не вдалося підключитися до мережі.</string>
+    <string name="ui_o_servi_o_de_voz_est_ocupado_7463e9c7" formatted="false">Служба розпізнавання мовлення зайнята. Зачекайте й спробуйте ще раз.</string>
+    <string name="ui_o_ditado_foi_interrompido_te_c0f93a80" formatted="false">Голосове введення перервано. Спробуйте ще раз.</string>
+    <string name="ui_documento_preparado_escolhe__6dfe3f9c" formatted="false">Документ підготовлено. Виберіть формат збереження: TXT, Word або PDF.</string>
+    <string name="ui_assistente_1_s_20d114bd" formatted="false">Помічник: %1$s</string>
+    <string name="ui_produto_r_tulo_09753297" formatted="false">Продукт/етикетка</string>
+    <string name="ui_compara_o_1182ee04" formatted="false">Порівняння</string>
+    <string name="ui_n_o_foi_poss_vel_preparar_a__7626c62d" formatted="false">Не вдалося підготувати фото.</string>
+    <string name="ui_a_c_mara_devolveu_uma_imagem_0b0d6c24" formatted="false">Камера повернула недійсне зображення.</string>
+    <string name="ui_n_o_foi_poss_vel_guardar_a_c_aa590c04" formatted="false">Не вдалося зберегти зашифрований ключ.</string>
+    <string name="ui_n_o_foi_poss_vel_abrir_o_des_2e537d47" formatted="false">Не вдалося відкрити місце призначення.</string>
+    <string name="ui_n_o_foi_poss_vel_abrir_o_fic_f1496975" formatted="false">Не вдалося відкрити файл.</string>
+    <string name="ui_dados_cifrados_inv_lidos_09bcfe11" formatted="false">Недійсні зашифровані дані.</string>
+    <string name="ui_fluxo_de_resposta_inv_lido_2d4e5c9d" formatted="false">Недійсний потік відповідей.</string>
+    <string name="ui_resposta_inesperada_no_fluxo_53c83f8b" formatted="false">Неочікувана відповідь у потоці API.</string>
+    <string name="ui_imagem_de_conversa_ainda_dem_ce41d66c" formatted="false">Зображення чату все ще завелике після зменшення.</string>
+    <string name="ui_a_mistral_limitou_os_pedidos_daf47090" formatted="false">Mistral обмежив кількість запитів (HTTP 429). Зачекайте щонайменше 30 секунд.</string>
+    <string name="ui_a_mistral_limitou_os_pedidos_7f3a2c74" formatted="false">Mistral обмежив кількість запитів (HTTP 429). Зачекайте щонайменше 30 секунд, перш ніж спробувати ще раз.</string>
+    <string name="ui_apagar_este_item_82b6e57f" formatted="false">Видалити цей елемент</string>
+    <string name="ui_review_blurry_warning">Зображення може бути тремтячим або нечітким. Якщо можливо, виберіть або зробіть інше зображення, перш ніж надсилати.</string>
+    <string name="ui_review_unsupported_vision_model">Не підтверджено, що вибрана модель підтримує зображення. Завантажте список моделей і виберіть іншу.</string>
+    <string name="ui_review_selection_update">Додано зображень: %1$d; вибрано %2$d із %3$d.</string>
+    <string name="ui_review_selection_duplicates">%1$d вже вибрано.</string>
+    <string name="ui_review_selection_limit">Обмеження — чотири зображення; не додано: %1$d.</string>
+    <string name="ui_review_image_only_question">Що зображено на цьому зображенні?</string>
+    <string name="ui_review_vision_http_error">Mistral повернув HTTP %1$d. Перевірте підключення та модель, перш ніж спробувати ще раз.</string>
+    <string name="ui_review_page_heading">Сторінка %1$d із %2$d</string>
+    <string name="ui_export_date_time_column">Дата й час</string>
+    <string name="ui_export_ai_model_column">Модель ШІ</string>
+    <string name="ui_export_description_column">Опис</string>
+    <string name="ui_media_thumbnail_capture_label">Фото збережено в роздільній здатності мініатюри</string>
+    <string name="ui_language_label">Мова інтерфейсу</string>
+    <string name="ui_new_chat_title">Нова розмова</string>
+</resources>
