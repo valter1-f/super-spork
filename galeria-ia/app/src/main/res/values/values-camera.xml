@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><string name="camera_status_front">Câmara frontal selecionada.</string>
+    <string name="camera_status_back">Câmara traseira selecionada.</string>
+    <string name="camera_status_flash_on">Flash ligado.</string>
+    <string name="camera_status_flash_off">Flash desligado.</string>
+    <string name="camera_status_flash_unavailable">Flash não disponível nesta câmara.</string>
+    <string name="camera_status_flash_failed">Não foi possível mudar o flash.</string>
+    <string name="camera_status_face_detected">Rosto localizado. Ajuste o enquadramento.</string>
+    <string name="camera_status_document_detected">Folha localizada. Ajuste o enquadramento.</string>
+    <string name="camera_status_face_missing">Ainda não localizo o rosto. Aponte o telefone para si.</string>
+    <string name="camera_status_document_missing">Ainda não localizo a folha. Ponha-a plana, com boa luz e os quatro cantos visíveis.</string>
+    <string name="camera_status_move_left">Mova ligeiramente para a esquerda.</string>
+    <string name="camera_status_move_right">Mova ligeiramente para a direita.</string>
+    <string name="camera_status_move_up">Mova ligeiramente para cima.</string>
+    <string name="camera_status_move_down">Mova ligeiramente para baixo.</string>
+    <string name="camera_status_move_near">Aproxime o telefone um pouco.</string>
+    <string name="camera_status_move_far">Afaste o telefone um pouco.</string>
+    <string name="camera_status_face_ready_auto">Rosto bem enquadrado. A tirar a foto.</string>
+    <string name="camera_status_face_ready_manual">Rosto bem enquadrado. Pode tirar a foto.</string>
+    <string name="camera_status_document_ready_auto">Folha bem enquadrada. A tirar a foto.</string>
+    <string name="camera_status_document_ready_manual">Folha bem enquadrada. Pode tirar a foto.</string>
+    <string name="camera_status_person_start">Aponte para o rosto. Vou orientar o enquadramento.</string>
+    <string name="camera_status_document_start">Aponte para a folha. Vou orientar o enquadramento.</string>
+    <string name="camera_status_face_detection_unavailable">A deteção de rosto não está disponível. Pode enquadrar e tirar a foto manualmente.</string>
+</resources>
