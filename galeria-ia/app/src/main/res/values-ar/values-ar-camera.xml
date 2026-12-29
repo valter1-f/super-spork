@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><string name="camera_status_front">تم اختيار الكاميرا الأمامية.</string>
+    <string name="camera_status_back">تم اختيار الكاميرا الخلفية.</string>
+    <string name="camera_status_flash_on">الفلاش قيد التشغيل.</string>
+    <string name="camera_status_flash_off">الفلاش متوقف.</string>
+    <string name="camera_status_flash_unavailable">الفلاش غير متاح في هذه الكاميرا.</string>
+    <string name="camera_status_flash_failed">تعذر تغيير حالة الفلاش.</string>
+    <string name="camera_status_face_detected">تم العثور على الوجه. اضبط الإطار.</string>
+    <string name="camera_status_document_detected">تم العثور على الورقة. اضبط الإطار.</string>
+    <string name="camera_status_face_missing">لم أعثر على الوجه بعد. وجّه الهاتف نحوك.</string>
+    <string name="camera_status_document_missing">لم أعثر على الورقة بعد. ضعها مستوية مع إضاءة جيدة وأظهر الزوايا الأربع.</string>
+    <string name="camera_status_move_left">حرّك الهاتف قليلاً إلى اليسار.</string>
+    <string name="camera_status_move_right">حرّك الهاتف قليلاً إلى اليمين.</string>
+    <string name="camera_status_move_up">ارفع الهاتف قليلاً.</string>
+    <string name="camera_status_move_down">اخفض الهاتف قليلاً.</string>
+    <string name="camera_status_move_near">قرّب الهاتف قليلاً.</string>
+    <string name="camera_status_move_far">أبعد الهاتف قليلاً.</string>
+    <string name="camera_status_face_ready_auto">تم تأطير الوجه. جارٍ التقاط الصورة.</string>
+    <string name="camera_status_face_ready_manual">تم تأطير الوجه. يمكنك التقاط الصورة.</string>
+    <string name="camera_status_document_ready_auto">تم تأطير الورقة. جارٍ التقاط الصورة.</string>
+    <string name="camera_status_document_ready_manual">تم تأطير الورقة. يمكنك التقاط الصورة.</string>
+    <string name="camera_status_person_start">وجّه الهاتف نحو الوجه. سأرشدك إلى ضبط الإطار.</string>
+    <string name="camera_status_document_start">وجّه الهاتف نحو الورقة. سأرشدك إلى ضبط الإطار.</string>
+    <string name="camera_status_face_detection_unavailable">اكتشاف الوجوه غير متاح. يمكنك ضبط الإطار والتقاط الصورة يدويًا.</string>
+</resources>
