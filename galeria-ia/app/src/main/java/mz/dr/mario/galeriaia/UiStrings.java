@@ -479,4 +479,15 @@ case "Soomaali — Soomaali":return R.string.ui_soomaali_soomaali_f5e84c44;
 case "Nederlands — Nederlands":return R.string.ui_nederlands_nederlands_af4cce91;
 case "Polski — Polski":return R.string.ui_polski_polski_729ac748;
 case "Cores":return R.string.ui_cores_8c42d3b1;
+case "Adicionado aos favoritos.":return R.string.ui_notice_favorite_added;
+case "Favorito removido.":return R.string.ui_notice_favorite_removed;
+case "Parar ditado por voz":return R.string.ui_accessibility_stop_dictation;
+case "Resposta interrompida antes de receber texto.":return R.string.ui_chat_interrupted_empty;
+case "Resposta interrompida; texto parcial guardado.":return R.string.ui_chat_interrupted_partial;
+case "Tu":return R.string.ui_chat_speaker_user;
+case "Fotografia capturada e guardada; algumas aplicações de câmara podem fornecer apenas uma miniatura.":return R.string.ui_camera_saved_preview_only;
+case "Foto guardada.":return R.string.ui_camera_photo_saved;
+case "Não foi possível guardar a foto.":return R.string.ui_camera_photo_not_saved;
+case "%1$s · Tradução concluída.":return R.string.ui_translation_heading;
+case "%1$s, atualmente pré-visualizada.":return R.string.ui_previewed_image_description;
 default:return 0;}}}
