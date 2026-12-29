@@ -592,4 +592,12 @@
     <string name="ui_a_mistral_limitou_os_pedidos_daf47090" formatted="false">Mistral rate-limited the requests (HTTP 429). Wait at least 30 seconds.</string>
     <string name="ui_a_mistral_limitou_os_pedidos_7f3a2c74" formatted="false">Mistral rate-limited the requests (HTTP 429). Wait at least 30 seconds before trying again.</string>
     <string name="ui_apagar_este_item_82b6e57f" formatted="false">Delete this item</string>
+    <string name="ui_review_blurry_warning">This image may be shaky or out of focus. If possible, choose or take another before sending.</string>
+    <string name="ui_review_unsupported_vision_model">The selected model has not been confirmed as image-capable. Load the models and choose another.</string>
+    <string name="ui_review_selection_update">%1$d image(s) added; total %2$d of %3$d.</string>
+    <string name="ui_review_selection_duplicates">%1$d were already in the selection.</string>
+    <string name="ui_review_selection_limit">Four-image limit; %1$d not added.</string>
+    <string name="ui_review_image_only_question">What is in this image?</string>
+    <string name="ui_review_vision_http_error">Mistral returned HTTP %1$d. Check the connection and model before trying again.</string>
+    <string name="ui_review_page_heading">Page %1$d</string>
 </resources>
