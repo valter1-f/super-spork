@@ -516,4 +516,7 @@ case "Resposta inesperada no fluxo da API.":return R.string.ui_resposta_inespera
 case "Imagem de conversa ainda demasiado grande depois da redução.":return R.string.ui_imagem_de_conversa_ainda_dem_ce41d66c;
 case "A Mistral limitou os pedidos (HTTP 429). Aguarde pelo menos 30 segundos.":return R.string.ui_a_mistral_limitou_os_pedidos_daf47090;
 case "A Mistral limitou os pedidos (HTTP 429). Aguarde pelo menos 30 segundos antes de tentar novamente.":return R.string.ui_a_mistral_limitou_os_pedidos_7f3a2c74;
+case "Data e hora":return R.string.ui_export_date_time_column;
+case "Modelo de IA":return R.string.ui_export_ai_model_column;
+case "Captura em resolução de miniatura":return R.string.ui_media_thumbnail_capture_label;
 default:return 0;}}}
