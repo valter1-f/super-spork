@@ -604,4 +604,5 @@
     <string name="ui_export_ai_model_column">Modelo de IA</string>
     <string name="ui_export_description_column">Descrição</string>
     <string name="ui_media_thumbnail_capture_label">Captura em resolução de miniatura</string>
+    <string name="ui_language_label">Idioma da interface</string>
 </resources>
