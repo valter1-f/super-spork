@@ -546,4 +546,22 @@
     <string name="ui_translation_failed_dynamic">Não foi possível traduzir para %1$s.</string>
     <string name="ui_wait_seconds_dynamic">A Mistral limitou os pedidos. Aguarda %1$d segundos e tenta novamente.</string>
     <string name="ui_page_progress_dynamic">Página %1$d de %2$d analisada; a continuar.</string>
+    <string name="ui_notice_analysis_continues" formatted="false">A análise vai continuar.</string>
+    <string name="ui_notice_favorite_added" formatted="false">Adicionado aos favoritos.</string>
+    <string name="ui_notice_favorite_removed" formatted="false">Favorito removido.</string>
+    <string name="ui_accessibility_stop_dictation" formatted="false">Parar ditado por voz</string>
+    <string name="ui_chat_interrupted_empty" formatted="false">Resposta interrompida antes de receber texto.</string>
+    <string name="ui_chat_interrupted_partial" formatted="false">Resposta interrompida; texto parcial guardado.</string>
+    <string name="ui_chat_speaker_user" formatted="false">Tu</string>
+    <string name="ui_camera_saved_preview_only" formatted="false">Fotografia capturada e guardada; algumas aplicações de câmara podem fornecer apenas uma miniatura.</string>
+    <string name="ui_camera_photo_saved" formatted="false">Foto guardada.</string>
+    <string name="ui_camera_photo_not_saved" formatted="false">Não foi possível guardar a foto.</string>
+    <string name="ui_camera_photo_captured" formatted="false">Fotografia capturada.</string>
+    <string name="ui_camera_flash_on" formatted="false">Flash ligado</string>
+    <string name="ui_camera_flash_off" formatted="false">Flash desligado</string>
+    <string name="ui_translation_heading">%1$s · Tradução concluída.</string>
+    <string name="ui_previewed_image_description">%1$s, atualmente pré-visualizada.</string>
+    <string name="ui_editing_options_image_preview">As opções de edição aplicam-se à imagem %1$d, atualmente pré-visualizada.</string>
+    <string name="ui_camera_guided_saved">Fotografia capturada e guardada.</string>
+    <string name="ui_camera_guided_not_saved">Fotografia capturada. Não foi guardada na galeria nesta versão do Android.</string>
 </resources>
