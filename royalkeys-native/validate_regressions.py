@@ -55,8 +55,24 @@ assert 'SpeechRecognizer.createSpeechRecognizer(this)' in ime
 assert 'mistral_keep_emojis",false' in all_text
 assert 'if(secureField||!prefs.getBoolean("mistral_correction",false))return false;' in ime
 assert 'String dictated=formatDictation(text);if(!canOfferMistralCorrection())' in ime
-assert 'if(ic!=null){commit(dictated);say("Texto ditado inserido.");}' in ime
+assert 'commitDictationToHost(dictated);say("Texto ditado inserido.");' in ime
 assert 'pendingDictation=dictated;showDictationReview("Rever texto ditado",pendingDictation,false);' in ime
+# Once microphone permission exists, dictation stays in the IME; the result callback cannot launch Settings.
+assert 'checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)' in ime[ime.index('private void startDictation'):ime.index('private String formatDictation')]
+assert 'if(android.os.Build.VERSION.SDK_INT>=23&&checkSelfPermission' in ime
+assert 'onResults(Bundle b)' in ime and 'offerDictation(a.get(0))' in ime
+result_path = ime[ime.index('public void startSpeechAfterPermission'):ime.index('private String speechError')]
+assert 'offerDictation(a.get(0))' in result_path
+assert 'startActivity(' not in result_path and 'Settings.ACTION_' not in result_path
+assert 'showDictationReview("Rever texto ditado"' in ime
+assert 'commitDictationToHost(dictated)' in ime
+assert 'captureDictationSelection();' in ime and 'dictationSelectionStart=dictationSelectionEnd=-1;' in ime
+setup = files['RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/SetupActivity.java']
+assert 'liveService.onMicrophonePermissionGranted();finish();' in setup
+assert 'liveService.startSpeechAfterPermission()' not in setup
+assert 'mainHandler.postDelayed(()->{if(!secureField)startSpeechAfterPermission();},350);' in ime
+assert 'commitDictationToHost(reviewField.getText().toString())' in ime
+assert 'correctionSelectionStart=dictationSelectionStart;correctionSelectionEnd=dictationSelectionEnd;' in ime
 assert 'if(!prefs.getBoolean("mistral_correction",false))' in ime
 assert 'keepEmoji?pendingDictation:textWithoutEmoji(pendingDictation)' in ime
 assert 'setMessage("A chave não é incluída no projeto; será cifrada neste dispositivo.")' not in all_text
