@@ -45,8 +45,11 @@ assert 'if(isTouchExplorationEnabled()) return false;' in key
 assert 'if(event.getActionMasked()==MotionEvent.ACTION_UP)' in key
 # Exact TalkBack labels and digits-only control label.
 assert 'text.equals("⌫")?"Apagar":(text.equals("↵")?"Enter":description)' in key
-assert 'String modeLabel=digitsOnly?"Teclado de letras":"Teclado só de dígitos.";' in keyboard
-assert '"Abrir teclado só de dígitos"' not in ime
+assert "Limpar o histórico local da área de transferência" not in all_text
+assert "Teclado só de dígitos" not in all_text and "digitsOnly" not in ime
+assert 'if(symbols&&!phoneField&&!secureField)' in keyboard
+assert 'addKey(returnRow,"Voltar para teclados","Voltar para teclados"' in keyboard
+assert 'symbols=false;moreSymbols=false;emojiMode=false;buildKeyboard();' in keyboard
 # Orthography uses Android's SpellCheckerSession and is controlled by a persisted preference.
 assert 'newSpellCheckerSession' in ime and 'spellcheck_enabled' in ime
 assert 'if(!prefs.getBoolean("spellcheck_enabled",true))closeSpellChecker();' in ime
@@ -57,8 +60,11 @@ assert 'if(secureField||!prefs.getBoolean("mistral_correction",false))return fal
 assert 'String dictated=formatDictation(text);if(!canOfferMistralCorrection())' in ime
 assert 'commitDictationToHost(dictated);return;' in ime
 assert 'commitDictationToHost(dictated);say("Texto ditado inserido.");' not in ime
-assert 'Let its normal accessibility event be the single TalkBack announcement' in ime
-assert 'announceForAccessibility(dictated)' not in ime and 'announceForAccessibility("Texto ditado inserido.")' not in ime
+assert 'boolean committed=ic.commitText(text,1);' in ime
+assert 'root.announceForAccessibility(inserted)' in ime
+assert 'InputMethodService cannot obtain/focus an arbitrary host View' in ime
+assert 'announceForAccessibility("Teclado RoyalKeys")' not in ime
+assert 'startActivity(' not in ime[ime.index('private void commitDictationToHost'):ime.index('private String formatDictation')]
 assert 'pendingDictation=dictated;showDictationReview("Rever texto ditado",pendingDictation,false);' in ime
 # Once microphone permission exists, dictation stays in the IME; the result callback cannot launch Settings.
 assert 'checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)' in ime[ime.index('private void startDictation'):ime.index('private String formatDictation')]
