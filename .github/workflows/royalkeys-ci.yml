@@ -18,15 +18,19 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
+      - name: Validate RoyalKeys regressions
+        run: python3 royalkeys-native/validate_regressions.py
       - name: Extract RoyalKeys native project
         run: mkdir -p royalkeys-native/build-src && unzip -q royalkeys-native/royalkeys-native-project.zip -d royalkeys-native/build-src
       - name: Build native debug APK
         working-directory: royalkeys-native/build-src/RoyalKeys
         run: gradle assembleDebug
+      - name: Name APK clearly
+        run: cp royalkeys-native/build-src/RoyalKeys/app/build/outputs/apk/debug/app-debug.apk royalkeys-native/build-src/RoyalKeys/app/build/outputs/apk/debug/RoyalKeys-debug.apk
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: RoyalKeys-native-debug-WIP
-          path: royalkeys-native/build-src/RoyalKeys/app/build/outputs/apk/debug/*.apk
+          name: RoyalKeys-debug
+          path: royalkeys-native/build-src/RoyalKeys/app/build/outputs/apk/debug/RoyalKeys-debug.apk
           if-no-files-found: ignore
           retention-days: 14
