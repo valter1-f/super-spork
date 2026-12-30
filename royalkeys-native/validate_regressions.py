@@ -55,7 +55,10 @@ assert 'SpeechRecognizer.createSpeechRecognizer(this)' in ime
 assert 'mistral_keep_emojis",false' in all_text
 assert 'if(secureField||!prefs.getBoolean("mistral_correction",false))return false;' in ime
 assert 'String dictated=formatDictation(text);if(!canOfferMistralCorrection())' in ime
-assert 'commitDictationToHost(dictated);say("Texto ditado inserido.");' in ime
+assert 'commitDictationToHost(dictated);return;' in ime
+assert 'commitDictationToHost(dictated);say("Texto ditado inserido.");' not in ime
+assert 'Let its normal accessibility event be the single TalkBack announcement' in ime
+assert 'announceForAccessibility(dictated)' not in ime and 'announceForAccessibility("Texto ditado inserido.")' not in ime
 assert 'pendingDictation=dictated;showDictationReview("Rever texto ditado",pendingDictation,false);' in ime
 # Once microphone permission exists, dictation stays in the IME; the result callback cannot launch Settings.
 assert 'checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)' in ime[ime.index('private void startDictation'):ime.index('private String formatDictation')]
