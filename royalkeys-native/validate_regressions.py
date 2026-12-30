@@ -67,6 +67,9 @@ commit_dictation = ime[ime.index('private void commitDictationToHost'):ime.index
 assert 'say(' not in commit_dictation and 'notifyUi(' not in commit_dictation
 assert 'say("A corrigir o texto ditado…")' in ime
 assert 'title.announceForAccessibility("Definições do RoyalKeys abertas")' in setup
+assert 'title.setText("RoyalKeys")' in setup and 'title.setContentDescription("RoyalKeys")' in setup
+assert "Definições do RoyalKeys. Percorra os controlos disponíveis." not in setup
+assert 'note.setText("Definições do teclado")' not in setup
 # Mistral prompt permits context-appropriate emoji additions placed naturally through the sentence.
 assert 'acrescentar de 1 a 3 emojis' not in mistral
 assert 'ao longo da frase corrigida' in mistral
