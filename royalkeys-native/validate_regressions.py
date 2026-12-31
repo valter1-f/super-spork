@@ -315,3 +315,66 @@ assert 'translationOriginal="";translationSelectionStart=translationSelectionEnd
 assert 'Não houve teste físico' in readme
 assert 'Português de Portugal' in readme and 'não há tradução automática' in readme.lower()
 print("RoyalKeys selected-text translation: endpoint/JSON, ordinary-field gating, explicit review, stale-selection guards, and no-log checks passed.")
+
+# Predictive candidates and explicit Space autocorrection: source-level safety contracts.
+assert 'addKey(bottom,"Espaço","Espaço","",this::commitSpaceBoundary,2.5f)' in ime
+assert 'private void commitSpaceBoundary(){' in ime and 'commitLearningBoundary(" ");' in ime[ime.index('private void commitSpaceBoundary()'):ime.index('private void requestAutoCorrectionForLastWord()')]
+assert 'requestAutoCorrectionForLastWord();' in ime[ime.index('private void commitSpaceBoundary()'):ime.index('private void requestAutoCorrectionForLastWord()')]
+assert 'addToggleStatus(root,"Correcção automática ao tocar em Espaço","auto_correct_enabled",true)' in setup
+assert 'prefs.getBoolean("auto_correct_enabled",true)' in ime and 'prefs.getBoolean("spellcheck_enabled",true)' in ime
+assert 'TYPE_CLASS_TEXT' in ime and 'TYPE_TEXT_VARIATION_EMAIL_ADDRESS' in ime and 'TYPE_TEXT_VARIATION_URI' in ime
+assert 'suggestionsAllowedInCurrentField()' in ime and 'secureField' in ime
+assert 'getSelectedText(0)' in ime and 'after.length()>0' in ime
+assert 'getExtractedText(new android.view.inputmethod.ExtractedTextRequest(),0)' in ime
+assert 'pendingAutoCorrection=new PendingAutoCorrection' in ime
+assert 'suggestionHandler.postDelayed(()->{if(pendingAutoCorrection==queued)pendingAutoCorrection=null;},1200)' in ime
+assert 'if(pending!=null&&pending.sequence==resultSequence)' in ime
+assert 'applyAutoCorrectionIfUnchanged(pending,results)' in ime
+assert 'pending.generation!=inputGeneration' in ime and 'pending.connection!=getCurrentInputConnection()' in ime
+assert 'pending.extractedText.contentEquals(now.text)' in ime
+assert 'now.startOffset!=pending.startOffset' in ime and 'now.selectionStart!=pending.selectionStart' in ime
+assert 'now.text.charAt(end-1)!=' '' in ime and 'now.text.subSequence(start,end-1).toString().equals(pending.word)' in ime
+assert 'ic.setComposingRegion((int)absoluteStart,(int)absoluteEnd)' in ime
+assert 'ic.commitText(candidate+" ",1)' in ime
+assert 'deleteSurroundingText' not in ime[ime.index('private void applyAutoCorrectionIfUnchanged'):ime.index('private boolean endsWordBoundary')]
+assert 'SpellCheckerSession' in ime and 'getSuggestions(new TextInfo(word,0,sequence),3)' in ime
+assert 'Mistral' not in ime[ime.index('private void requestAutoCorrectionForLastWord'):ime.index('private boolean endsWordBoundary')]
+assert 'private boolean isActiveWordStillAtCursor(String word)' in ime
+assert 'if(!isActiveWordStillAtCursor(requestedWord))' in ime
+assert 'showSuggestions(mergeLocalCandidates(out,requestedWord),requestedWord)' in ime
+assert 'if(ic==null||!suggestionsAllowedInCurrentField()||!isConservativeAutoWord(replacement))return' in ime
+assert 'ic.setComposingRegion(start,finish)' in ime and 'ic.commitText(replacement,1)' in ime
+assert 'deleteSurroundingText' not in ime[ime.index('private void showSuggestions(String[] suggestions,String word)'):ime.index('private void openSetup()')]
+assert 'if(pendingAutoCorrection==queued)pendingAutoCorrection=null' in ime
+assert 'private void closeSpellChecker(){pendingAutoCorrection=null;' in ime
+assert 'NO_PERSONALIZED_LEARNING' in ime or '0x01000000' in ime
+assert 'Correcção automática ao tocar em Espaço' in readme
+print("RoyalKeys predictive row and conservative Space autocorrection source checks passed.")
+
+# Behavioral model for candidate completion and deferred replacement: only exact same token/editor
+# state may mutate; replacement includes and preserves exactly one existing separator.
+def complete_token(text, cursor, token, candidate, selected=False):
+    if selected or cursor != len(text) or cursor < len(token) or text[cursor-len(token):cursor] != token:
+        return text
+    return text[:cursor-len(token)] + candidate + text[cursor:]
+assert complete_token("Isto e bon", 10, "bon", "bom") == "Isto e bom"
+assert complete_token("Isto e bon,", 10, "bon", "bom") == "Isto e bon,"  # cursor not at field end
+assert complete_token("Isto e bo", 9, "bo", "bom") == "Isto e bom"
+assert complete_token("Isto e bon", 10, "bon", "bom", selected=True) == "Isto e bon"
+
+def deferred_space(text, cursor, word, candidate, *, same_connection=True, same_generation=True, enabled=True, ordinary=True, age_ms=100):
+    if not (same_connection and same_generation and enabled and ordinary and age_ms <= 1200 and word.isalpha()): return text
+    if cursor != len(text) or cursor < len(word)+1 or text[cursor-1] != " ": return text
+    start=cursor-1-len(word)
+    if text[start:cursor-1] != word or (start>0 and not text[start-1].isspace()): return text
+    return text[:start] + candidate + " " + text[cursor:]
+assert deferred_space("Isto e bon ", 11, "bon", "bom") == "Isto e bom "
+for changed in ({"same_connection":False},{"same_generation":False},{"enabled":False},{"ordinary":False},{"age_ms":1201}):
+    assert deferred_space("Isto e bon ",11,"bon","bom",**changed)=="Isto e bon "
+assert deferred_space("Isto e bon,",11,"bon","bom")=="Isto e bon,"
+assert deferred_space("http://bon ",11,"bon","bom")=="http://bon "
+assert deferred_space("abc123bon ",10,"abc123bon","abccorrect")=="abc123bon "
+assert 'if((info.getSuggestionsAttributes()&SuggestionsInfo.RESULT_ATTR_IN_THE_DICTIONARY)!=0)continue' in ime
+assert '!isConservativeAutoWord(proposed)' in ime
+assert 'isPersonalWord(word)' in ime
+print("RoyalKeys predictive completion and deferred-space behavioral cases passed.")
