@@ -283,3 +283,35 @@ policy.flush(13000)
 assert policy.output[-1] == (13000, "D")
 assert all(b[0]-a[0] >= 6500 for a,b in zip(policy.output, policy.output[1:]))
 print("RoyalKeys transient-notice spacing, coalescing, deduplication, and dictation/progress checks passed.")
+
+
+# Selected-text translation: explicit, ordinary-text-only, review-before-insert, stale-selection safe.
+client_path = "RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/MistralClient.java"
+client = files[client_path]
+assert 'static String translate(String token,String model,String selectedText,String targetLanguage)' in client
+assert 'request("chat/completions",token,"POST",payload)' in client
+assert 'new JSONObject().put("role","user").put("content",selectedText)' in client
+assert 'JSONArray messages=new JSONArray().put(sys).put(usr)' in client
+assert 'selectedText==null||selectedText.isEmpty()' in client and 'result.trim().isEmpty()' in client
+assert 'HttpURLConnection' in client and 'Authorization' in client and 'https://api.mistral.ai/v1/' in client
+assert 'Log.' not in client and 'System.out' not in client
+assert 'TRANSLATION_TARGET_LANGUAGE = "Portuguese (Portugal)"' in ime
+assert 'captureSelectedText()!=null' in ime and 'this::beginSelectedTextTranslation' in ime
+assert 'private boolean isOrdinaryTextEditor()' in ime
+ordinary = ime[ime.index('private boolean isOrdinaryTextEditor()'):ime.index('private SelectedTextSnapshot captureSelectedText()')]
+assert 'secureField||isSecure(editor)' in ordinary
+assert 'TYPE_CLASS_TEXT' in ordinary and 'TYPE_TEXT_VARIATION_NORMAL' in ordinary and 'TYPE_TEXT_FLAG_AUTO_COMPLETE' in ordinary
+assert 'getExtractedText(new android.view.inputmethod.ExtractedTextRequest(),0)' in ime
+for guard in ('extracted.startOffset<0','extracted.selectionStart<0','extracted.selectionEnd<0','extracted.selectionStart>=extracted.selectionEnd','extracted.selectionEnd>extracted.text.length()','original.contentEquals(selected)','extracted.startOffset+extracted.selectionStart','extracted.startOffset+extracted.selectionEnd'):
+    assert guard in ime, guard
+assert 'showTranslationReview(translated,false)' in ime
+assert 'Inserir tradução' in ime and 'Cancelar' in ime
+insert = ime[ime.index('private void insertSelectedTranslation'):ime.index('private void refreshOptionsRow')]
+for guard in ('captureSelectedText()','translationOriginal.equals(current.text)','current.start!=translationSelectionStart','current.end!=translationSelectionEnd','ic.setSelection(translationSelectionStart,translationSelectionEnd)','ic.commitText(translated,1)'):
+    assert guard in insert, guard
+assert 'A selecção mudou. A tradução não foi inserida' in insert
+assert 'Log.' not in ime and 'System.out' not in ime
+assert 'translationOriginal="";translationSelectionStart=translationSelectionEnd=-1' in ime
+assert 'Não houve teste físico' in readme
+assert 'Português de Portugal' in readme and 'não há tradução automática' in readme.lower()
+print("RoyalKeys selected-text translation: endpoint/JSON, ordinary-field gating, explicit review, stale-selection guards, and no-log checks passed.")
