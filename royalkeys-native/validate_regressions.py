@@ -55,7 +55,7 @@ assert "description.equals(text)" in key, "Only eligible base letters can open a
 assert "long held = event.getEventTime() - event.getDownTime();" in key
 assert "held >= ACCENT_LONG_PRESS_MS" in key
 assert "gestureMoved[0]" in key and "MotionEvent.ACTION_CANCEL" in key
-assert 'if("double".equals(prefs.getString("activation_mode","single")))' in key
+assert 'action.run();' in key and 'activation_mode' not in key
 assert "if(gestureMoved[0]) { v.setPressed(false); return true; }" in key
 popup = ime[ime.index("private void showAccentPopup"):ime.index("private void dismissAccentPopup")]
 assert "Fechar opções de acentuação" in popup
@@ -167,19 +167,19 @@ assert "Enter adaptável" in readme and "não houve build local" in readme.lower
 for deferred in ("expansão automática de atalhos", "corrector próprio"):
     assert deferred in readme.lower()
 assert "tradução explícita de texto seleccionado" in readme.lower()
-# One-shot long-press backspace safety: only the ⌫ key gets the 550 ms timer;
-# normal single/double tap path remains separate, and accessibility has an explicit action.
+# Physical backspace has a bounded held-touch repeat; accessibility retains a one-click step and custom word action.
 assert "BACKSPACE_REPEAT_START_MS = 360L" in ime
 assert "BACKSPACE_REPEAT_INTERVAL_MS = 55L" in ime
 assert "ACCESSIBILITY_DELETE_PREVIOUS_WORD" in key and "Apagar palavra anterior" in key
 assert 'final boolean isBackspace = "⌫".equals(text)' in key
 assert "if(isBackspace && !secureField){deleteOne();" in key
 assert "if(isTouchExplorationEnabled()) return false;" in key
+assert "activation_mode" not in key
 assert "mainHandler.postDelayed(repeatDelete[0],BACKSPACE_REPEAT_START_MS)" in key
 assert "mainHandler.postDelayed(this,BACKSPACE_REPEAT_INTERVAL_MS)" in key
 assert "mainHandler.removeCallbacks(repeatDelete[0])" in key
 assert "MotionEvent.ACTION_CANCEL" in key
-assert 'if("double".equals(prefs.getString("activation_mode","single")))' in key
+assert 'action.run();' in key and 'activation_mode' not in key
 assert "private void cancelActiveTouchCallbacks()" in ime
 assert "onFinishInputView(boolean finishingInput)" in ime
 assert "onFinishInput(){cancelActiveTouchCallbacks()" in ime and "onDestroy(){cancelActiveTouchCallbacks()" in ime
@@ -197,6 +197,9 @@ assert 'if(isTouchExplorationEnabled()) return false;' in key
 assert 'b.setContentDescription(accessibleLabel)' in key and 'b.setFocusable(true)' in key
 assert 'String accessibleLabel=text.equals("⌫")?"Apagar"' in key
 assert 'ACCESSIBILITY_DELETE_PREVIOUS_WORD' in key and 'deletePreviousWord(); return true;' in key
+assert 'b.setOnLongClickListener(v->{if(isTouchExplorationEnabled()){deleteOne();return true;}return false;});' in key
+assert 'TalkBack long-click is one bounded deletion' in key
+assert 'repeatDelete[0]' in key and 'b.isPressed()' in key, 'Physical repeat must remain bounded to pressed/released touch callbacks'
 word = ime[ime.index("private void deletePreviousWord()"):ime.index("private void commit(")]
 assert "if(secureField)return" in word and "isSecure(editor)" in word
 assert "getCurrentInputEditorInfo()" in word and "getCurrentInputConnection()" in word
@@ -270,7 +273,25 @@ setup = files["RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/S
 assert "private void toast(String s){TransientNoticeQueue.post(this,s);}" in setup
 assert "TransientNoticeQueue.post(this,\"Definições do RoyalKeys abertas\")" in setup
 assert "liveService.announceCaseMode" not in setup
-assert "operationStatus.setText(\"A consultar modelos Mistral…\")" in setup
+assert 'learningInfo' not in setup
+assert 'Desactivada por predefinição. Se activada, aprende apenas palavras' not in setup
+assert 'Escolher intensidade da vibração em cada tecla' not in setup
+assert 'operationStatus' not in setup
+assert 'A consultar modelos Mistral' not in setup
+assert 'activation_mode' not in setup and 'chooseActivation' not in setup
+assert 'Verifica a chave e a ligação' in setup
+assert 'vibrator.hasAmplitudeControl()' in ime
+assert 'int[] amplitudes={64,144,255}' in ime
+assert 'long[] durations={22L,38L,58L}' in ime
+assert 'vibrator.vibrate(VibrationEffect.createOneShot(45,amplitudes[level]))' in ime
+assert 'level' in ime and 'DEFAULT_AMPLITUDE));' in ime
+assert 'ACTION_DOWN' in key and 'playKeyFeedback(v)' in key
+assert 'A consultar modelos Mistral' not in setup
+client = files['RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/MistralClient.java']
+emoji_instruction = client[client.index('static String correctionInstruction'):client.index('static String correct(')]
+assert 'não apenas no fim' in emoji_instruction
+assert 'Distribui-os naturalmente junto das ideias que representam' not in emoji_instruction
+assert '1 a 3 no total' not in emoji_instruction
 assert "dictationProgressView.setText(\"A corrigir o texto ditado…\")" in ime
 assert 'say("A corrigir o texto ditado…")' not in ime
 speech = ime[ime.index("public void startSpeechAfterPermission()"):ime.index("private String speechError(")]

@@ -1,0 +1,47 @@
+private int enterAction(){
+        EditorInfo editor=getCurrentInputEditorInfo();
+        if(editor==null||(editor.imeOptions&EditorInfo.IME_FLAG_NO_ENTER_ACTION)!=0)return EditorInfo.IME_ACTION_UNSPECIFIED;
+        int action=editor.imeOptions&EditorInfo.IME_MASK_ACTION;
+        switch(action){
+            case EditorInfo.IME_ACTION_GO:
+            case EditorInfo.IME_ACTION_SEARCH:
+            case EditorInfo.IME_ACTION_SEND:
+            case EditorInfo.IME_ACTION_NEXT:
+            case EditorInfo.IME_ACTION_DONE:
+            case EditorInfo.IME_ACTION_PREVIOUS:
+                return action;
+            default:
+                // UNSPECIFIED (0), NONE (1), and unknown values all mean newline here.
+                return EditorInfo.IME_ACTION_UNSPECIFIED;
+        }
+    }
+    private String enterActionLabel(){
+        switch(enterAction()){
+            case EditorInfo.IME_ACTION_GO:return "Go";
+            case EditorInfo.IME_ACTION_SEARCH:return "Search";
+            case EditorInfo.IME_ACTION_SEND:return "Send";
+            case EditorInfo.IME_ACTION_NEXT:return "Next";
+            case EditorInfo.IME_ACTION_DONE:return "Done";
+            case EditorInfo.IME_ACTION_PREVIOUS:return "Previous";
+            default:return "↵";
+        }
+    }
+    private String enterAccessibilityDescription(){
+        switch(enterAction()){
+            case EditorInfo.IME_ACTION_GO:return "Go: executar a acção indicada pelo campo";
+            case EditorInfo.IME_ACTION_SEARCH:return "Search: pesquisar o texto introduzido";
+            case EditorInfo.IME_ACTION_SEND:return "Send: enviar o texto introduzido";
+            case EditorInfo.IME_ACTION_NEXT:return "Next: avançar para o campo seguinte";
+            case EditorInfo.IME_ACTION_DONE:return "Done: concluir a edição do campo";
+            case EditorInfo.IME_ACTION_PREVIOUS:return "Previous: voltar ao campo anterior";
+            default:return "Enter: inserir uma nova linha";
+        }
+    }
+    private void enter(){
+        InputConnection ic=getCurrentInputConnection();
+        if(ic==null)return;
+        int action=enterAction();
+        if(action!=EditorInfo.IME_ACTION_UNSPECIFIED){ic.performEditorAction(action);return;}
+        commitLearningBoundary("\n");
+    }
+    
