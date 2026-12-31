@@ -162,17 +162,21 @@ for deferred in ("expansão automática de atalhos", "corrector personalizado", 
     assert deferred in readme.lower()
 # One-shot long-press backspace safety: only the ⌫ key gets the 550 ms timer;
 # normal single/double tap path remains separate, and accessibility has an explicit action.
-assert "BACKSPACE_WORD_LONG_PRESS_MS = 550L" in ime
+assert "BACKSPACE_REPEAT_START_MS = 360L" in ime
+assert "BACKSPACE_REPEAT_INTERVAL_MS = 55L" in ime
 assert "ACCESSIBILITY_DELETE_PREVIOUS_WORD" in key and "Apagar palavra anterior" in key
 assert 'final boolean isBackspace = "⌫".equals(text)' in key
-assert "if (isBackspace && !secureField) deleteWord[0]" in key
+assert "if(isBackspace && !secureField){deleteOne();" in key
 assert "if(isTouchExplorationEnabled()) return false;" in key
-assert "mainHandler.postDelayed(deleteWord[0], BACKSPACE_WORD_LONG_PRESS_MS)" in key
-assert "mainHandler.removeCallbacks(deleteWord[0])" in key
-assert "if(isBackspace && held >= BACKSPACE_WORD_LONG_PRESS_MS)" in key
-assert "wordLongPressed[0]" in key and "gestureMoved[0]=true" in key
+assert "mainHandler.postDelayed(repeatDelete[0],BACKSPACE_REPEAT_START_MS)" in key
+assert "mainHandler.postDelayed(this,BACKSPACE_REPEAT_INTERVAL_MS)" in key
+assert "mainHandler.removeCallbacks(repeatDelete[0])" in key
 assert "MotionEvent.ACTION_CANCEL" in key
 assert 'if("double".equals(prefs.getString("activation_mode","single")))' in key
+assert "private void cancelActiveTouchCallbacks()" in ime
+assert "onFinishInputView(boolean finishingInput)" in ime
+assert "onFinishInput(){cancelActiveTouchCallbacks()" in ime and "onDestroy(){cancelActiveTouchCallbacks()" in ime
+assert "v.setPressed(true)" in key and "v.setPressed(false)" in key
 word = ime[ime.index("private void deletePreviousWord()"):ime.index("private void commit(")]
 assert "if(secureField)return" in word and "isSecure(editor)" in word
 assert "getCurrentInputEditorInfo()" in word and "getCurrentInputConnection()" in word
@@ -184,9 +188,9 @@ assert "ic.deleteSurroundingText(count,0)" in word
 assert "if(index==0)return" in word and "if(!Character.isLetterOrDigit(previous))return" in word
 assert "deleteSurroundingTextInCodePoints" not in word, "word deletion must preserve punctuation and use exact selected span"
 assert "correct(" not in word and "SpellChecker" not in word
-assert "550 ms" in readme and "não foi feita compilação local" in readme.lower()
-assert "pontuação adjacente não é incluída" in readme.lower()
-assert "repetição automática" in readme.lower()
+assert "360 ms" in readme and "55 ms" in readme and "não foi feita compilação local" in readme.lower()
+assert "repetição" in readme.lower() and "ACTION_DOWN" in readme
+assert "BACKSPACE_REPEAT_INTERVAL_MS" in ime and "BACKSPACE_REPEAT_START_MS" in ime
 # Manual text shortcut manager: local-only persistence, deliberate insertion, secure-field gating.
 assert 'TEXT_SHORTCUTS_KEY = "text_shortcuts_json"' in ime
 assert 'prefs.getString(TEXT_SHORTCUTS_KEY' in ime
@@ -295,7 +299,13 @@ assert 'JSONArray messages=new JSONArray().put(sys).put(usr)' in client
 assert 'selectedText==null||selectedText.isEmpty()' in client and 'result.trim().isEmpty()' in client
 assert 'HttpURLConnection' in client and 'Authorization' in client and 'https://api.mistral.ai/v1/' in client
 assert 'Log.' not in client and 'System.out' not in client
-assert 'TRANSLATION_TARGET_LANGUAGE = "Portuguese (Portugal)"' in ime
+assert 'DEFAULT_TRANSLATION_TARGET_LANGUAGE = "Portuguese (Portugal)"' in ime
+assert 'prefs.getString("translation_target_language",DEFAULT_TRANSLATION_TARGET_LANGUAGE)' in ime
+assert 'MistralClient.translate(token,model,captured.text,targetLanguage)' in ime
+assert 'activeTranslationTarget' in ime and 'Rever tradução para '+''+'"+activeTranslationTarget' in ime
+assert 'Idioma de destino da tradução' in setup
+assert '"Portuguese (Brazil)"' in setup and '"English"' in setup and '"Spanish"' in setup and '"French"' in setup
+assert 'putString("translation_target_language",vals[w])' in setup
 assert 'captureSelectedText()!=null' in ime and 'this::beginSelectedTextTranslation' in ime
 assert 'private boolean isOrdinaryTextEditor()' in ime
 ordinary = ime[ime.index('private boolean isOrdinaryTextEditor()'):ime.index('private SelectedTextSnapshot captureSelectedText()')]
@@ -313,7 +323,7 @@ assert 'A selecção mudou. A tradução não foi inserida' in insert
 assert 'Log.' not in ime and 'System.out' not in ime
 assert 'translationOriginal="";translationSelectionStart=translationSelectionEnd=-1' in ime
 assert 'Não houve teste físico' in readme
-assert 'Português de Portugal' in readme and 'não há tradução automática' in readme.lower()
+assert 'Português (Brasil)' in readme and 'Idioma de destino da tradução' in readme and 'não há tradução automática' in readme.lower()
 print("RoyalKeys selected-text translation: endpoint/JSON, ordinary-field gating, explicit review, stale-selection guards, and no-log checks passed.")
 
 # Predictive candidates and explicit Space autocorrection: source-level safety contracts.
