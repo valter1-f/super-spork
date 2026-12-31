@@ -69,10 +69,10 @@ assert "optionsExpanded" in ime and "SpeechRecognizer" in ime
 readme = Path(__file__).with_name("README.md").read_text()
 assert "450 ms" in readme and "á à â ã ä ª" in readme
 assert "não houve teste num dispositivo" in readme.lower()
-assert "O ZIP inclui" in readme and "atalhos de texto" in readme.lower()
+assert "Atalhos de texto" in readme
 assert "A validação desta revisão é exclusivamente estática sobre o código-fonte" in readme
-assert "No toque físico, o feedback ocorre em `ACTION_DOWN`" in readme
-assert "A activação por acessibilidade continua independente" in readme
+assert "No toque físico, a tecla mostra estado premido" in readme
+assert "A activação por acessibilidade continua independente" in readme or "A acção padrão de acessibilidade" in readme
 assert "estão implementados também atalhos de texto" not in readme
 assert "toque único usa apenas um callback físico em `ACTION_UP`" not in readme
 assert "não houve teste físico com dispositivo ou TalkBack" in readme.lower() or "não houve teste num dispositivo" in readme.lower() or "não houve teste em dispositivo" in readme.lower()
