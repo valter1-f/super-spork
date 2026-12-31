@@ -13,6 +13,7 @@ allowed = {
     "RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/MistralClient.java",
     "RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/SetupActivity.java",
     "RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/TransientNoticeQueue.java",
+    "RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/PersonalWordStore.java",
     "RoyalKeys/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
     "RoyalKeys/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
     "RoyalKeys/app/src/main/res/xml/method.xml",
@@ -67,7 +68,7 @@ assert "optionsExpanded" in ime and "SpeechRecognizer" in ime
 readme = Path(__file__).with_name("README.md").read_text()
 assert "450 ms" in readme and "á à â ã ä ª" in readme
 assert "não houve teste num dispositivo" in readme.lower()
-assert "Nesta revisão também foi implementada somente a gestão manual local" in readme
+assert "Nesta revisão estão implementados também atalhos de texto e o gestor manual local" in readme
 
 # Mapping and fallback regression checks for the requested adaptive Enter slice.
 enter_code = ime[ime.index("private int enterAction()"):ime.index("private void closeSpellChecker()")]
@@ -92,7 +93,7 @@ assert resolve_action(0x40000002) == 0
 assert resolve_action(None) == 0
 assert resolve_action(0x108) == 0
 assert "Enter adaptável" in readme and "não houve compilação local" in readme.lower()
-for deferred in ("expansão automática de atalhos", "palavras pessoais", "corrector personalizado", "tradução mistral"):
+for deferred in ("expansão automática de atalhos", "corrector personalizado", "tradução mistral"):
     assert deferred in readme.lower()
 # One-shot long-press backspace safety: only the ⌫ key gets the 550 ms timer;
 # normal single/double tap path remains separate, and accessibility has an explicit action.
@@ -137,7 +138,25 @@ assert 'loadTextShortcuts' not in commit_code and 'deleteSurroundingText' not in
 assert 'expansão automática ao escrever uma abreviatura ainda não está activa' in manager
 assert 'atalhos de texto' in readme.lower() and 'SharedPreferences locais' in readme
 assert 'não houve teste num dispositivo' in readme.lower() or 'não foi feita compilação local nem teste em dispositivo' in readme.lower() or 'não foi feita compilação local nem teste em dispositivo' in readme.lower()
-print("RoyalKeys accents, adaptive Enter, word-delete, and local shortcut-manager checks passed.")
+# Explicit personal-word manager: local JSON persistence and isolated UI only.
+personal_path = "RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/PersonalWordStore.java"
+personal = files[personal_path]
+assert 'KEY = "personal_words_json"' in personal
+assert 'preferences.edit().putString(KEY, array.toString()).apply()' in personal
+assert "public static boolean add(" in personal and "public static boolean remove(" in personal
+assert "Character.isWhitespace(cp) || Character.isSpaceChar(cp)" in personal
+assert "equalsIgnoreCase" in personal
+assert "trim()" in personal
+assert "Mistral" not in personal and "SpellChecker" not in personal and "HttpURLConnection" not in personal
+assert "PersonalWordStore" not in ime[ime.index("private void requestSuggestions"):ime.index("private void showSuggestions")]
+manager = ime[ime.index("private void showPersonalWords()"):ime.index("private void announceMode")]
+for phrase in ('if(secureField)return', 'Adicionar palavra', 'Remover palavra', 'AlertDialog.Builder', 'PersonalWordStore.add(prefs,value)', 'PersonalWordStore.remove(prefs,word)', 'PersonalWordStore.load(prefs)', 'não são usadas nas sugestões nem na correcção', 'não é recolhido automaticamente'):
+    assert phrase in manager, phrase
+assert 'this::showPersonalWords' in ime and 'Palavras pessoais' in ime
+assert 'MistralClient' not in manager and 'HttpURLConnection' not in manager and 'new Thread' not in manager
+assert 'Palavras pessoais' in readme and 'recolhe palavras digitadas automaticamente' in readme
+assert 'palavras pessoais ainda não' not in readme.lower()
+print("RoyalKeys accents, adaptive Enter, word-delete, local shortcut-manager, and isolated personal-word-manager checks passed.")
 
 # Transient notice queue: statically enforce the Android implementation and run a
 # deterministic policy simulation (the latter tests coalescing + minimum spacing).
