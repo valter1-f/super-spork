@@ -15,6 +15,12 @@ RoyalKeys é um IME Android nativo em Java (`InputMethodService`). O nome e o í
 
 O workflow dedicado `.github/workflows/royalkeys-ci.yml` publica o artefacto com o nome exacto `RoyalKeys`, contendo `RoyalKeys.apk`. Para compilar localmente: extrair `royalkeys-native-project.zip` e executar `gradle assembleDebug` em `RoyalKeys/`, com JDK 17 e Android SDK platform 35. Application ID `mz.valterfernandomanuessa.royalkeys`; min SDK 23; target/compile SDK 35. O workflow dedicado compila esta mesma fonte ZIP.
 
+## Incremento implementado nesta revisão: caracteres acentuados
+
+Manter premida uma tecla de letra elegível abre um painel de alternativas após 450 ms: a → á à â ã ä ª; e → é ê è ë; i → í ì î ï; o → ó ô ò õ ö º; u → ú ü ù û; c → ç; n → ñ. As alternativas alfabéticas respeitam maiúsculas; ª e º continuam símbolos. Escolher uma alternativa envia-a directamente ao campo activo como texto normal do IME. O painel inclui um botão acessível para fechar; toque fora também o fecha. Um toque cancelado ou deslocado não insere texto. As demais teclas, incluindo apagar, mantêm a activação existente. Em exploração por toque, o gesto continua sob controlo do Android e as letras expõem a acção acessível “Mostrar caracteres acentuados”.
+
+A validação desta revisão é exclusivamente ao código-fonte: verificações de regressão cobrem as correspondências, o escopo de letras elegíveis, maiúsculas/minúsculas, inserção pelo fluxo normal e ausência de integração com correcção externa. Não houve teste num dispositivo, em emulador ou com TalkBack; tempos, posicionamento visual do painel e comportamento real de acessibilidade ainda precisam de validação nesses ambientes. Nenhuma outra funcionalidade proposta no documento foi implementada nesta revisão.
+
 ## Privacidade e limites
 
 Campos de palavra-passe e campos que assinalam `NO_SUGGESTIONS`/`NO_PERSONALIZED_LEARNING` escondem controlos de ditado, clipboard, emoji e opções; não usam Mistral nem SpellCheckerSession. O teclado não recolhe o texto digitado para Mistral. Ditado, clipboard e correcção Mistral continuam dependentes de acção explícita. A chave Mistral fica cifrada localmente por AES-GCM/Android Keystore; é desencriptada em memória para a chamada HTTPS. Não incluir chaves reais no código, ZIP ou artefactos.
