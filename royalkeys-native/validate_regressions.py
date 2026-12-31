@@ -26,8 +26,6 @@ allowed = {
     "RoyalKeys/app/src/main/res/values/strings.xml",
     "RoyalKeys/app/src/main/res/mipmap-hdpi/ic_launcher.png",
     "RoyalKeys/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
-    "RoyalKeys/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
-    "RoyalKeys/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
 }
 with zipfile.ZipFile(archive) as zf:
     assert zf.testzip() is None, "Corrupt source archive"
