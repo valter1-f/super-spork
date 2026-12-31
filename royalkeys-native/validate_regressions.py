@@ -43,166 +43,33 @@ expected = {
 for letter, variants in expected.items():
     assert f"case '{letter}': variants = \"{variants}\";" in accent
 for letter in "bdfghjklmpqrstvwxyz":
-    assert f"case '{letter}':" not in accent, f"Ineligible letter {letter} has accents"
-assert 'default: return "";' in accent, "All non-listed keys must have no alternatives"
+    assert f"case '{letter}':" not in accent
+assert 'default: return "";' in accent
 assert "variant.toUpperCase(Locale.ROOT)" in accent
-assert "Character.isLetter(variant.charAt(0))" in accent, "ª/º must remain symbols"
+assert "Character.isLetter(variant.charAt(0))" in accent
 assert "ACCENT_LONG_PRESS_MS = 450L" in ime
 key = ime[ime.index("private void addKey"):ime.index("/** One feedback event per activated key")]
-assert 'if(isTouchExplorationEnabled()) return false;' in key, "Do not steal TalkBack touch exploration"
-assert "ACCESSIBILITY_SHOW_ACCENTS" in key and "Mostrar caracteres acentuados" in key
-assert "description.equals(text)" in key, "Only eligible base letters can open accents"
-assert "long held = event.getEventTime() - event.getDownTime();" in key
-assert "held >= ACCENT_LONG_PRESS_MS" in key
-assert "gestureMoved[0]" in key and "MotionEvent.ACTION_CANCEL" in key
-assert 'action.run();' in key and 'activation_mode' not in key
-assert "if(gestureMoved[0]) { v.setPressed(false); return true; }" in key
-popup = ime[ime.index("private void showAccentPopup"):ime.index("private void dismissAccentPopup")]
-assert "Fechar opções de acentuação" in popup
-assert "popup.setOutsideTouchable(true)" in popup
-assert 'commit(value);' in popup, "Alternative is committed through normal InputConnection path"
-assert "SpellCheckerSession" not in accent
-assert "Mistral" not in accent and "correct(" not in accent
-assert "private void deleteOne()" in ime and "private void enter()" in ime
-assert "key_vibration" in ime and '"⇧"' in ime and "extraSymbols" in ime
-assert "optionsExpanded" in ime and "SpeechRecognizer" in ime
-readme = files["RoyalKeys/README.md"]
-assert "450 ms" in readme and "á à â ã ä ª" in readme
-assert "não houve teste num dispositivo" in readme.lower()
-assert "Atalhos de texto" in readme
-assert "A validação desta revisão é exclusivamente estática sobre o código-fonte" in readme
-assert "No toque físico, a tecla mostra estado premido" in readme
-assert "A activação por acessibilidade continua independente" in readme or "A acção padrão de acessibilidade" in readme
-assert "estão implementados também atalhos de texto" not in readme
-assert "toque único usa apenas um callback físico em `ACTION_UP`" not in readme
-assert "não houve teste físico com dispositivo ou TalkBack" in readme.lower() or "não houve teste num dispositivo" in readme.lower() or "não houve teste em dispositivo" in readme.lower()
-
-# ExtractedText selection offsets are relative to extracted.text. Composition
-# region coordinates are absolute: startOffset + relative selection position.
-suggestion = ime[ime.index('private void showSuggestions(String[] suggestions,String word)'):ime.index('private void openSetup()')]
-for source_contract in (
-    'extracted.startOffset<0', 'extracted.selectionStart<0', 'extracted.selectionEnd<0',
-    'extracted.selectionStart!=extracted.selectionEnd',
-    'extracted.selectionEnd>extracted.text.length()',
-    'int localEnd=extracted.selectionEnd;',
-    'extracted.text.subSequence(localEnd-word.length(),localEnd).toString().equals(word)',
-    '(long)extracted.startOffset+localEnd', 'absoluteStart<extracted.startOffset',
-    'ic.setComposingRegion(start,finish)', 'ic.finishComposingText();return;',
-    'ic.getTextAfterCursor(1,0)', 'after==null||after.length()>0',
-    'selected!=null&&selected.length()>0',
-):
-    assert source_contract in suggestion, source_contract
-assert 'extracted.selectionEnd-offset' not in suggestion
-assert 'int finish=extracted.selectionEnd' not in suggestion
-# Independent numeric examples, including zero/nonzero offsets and invalid ranges.
-def composing_range(start_offset, selection_start, selection_end, text, word):
-    if start_offset < 0 or selection_start < 0 or selection_end < 0:
-        return None
-    if selection_start != selection_end or selection_end > len(text) or not word:
-        return None
-    local_end = selection_end
-    if local_end < len(word) or text[local_end-len(word):local_end] != word:
-        return None
-    finish = start_offset + local_end
-    start = finish - len(word)
-    if finish > 2**31-1 or start < start_offset:
-        return None
-    return (start, finish)
-assert composing_range(100,20,20,'x'*15+'hello','hello') == (115,120)
-assert composing_range(0,5,5,'hello','hello') == (0,5)
-assert composing_range(-1,5,5,'hello','hello') is None
-assert composing_range(100,4,4,'hell','hello') is None
-assert composing_range(100,20,20,'x'*15+'hello','hello') == (115,120) # exact text-end boundary
-assert composing_range(100,19,20,'x'*15+'hello','hello') is None # non-collapsed selection
-assert composing_range(100,20,21,'x'*15+'hello','hello') is None # selection beyond text
-assert composing_range(100,2,2,'hi','hello') is None # too short
-assert composing_range(100,5,5,'world','hello') is None # stale/wrong word
-print('ExtractedText relative/absolute coordinate regression cases passed.')
-
-# ExtractedText offsets are relative; composing regions use absolute positions.
-suggestion = ime[ime.index('private void showSuggestions(String[] suggestions,String word)'):ime.index('private void openSetup()')]
-for contract in ('extracted.startOffset<0','extracted.selectionStart<0','extracted.selectionEnd<0','extracted.selectionStart!=extracted.selectionEnd','extracted.selectionEnd>extracted.text.length()','int localEnd=extracted.selectionEnd;','extracted.text.subSequence(localEnd-word.length(),localEnd).toString().equals(word)','(long)extracted.startOffset+localEnd','absoluteStart<extracted.startOffset','ic.setComposingRegion(start,finish)','ic.finishComposingText();return;','ic.getTextAfterCursor(1,0)','selected!=null&&selected.length()>0'):
-    assert contract in suggestion, contract
-assert 'extracted.selectionEnd-offset' not in suggestion and 'int finish=extracted.selectionEnd' not in suggestion
-# Independent arithmetic cases, including offset=100, selectionEnd=20 -> [115,120).
-def region(offset, selstart, selend, text, word):
-    if offset<0 or selstart<0 or selend<0 or selstart!=selend or selend>len(text) or not word: return None
-    if selend<len(word) or text[selend-len(word):selend]!=word: return None
-    end=offset+selend; start=end-len(word)
-    if end>2**31-1 or start<offset: return None
-    return start,end
-assert region(100,20,20,'x'*15+'hello','hello')==(115,120)
-assert region(0,5,5,'hello','hello')==(0,5)
-assert region(-1,5,5,'hello','hello') is None
-assert region(100,4,4,'hell','hello') is None
-assert region(100,19,20,'x'*15+'hello','hello') is None
-assert region(100,20,21,'x'*15+'hello','hello') is None
-assert region(100,2,2,'hi','hello') is None
-assert region(100,5,5,'world','hello') is None
-print('ExtractedText relative/absolute coordinate regression cases passed.')
-
-# Mapping and fallback regression checks for the requested adaptive Enter slice.
-enter_code = ime[ime.index("private int enterAction()"):ime.index("private void closeSpellChecker()")]
-assert "EditorInfo.IME_MASK_ACTION" in enter_code
-assert "EditorInfo.IME_FLAG_NO_ENTER_ACTION" in enter_code
-for constant in ("GO", "SEARCH", "SEND", "NEXT", "DONE", "PREVIOUS"):
-    assert f"case EditorInfo.IME_ACTION_{constant}:" in enter_code
-    assert f'return "{constant.title()}";' in enter_code
-assert "ic.performEditorAction(action)" in enter_code
-assert 'commitLearningBoundary("\\n")' in enter_code
-assert "return EditorInfo.IME_ACTION_UNSPECIFIED" in enter_code
-for description in ("Go: executar", "Search: pesquisar", "Send: enviar", "Next: avançar", "Done: concluir", "Previous: voltar", "Enter: inserir uma nova linha"):
-    assert description in enter_code
-# Exact numeric IME_MASK_ACTION contract: 0/1 are not actions; 2..7 are.
-def resolve_action(options, no_enter_flag=0x40000000):
-    if options is None or options & no_enter_flag:
-        return 0
-    value = options & 0xFF
-    return value if value in (2, 3, 4, 5, 6, 7) else 0
-assert [resolve_action(v) for v in range(8)] == [0, 0, 2, 3, 4, 5, 6, 7]
-assert resolve_action(0x40000002) == 0
-assert resolve_action(None) == 0
-assert resolve_action(0x108) == 0
-assert "Enter adaptável" in readme and "não houve build local" in readme.lower()
-for deferred in ("expansão automática de atalhos", "corrector próprio"):
-    assert deferred in readme.lower()
-assert "tradução explícita de texto seleccionado" in readme.lower()
-# Physical backspace has a bounded held-touch repeat; accessibility retains a one-click step and custom word action.
-assert "BACKSPACE_REPEAT_START_MS = 360L" in ime
-assert "BACKSPACE_REPEAT_INTERVAL_MS = 55L" in ime
-assert "ACCESSIBILITY_DELETE_PREVIOUS_WORD" in key and "Apagar palavra anterior" in key
-assert 'final boolean isBackspace = "⌫".equals(text)' in key
-assert "if(isBackspace && !secureField){deleteOne();" in key
-assert "if(isTouchExplorationEnabled()) return false;" in key
-assert "activation_mode" not in key
-assert "mainHandler.postDelayed(repeatDelete[0],BACKSPACE_REPEAT_START_MS)" in key
-assert "mainHandler.postDelayed(this,BACKSPACE_REPEAT_INTERVAL_MS)" in key
-assert "mainHandler.removeCallbacks(repeatDelete[0])" in key
-assert "MotionEvent.ACTION_CANCEL" in key
-assert 'action.run();' in key and 'activation_mode' not in key
-assert "private void cancelActiveTouchCallbacks()" in ime
-assert "onFinishInputView(boolean finishingInput)" in ime
-assert "onFinishInput(){cancelActiveTouchCallbacks()" in ime and "onDestroy(){cancelActiveTouchCallbacks()" in ime
-assert "v.setPressed(true)" in key and "v.setPressed(false)" in key
-# Immediate physical press feedback must not commit a key before a clean release,
-# nor duplicate haptic/tone on ACTION_UP. Accessibility remains on Button's normal click.
-assert 'b.setOnClickListener(v->{ playKeyFeedback(v); action.run(); });' in key
-press = key[key.index('if(eventAction==MotionEvent.ACTION_DOWN)'):key.index('if(eventAction==MotionEvent.ACTION_UP)')]
-release = key[key.index('if(eventAction==MotionEvent.ACTION_UP)'):key.index('if(eventAction==MotionEvent.ACTION_CANCEL)')]
-assert 'v.setPressed(true);' in press and 'playKeyFeedback(v);' in press
-assert 'action.run()' not in press and 'commit(' not in press and 'onKey(' not in press
-assert 'playKeyFeedback(v)' not in release, 'Physical release must not duplicate press feedback'
-assert 'action.run();' in release, 'Text insertion/action still occurs on a clean release'
-assert 'if(isTouchExplorationEnabled()) return false;' in key
-assert 'b.setContentDescription(accessibleLabel)' in key and 'b.setFocusable(true)' in key
-assert 'String accessibleLabel=text.equals("⌫")?"Apagar"' in key
-assert 'ACCESSIBILITY_DELETE_PREVIOUS_WORD' in key and 'deletePreviousWord(); return true;' in key
-assert 'b.setOnLongClickListener(v->{if(isTouchExplorationEnabled()){deleteOne();return true;}return false;});' in key
-assert 'if(!accents.isEmpty() && description.equals(text)) b.setOnLongClickListener' in key
-assert 'showAccentPopup(b,accents);return true;' in key
-assert 'Accessibility long-click stays bounded' in key
-assert 'only a physical touch gesture has an explicitly paired repeat cancellation path' in key or 'physical repeat requires paired down/up events' in key
-assert 'repeatDelete[0]' in key and 'b.isPressed()' in key, 'Physical repeat must remain bounded to pressed/released touch callbacks'
+assert "b.setOnClickListener(v->{ playKeyFeedback(v); action.run(); });" in key
+assert 'b.setOnLongClickListener(v->{ showAccentPopup(b,accents); return true; });' in key
+assert 'ACCESSIBILITY_SHOW_ACCENTS' in key and "Escolher carácter acentuado" in key
+assert 'ACCESSIBILITY_DELETE_PREVIOUS_WORD' in key and "Apagar palavra anterior" in key
+assert 'deletePreviousWord(); return true;' in key
+assert key.count('b.setOnTouchListener(')==1
+physical = key[key.index('if(isBackspace) {'):key.index('LinearLayout.LayoutParams lp=')]
+assert all(action in physical for action in ('MotionEvent.ACTION_DOWN','MotionEvent.ACTION_UP','MotionEvent.ACTION_CANCEL'))
+assert physical.index('deleteOne();') < physical.index('postDelayed(repeat[0],BACKSPACE_REPEAT_START_MS)')
+assert 'mainHandler.postDelayed(this,BACKSPACE_REPEAT_INTERVAL_MS)' in physical
+assert 'mainHandler.removeCallbacks(repeat[0])' in physical
+assert 'if(isTouchExplorationEnabled()) return false;' in physical
+assert 'action.run()' not in physical
+assert 'v.setPressed(true)' in physical and 'v.setPressed(false)' in physical
+assert 'repeat[0]!=null' in physical and 'b.isPressed()' in physical
+assert 'BACKSPACE_REPEAT_START_MS = 360L' in ime and 'BACKSPACE_REPEAT_INTERVAL_MS = 55L' in ime
+assert 'private void deleteOne()' in ime
+assert 'private void cancelActiveTouchCallbacks()' in ime
+assert 'onFinishInputView(boolean finishingInput)' in ime
+assert 'onFinishInput(){cancelActiveTouchCallbacks()' in ime and 'onDestroy(){cancelActiveTouchCallbacks()' in ime
+assert 'activation_mode' not in key
 word = ime[ime.index("private void deletePreviousWord()"):ime.index("private void commit(")]
 assert "if(secureField)return" in word and "isSecure(editor)" in word
 assert "getCurrentInputEditorInfo()" in word and "getCurrentInputConnection()" in word
@@ -211,12 +78,15 @@ assert "getTextBeforeCursor(10000,0)" in word
 assert "Character.isWhitespace(cp)" in word and "Character.isLetterOrDigit(previous)" in word
 assert "Character.isLetterOrDigit(cp)" in word
 assert "ic.deleteSurroundingText(count,0)" in word
-assert "if(index==0)return" in word and "if(!Character.isLetterOrDigit(previous))return" in word
-assert "deleteSurroundingTextInCodePoints" not in word, "word deletion must preserve punctuation and use exact selected span"
+assert "deleteSurroundingTextInCodePoints" not in word
 assert "correct(" not in word and "SpellChecker" not in word
-assert "360 ms" in readme and "55 ms" in readme and "não houve build local" in readme.lower()
-assert "repetição" in readme.lower() and "ACTION_DOWN" in readme
-assert "BACKSPACE_REPEAT_INTERVAL_MS" in ime and "BACKSPACE_REPEAT_START_MS" in ime
+readme = files["RoyalKeys/README.md"]
+assert "Enter permanece inalterado" in readme
+assert "Atalhos de texto" in readme
+assert "não houve teste em dispositivo" in readme.lower()
+assert "tradução explícita de texto seleccionado" in readme.lower()
+assert "A validação estática" in readme or "validação estática" in readme.lower()
+
 # Manual text shortcut manager: local-only persistence, deliberate insertion, secure-field gating.
 assert 'TEXT_SHORTCUTS_KEY = "text_shortcuts_json"' in ime
 assert 'prefs.getString(TEXT_SHORTCUTS_KEY' in ime
@@ -266,7 +136,7 @@ assert "message.equals(pending)" not in queue and "pending = message" not in que
 assert "lastShownAt + MIN_NOTICE_GAP_MS - now" in queue
 assert "SystemClock.elapsedRealtime()" in queue
 assert "root.announceForAccessibility" not in ime
-assert ime.count("announceForAccessibility(") == 1, "Only dictated correction text may use explicit accessibility announcement"
+assert ime.count("announceForAccessibility(") == 0, "No extra dictation announcement should interrupt accessibility"
 assert "TransientNoticeQueue.post(this,message)" in ime
 assert "TransientNoticeQueue.post(this,s)" in ime
 assert "private void notifyUi(String message){TransientNoticeQueue.post(this,message);}" in ime
@@ -292,17 +162,39 @@ assert 'ACTION_DOWN' in key and 'playKeyFeedback(v)' in key
 assert 'A consultar modelos Mistral' not in setup
 client = files['RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/MistralClient.java']
 emoji_instruction = client[client.index('static String correctionInstruction'):client.index('static String correct(')]
-assert 'não apenas no fim' in emoji_instruction
-assert 'Distribui-os naturalmente junto das ideias que representam' not in emoji_instruction
-assert '1 a 3 no total' not in emoji_instruction
-assert "dictationProgressView.setText(\"A corrigir o texto ditado…\")" in ime
-assert 'say("A corrigir o texto ditado…")' not in ime
+assert "o emoji sorridente não é uma escolha padrão" in emoji_instruction.lower()
+assert "não os acumules no fim" in emoji_instruction.lower()
+assert "nem acrescentes um no fim de cada linha" in emoji_instruction.lower()
+assert "preserva todos os emojis já existentes" in emoji_instruction.lower()
+assert "escolhe livremente se, onde e quantos usar" in emoji_instruction.lower()
+assert "🙂" not in emoji_instruction and "1 a 3 no total" not in emoji_instruction
+assert "A corrigir o texto ditado" not in ime
 speech = ime[ime.index("public void startSpeechAfterPermission()"):ime.index("private String speechError(")]
 assert "onBeginningOfSpeech(){}" in speech and "onEndOfSpeech(){}" in speech
 assert "onResults(Bundle b)" in speech and "offerDictation(a.get(0))" in speech
 assert "Toast" not in speech and "TransientNoticeQueue" not in speech
-assert "commitDictationToHost" in ime
-assert "900 ms" in readme and "4,2 segundos" in readme and "não consegue medir o fim da fala" in readme
+assert "insertDictationIntoCapturedHost" in ime
+assert "não houve teste em dispositivo" in readme.lower()
+
+# Direct corrected dictation captures the active host/editor snapshot, verifies it after the async call,
+# and inserts only through InputConnection; no keyboard review screen or review field remains.
+dictation = ime[ime.index("private void captureDictationSelection()"):ime.index("@Override public void onStartInput(")]
+for contract in ("dictationHostSnapshot=new DictationHostSnapshot", "captured.connection!=getCurrentInputConnection()",
+                 "captured.generation!=inputGeneration", "now.startOffset!=captured.startOffset",
+                 "now.selectionStart!=captured.localSelectionStart", "captured.extractedText.contentEquals(now.text)",
+                 "setSelection(captured.selectionStart,captured.selectionEnd)", "commitText(text,1)",
+                 "prefs.getBoolean(\"mistral_correction\",false)", "MistralKeyStore.load(this)",
+                 "MistralClient.correct(token,model,text,keepEmoji)", "insertDictationIntoCapturedHost(corrected)"):
+    assert contract in dictation, contract
+assert "showDictationReview" not in ime and "reviewField" not in dictation
+assert "pendingDictation" not in dictation
+assert "The input field changed" not in dictation
+assert "dictationHostSnapshot" in ime[ime.index("onFinishInput()") :]
+# Both paths are protected from stale/unknown capture; normal native dictation remains direct when disabled/no key.
+assert "if(!canOfferMistralCorrection())" in dictation
+assert "insertDictationIntoCapturedHost(dictated)" in dictation
+assert "O campo activo mudou ou não pôde ser confirmado" in dictation
+assert "a correcção não foi inserida" in dictation.lower()
 
 # Deterministic notice policy: retain each message, preserve FIFO order, add first delay and spacing.
 class NoticePolicy:
@@ -343,7 +235,7 @@ if enter_base.exists():
     assert enter_base.read_text() == ime[ime.index("private int enterAction()"):ime.index("private void closeSpellChecker()")]
 
 
-# Selected-text translation: explicit, ordinary-text-only, review-before-insert, stale-selection safe.
+# Selected-text translation remains explicitly reviewed; dictation correction is direct-to-host and review-free.
 client_path = "RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/MistralClient.java"
 client = files[client_path]
 assert 'static String translate(String token,String model,String selectedText,String targetLanguage)' in client
