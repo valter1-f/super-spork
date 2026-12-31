@@ -247,17 +247,17 @@ assert 'Palavras pessoais' in readme and 'não recolhe nem envia o texto digitad
 assert 'palavras pessoais ainda não' not in readme.lower()
 print("RoyalKeys accents, adaptive Enter, word-delete, local shortcut-manager, and isolated personal-word-manager checks passed.")
 
-# Transient notice queue: statically enforce the Android implementation and run a
-# deterministic policy simulation (the latter tests coalescing + minimum spacing).
+# Transient notices are individual FIFO entries, delayed before the first display,
+# and spaced apart; they are never merged, replaced, or deduplicated.
 queue_path = "RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/TransientNoticeQueue.java"
-queue = files.get(queue_path)
-if queue is None:
-    with zipfile.ZipFile(archive) as zf:
-        queue = zf.read(queue_path).decode("utf-8")
-assert "MIN_NOTICE_GAP_MS = 6500L" in queue
+queue = files[queue_path]
+assert "INITIAL_DELAY_MS = 900L" in queue
+assert "MIN_NOTICE_GAP_MS = 4200L" in queue
+assert "Queue<String> PENDING = new ArrayDeque<>()" in queue
+assert "PENDING.add(message)" in queue and "PENDING.poll()" in queue
 assert "Toast.LENGTH_LONG" in queue and "Toast.makeText(context, message, Toast.LENGTH_LONG).show()" in queue
-assert "private static String pending;" in queue and "pending = message;" in queue
-assert "message.equals(pending)" in queue and "lastShownAt + MIN_NOTICE_GAP_MS - now" in queue
+assert "message.equals(pending)" not in queue and "pending = message" not in queue
+assert "lastShownAt + MIN_NOTICE_GAP_MS - now" in queue
 assert "SystemClock.elapsedRealtime()" in queue
 assert "root.announceForAccessibility" not in ime
 assert ime.count("announceForAccessibility(") == 1, "Only dictated correction text may use explicit accessibility announcement"
@@ -269,7 +269,7 @@ assert "Toast.makeText" not in ime and "Toast.makeText" not in files["RoyalKeys/
 setup = files["RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/SetupActivity.java"]
 assert "private void toast(String s){TransientNoticeQueue.post(this,s);}" in setup
 assert "TransientNoticeQueue.post(this,\"Definições do RoyalKeys abertas\")" in setup
-assert "liveService.announceCaseMode" not in setup, "Case notice must have only one announcement path"
+assert "liveService.announceCaseMode" not in setup
 assert "operationStatus.setText(\"A consultar modelos Mistral…\")" in setup
 assert "dictationProgressView.setText(\"A corrigir o texto ditado…\")" in ime
 assert 'say("A corrigir o texto ditado…")' not in ime
@@ -278,35 +278,44 @@ assert "onBeginningOfSpeech(){}" in speech and "onEndOfSpeech(){}" in speech
 assert "onResults(Bundle b)" in speech and "offerDictation(a.get(0))" in speech
 assert "Toast" not in speech and "TransientNoticeQueue" not in speech
 assert "commitDictationToHost" in ime
-assert "6,5 segundos" in readme and "não consegue garantir" in readme
+assert "900 ms" in readme and "4,2 segundos" in readme and "não consegue medir o fim da fala" in readme
 
-# Model the documented latest-wins/same-message-dedup policy under a 4.5s gap.
+# Deterministic notice policy: retain each message, preserve FIFO order, add first delay and spacing.
 class NoticePolicy:
-    def __init__(self): self.last = -10**9; self.pending = None; self.output = []
-    def post(self, now, message):
-        if message == self.pending or (self.pending is None and self.output and message == self.output[-1][1]): return
-        self.pending = message
-        self.flush(now)
+    def __init__(self): self.queue=[]; self.output=[]; self.last=None
+    def post(self, now, message): self.queue.append(message)
     def flush(self, now):
-        if self.pending is not None and now - self.last >= 6500:
-            msg, self.pending = self.pending, None
-            self.output.append((now, msg)); self.last = now
-policy = NoticePolicy()
-policy.post(0, "A")
-policy.post(50, "B")
-policy.post(80, "C") # latest-wins coalescing while waiting
-policy.flush(6499)
-assert [msg for _, msg in policy.output] == ["A"]
-policy.flush(6500)
-assert policy.output == [(0, "A"), (6500, "C")]
-policy.post(6600, "C") # adjacent duplicate suppressed
-policy.post(6700, "D")
-policy.flush(12999)
-assert policy.output == [(0, "A"), (6500, "C")]
-policy.flush(13000)
-assert policy.output[-1] == (13000, "D")
-assert all(b[0]-a[0] >= 6500 for a,b in zip(policy.output, policy.output[1:]))
-print("RoyalKeys transient-notice spacing, coalescing, deduplication, and dictation/progress checks passed.")
+        if not self.queue:return
+        due=900 if self.last is None else self.last+4200
+        if now<due:return
+        msg=self.queue.pop(0);self.output.append((now,msg));self.last=now
+policy=NoticePolicy();policy.post(0,"A");policy.post(50,"B");policy.post(80,"C")
+policy.flush(899);assert policy.output==[]
+policy.flush(900);assert policy.output==[(900,"A")]
+policy.flush(5099);assert len(policy.output)==1
+policy.flush(5100);assert policy.output==[(900,"A"),(5100,"B")]
+policy.flush(9299);assert len(policy.output)==2
+policy.flush(9300);assert policy.output==[(900,"A"),(5100,"B"),(9300,"C")]
+assert [m for _,m in policy.output]==["A","B","C"]
+assert all(b[0]-a[0]>=4200 for a,b in zip(policy.output,policy.output[1:]))
+print("RoyalKeys per-action FIFO notice delay/spacing and dictation-progress checks passed.")
+
+# Suggestion labels contain only the candidate phrase, and accepted selection in a multiline editor
+# replaces the exact validated prefix with candidate + newline in a single commit.
+suggestion_ui=ime[ime.index('private void showSuggestions(String[] suggestions,String word)'):ime.index('private void openSetup()')]
+assert 'addKey(suggestionRow,replacement,replacement,""' in suggestion_ui
+assert '"Sugestão: "' not in suggestion_ui
+assert 'TYPE_TEXT_FLAG_MULTI_LINE' in suggestion_ui
+assert 'ic.commitText(replacement+"\\n",1)' in suggestion_ui
+assert 'ic.performEditorAction' not in suggestion_ui and 'ic.deleteSurroundingText' not in suggestion_ui
+assert 'currentEditor==null' in suggestion_ui
+assert 'ic.setComposingRegion(start,finish)' in suggestion_ui
+print("RoyalKeys candidate-only label and guarded newline completion checks passed.")
+
+# Enter behavior intentionally remains unchanged; no patch changes this existing path.
+enter_base = Path(__file__).with_name("enter_baseline.txt")
+if enter_base.exists():
+    assert enter_base.read_text() == ime[ime.index("private int enterAction()"):ime.index("private void closeSpellChecker()")]
 
 
 # Selected-text translation: explicit, ordinary-text-only, review-before-insert, stale-selection safe.
@@ -373,7 +382,7 @@ assert 'private boolean isActiveWordStillAtCursor(String word)' in ime
 assert 'if(!isActiveWordStillAtCursor(requestedWord))' in ime
 assert 'showSuggestions(mergeLocalCandidates(out,requestedWord),requestedWord)' in ime
 assert 'if(ic==null||!suggestionsAllowedInCurrentField()||!isConservativeAutoWord(replacement))return' in ime
-assert 'ic.setComposingRegion(start,finish)' in ime and 'ic.commitText(replacement,1)' in ime
+assert 'ic.setComposingRegion(start,finish)' in ime and 'ic.commitText(replacement+"\\n",1)' in ime
 assert 'deleteSurroundingText' not in ime[ime.index('private void showSuggestions(String[] suggestions,String word)'):ime.index('private void openSetup()')]
 assert 'if(pendingAutoCorrection==queued)pendingAutoCorrection=null' in ime
 assert 'private void closeSpellChecker(){pendingAutoCorrection=null;' in ime
