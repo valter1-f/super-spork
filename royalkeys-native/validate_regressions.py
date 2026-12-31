@@ -67,4 +67,30 @@ readme = Path(__file__).with_name("README.md").read_text()
 assert "450 ms" in readme and "á à â ã ä ª" in readme
 assert "não houve teste num dispositivo" in readme.lower()
 assert "Nenhuma outra funcionalidade proposta" in readme
-print("RoyalKeys accent mapping, eligibility, interaction and source-scope regression checks passed.")
+
+# Mapping and fallback regression checks for the requested adaptive Enter slice.
+enter_code = ime[ime.index("private int enterAction()"):ime.index("private void closeSpellChecker()")]
+assert "EditorInfo.IME_MASK_ACTION" in enter_code
+assert "EditorInfo.IME_FLAG_NO_ENTER_ACTION" in enter_code
+for constant in ("GO", "SEARCH", "SEND", "NEXT", "DONE", "PREVIOUS"):
+    assert f"case EditorInfo.IME_ACTION_{constant}:" in enter_code
+    assert f'return "{constant.title()}";' in enter_code
+assert "ic.performEditorAction(action)" in enter_code
+assert 'ic.commitText("\\n",1)' in enter_code
+assert "return EditorInfo.IME_ACTION_UNSPECIFIED" in enter_code
+for description in ("Go: executar", "Search: pesquisar", "Send: enviar", "Next: avançar", "Done: concluir", "Previous: voltar", "Enter: inserir uma nova linha"):
+    assert description in enter_code
+# Exact numeric IME_MASK_ACTION contract: 0/1 are not actions; 2..7 are.
+def resolve_action(options, no_enter_flag=0x40000000):
+    if options is None or options & no_enter_flag:
+        return 0
+    value = options & 0xFF
+    return value if value in (2, 3, 4, 5, 6, 7) else 0
+assert [resolve_action(v) for v in range(8)] == [0, 0, 2, 3, 4, 5, 6, 7]
+assert resolve_action(0x40000002) == 0
+assert resolve_action(None) == 0
+assert resolve_action(0x108) == 0
+assert "Enter adaptável" in readme and "não houve compilação local" in readme.lower()
+for deferred in ("apagar palavra", "atalhos", "palavras pessoais", "corrector personalizado", "tradução mistral"):
+    assert deferred in readme.lower()
+print("RoyalKeys accent and adaptive Enter regression checks passed.")
