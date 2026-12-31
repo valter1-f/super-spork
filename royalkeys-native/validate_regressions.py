@@ -198,7 +198,10 @@ assert 'b.setContentDescription(accessibleLabel)' in key and 'b.setFocusable(tru
 assert 'String accessibleLabel=text.equals("⌫")?"Apagar"' in key
 assert 'ACCESSIBILITY_DELETE_PREVIOUS_WORD' in key and 'deletePreviousWord(); return true;' in key
 assert 'b.setOnLongClickListener(v->{if(isTouchExplorationEnabled()){deleteOne();return true;}return false;});' in key
-assert 'TalkBack long-click is one bounded deletion' in key
+assert 'if(!accents.isEmpty() && description.equals(text)) b.setOnLongClickListener' in key
+assert 'showAccentPopup(b,accents);return true;' in key
+assert 'Accessibility long-click stays bounded' in key
+assert 'only a physical touch gesture has an explicitly paired repeat cancellation path' in key or 'physical repeat requires paired down/up events' in key
 assert 'repeatDelete[0]' in key and 'b.isPressed()' in key, 'Physical repeat must remain bounded to pressed/released touch callbacks'
 word = ime[ime.index("private void deletePreviousWord()"):ime.index("private void commit(")]
 assert "if(secureField)return" in word and "isSecure(editor)" in word
