@@ -300,17 +300,18 @@ assert [m for _,m in policy.output]==["A","B","C"]
 assert all(b[0]-a[0]>=4200 for a,b in zip(policy.output,policy.output[1:]))
 print("RoyalKeys per-action FIFO notice delay/spacing and dictation-progress checks passed.")
 
-# Suggestion labels contain only the candidate phrase, and accepted selection in a multiline editor
-# replaces the exact validated prefix with candidate + newline in a single commit.
+# Suggestion labels contain only the candidate phrase; selection in any text field
+# replaces the exact validated prefix with candidate + one space in a single commit.
 suggestion_ui=ime[ime.index('private void showSuggestions(String[] suggestions,String word)'):ime.index('private void openSetup()')]
 assert 'addKey(suggestionRow,replacement,replacement,""' in suggestion_ui
 assert '"Sugestão: "' not in suggestion_ui
-assert 'TYPE_TEXT_FLAG_MULTI_LINE' in suggestion_ui
-assert 'ic.commitText(replacement+"\\n",1)' in suggestion_ui
+assert 'TYPE_TEXT_FLAG_MULTI_LINE' not in suggestion_ui
+assert 'currentEditor' not in suggestion_ui
+assert 'ic.commitText(replacement+" ",1)' in suggestion_ui
+assert 'nova linha automática' not in suggestion_ui
 assert 'ic.performEditorAction' not in suggestion_ui and 'ic.deleteSurroundingText' not in suggestion_ui
-assert 'currentEditor==null' in suggestion_ui
 assert 'ic.setComposingRegion(start,finish)' in suggestion_ui
-print("RoyalKeys candidate-only label and guarded newline completion checks passed.")
+print("RoyalKeys candidate-only label and guarded space completion checks passed.")
 
 # Enter behavior intentionally remains unchanged; no patch changes this existing path.
 enter_base = Path(__file__).with_name("enter_baseline.txt")
@@ -382,7 +383,7 @@ assert 'private boolean isActiveWordStillAtCursor(String word)' in ime
 assert 'if(!isActiveWordStillAtCursor(requestedWord))' in ime
 assert 'showSuggestions(mergeLocalCandidates(out,requestedWord),requestedWord)' in ime
 assert 'if(ic==null||!suggestionsAllowedInCurrentField()||!isConservativeAutoWord(replacement))return' in ime
-assert 'ic.setComposingRegion(start,finish)' in ime and 'ic.commitText(replacement+"\\n",1)' in ime
+assert 'ic.setComposingRegion(start,finish)' in ime and 'ic.commitText(replacement+" ",1)' in ime
 assert 'deleteSurroundingText' not in ime[ime.index('private void showSuggestions(String[] suggestions,String word)'):ime.index('private void openSetup()')]
 assert 'if(pendingAutoCorrection==queued)pendingAutoCorrection=null' in ime
 assert 'private void closeSpellChecker(){pendingAutoCorrection=null;' in ime
@@ -391,15 +392,19 @@ assert 'Correcção automática ao tocar em Espaço' in readme
 print("RoyalKeys predictive row and conservative Space autocorrection source checks passed.")
 
 # Behavioral model for candidate completion and deferred replacement: only exact same token/editor
-# state may mutate; replacement includes and preserves exactly one existing separator.
+# state may mutate; a chosen candidate appends one space in either field layout.
 def complete_token(text, cursor, token, candidate, selected=False):
     if selected or cursor != len(text) or cursor < len(token) or text[cursor-len(token):cursor] != token:
         return text
     return text[:cursor-len(token)] + candidate + text[cursor:]
-assert complete_token("Isto e bon", 10, "bon", "bom") == "Isto e bom"
-assert complete_token("Isto e bon,", 10, "bon", "bom") == "Isto e bon,"  # cursor not at field end
-assert complete_token("Isto e bo", 9, "bo", "bom") == "Isto e bom"
-assert complete_token("Isto e bon", 10, "bon", "bom", selected=True) == "Isto e bon"
+def choose_candidate(text, cursor, token, candidate, selected=False):
+    if selected or cursor < len(token) or text[cursor-len(token):cursor] != token:
+        return text
+    return text[:cursor-len(token)] + candidate + " " + text[cursor:]
+assert choose_candidate("Isto e bon", 10, "bon", "bom") == "Isto e bom "
+assert choose_candidate("Isto e bo", 9, "bo", "bom") == "Isto e bom "
+assert choose_candidate("Isto e bon", 10, "bon", "bom", selected=True) == "Isto e bon"
+assert choose_candidate("Isto e bon,", 10, "bon", "bom") == "Isto e bom ,"
 
 def deferred_space(text, cursor, word, candidate, *, same_connection=True, same_generation=True, enabled=True, ordinary=True, age_ms=100):
     if not (same_connection and same_generation and enabled and ordinary and age_ms <= 1200 and word.isalpha()): return text
