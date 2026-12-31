@@ -146,7 +146,7 @@ queue = files.get(queue_path)
 if queue is None:
     with zipfile.ZipFile(archive) as zf:
         queue = zf.read(queue_path).decode("utf-8")
-assert "MIN_NOTICE_GAP_MS = 4500L" in queue
+assert "MIN_NOTICE_GAP_MS = 6500L" in queue
 assert "Toast.LENGTH_LONG" in queue and "Toast.makeText(context, message, Toast.LENGTH_LONG).show()" in queue
 assert "private static String pending;" in queue and "pending = message;" in queue
 assert "message.equals(pending)" in queue and "lastShownAt + MIN_NOTICE_GAP_MS - now" in queue
@@ -170,7 +170,7 @@ assert "onBeginningOfSpeech(){}" in speech and "onEndOfSpeech(){}" in speech
 assert "onResults(Bundle b)" in speech and "offerDictation(a.get(0))" in speech
 assert "Toast" not in speech and "TransientNoticeQueue" not in speech
 assert "commitDictationToHost" in ime
-assert "4,5 segundos" in readme and "não consegue garantir" in readme
+assert "6,5 segundos" in readme and "não consegue garantir" in readme
 
 # Model the documented latest-wins/same-message-dedup policy under a 4.5s gap.
 class NoticePolicy:
@@ -180,22 +180,22 @@ class NoticePolicy:
         self.pending = message
         self.flush(now)
     def flush(self, now):
-        if self.pending is not None and now - self.last >= 4500:
+        if self.pending is not None and now - self.last >= 6500:
             msg, self.pending = self.pending, None
             self.output.append((now, msg)); self.last = now
 policy = NoticePolicy()
 policy.post(0, "A")
 policy.post(50, "B")
 policy.post(80, "C") # latest-wins coalescing while waiting
-policy.flush(4499)
+policy.flush(6499)
 assert [msg for _, msg in policy.output] == ["A"]
-policy.flush(4500)
-assert policy.output == [(0, "A"), (4500, "C")]
-policy.post(4600, "C") # adjacent duplicate suppressed
-policy.post(4700, "D")
-policy.flush(8999)
-assert policy.output == [(0, "A"), (4500, "C")]
-policy.flush(9000)
-assert policy.output[-1] == (9000, "D")
-assert all(b[0]-a[0] >= 4500 for a,b in zip(policy.output, policy.output[1:]))
+policy.flush(6500)
+assert policy.output == [(0, "A"), (6500, "C")]
+policy.post(6600, "C") # adjacent duplicate suppressed
+policy.post(6700, "D")
+policy.flush(12999)
+assert policy.output == [(0, "A"), (6500, "C")]
+policy.flush(13000)
+assert policy.output[-1] == (13000, "D")
+assert all(b[0]-a[0] >= 6500 for a,b in zip(policy.output, policy.output[1:]))
 print("RoyalKeys transient-notice spacing, coalescing, deduplication, and dictation/progress checks passed.")
