@@ -66,7 +66,7 @@ assert "optionsExpanded" in ime and "SpeechRecognizer" in ime
 readme = Path(__file__).with_name("README.md").read_text()
 assert "450 ms" in readme and "á à â ã ä ª" in readme
 assert "não houve teste num dispositivo" in readme.lower()
-assert "Nenhuma outra funcionalidade proposta" in readme
+assert "Nesta revisão também foi implementada somente a gestão manual local" in readme
 
 # Mapping and fallback regression checks for the requested adaptive Enter slice.
 enter_code = ime[ime.index("private int enterAction()"):ime.index("private void closeSpellChecker()")]
@@ -91,7 +91,7 @@ assert resolve_action(0x40000002) == 0
 assert resolve_action(None) == 0
 assert resolve_action(0x108) == 0
 assert "Enter adaptável" in readme and "não houve compilação local" in readme.lower()
-for deferred in ("atalhos", "palavras pessoais", "corrector personalizado", "tradução mistral"):
+for deferred in ("expansão automática de atalhos", "palavras pessoais", "corrector personalizado", "tradução mistral"):
     assert deferred in readme.lower()
 # One-shot long-press backspace safety: only the ⌫ key gets the 550 ms timer;
 # normal single/double tap path remains separate, and accessibility has an explicit action.
@@ -117,7 +117,23 @@ assert "ic.deleteSurroundingText(count,0)" in word
 assert "if(index==0)return" in word and "if(!Character.isLetterOrDigit(previous))return" in word
 assert "deleteSurroundingTextInCodePoints" not in word, "word deletion must preserve punctuation and use exact selected span"
 assert "correct(" not in word and "SpellChecker" not in word
-assert "550 ms" in readme and "não houve compilação local" in readme.lower()
+assert "550 ms" in readme and "não foi feita compilação local" in readme.lower()
 assert "pontuação adjacente não é incluída" in readme.lower()
 assert "repetição automática" in readme.lower()
-print("RoyalKeys accent, adaptive Enter, and word-delete regression checks passed.")
+# Manual text shortcut manager: local-only persistence, deliberate insertion, secure-field gating.
+assert 'TEXT_SHORTCUTS_KEY = "text_shortcuts_json"' in ime
+assert 'prefs.getString(TEXT_SHORTCUTS_KEY' in ime
+assert 'prefs.edit().putString(TEXT_SHORTCUTS_KEY,a.toString()).apply()' in ime
+assert 'addKey(tools,"Abc","Atalhos de texto","Gerir atalhos de texto guardados localmente",this::showTextShortcuts,1f)' in ime
+manager = ime[ime.index("private void showTextShortcuts()"):ime.index("private void announceMode")]
+for phrase in ('if(secureField)return', 'Guardar atalho', 'Inserir expansão', 'Eliminar atalho', 'Voltar ao teclado', 'commit(item[1])', 'selected!=null&&selected.length()>0', 'entries.size()>=100', 'ex.length()>500'):
+    assert phrase in manager, phrase
+assert 'matches(' in manager and '{1,32}' in manager and 'p{L}' in manager and 'p{N}' in manager
+assert 'não são enviados pela rede' in manager
+assert 'MistralClient' not in manager and 'HttpURLConnection' not in manager and 'new Thread' not in manager
+commit_code = ime[ime.index("private void commit(String text)"):ime.index("private boolean endsWordBoundary")]
+assert 'loadTextShortcuts' not in commit_code and 'deleteSurroundingText' not in commit_code
+assert 'expansão automática ao escrever uma abreviatura ainda não está activa' in manager
+assert 'atalhos de texto' in readme.lower() and 'SharedPreferences locais' in readme
+assert 'não houve teste num dispositivo' in readme.lower() or 'não foi feita compilação local nem teste em dispositivo' in readme.lower() or 'não foi feita compilação local nem teste em dispositivo' in readme.lower()
+print("RoyalKeys accents, adaptive Enter, word-delete, and local shortcut-manager checks passed.")
