@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Focused source checks for the first RoyalKeys accent-popup increment."""
+"""Focused source checks for RoyalKeys accents, adaptive Enter, and one-shot long-press word deletion."""
 from pathlib import Path
 import zipfile
 
@@ -91,6 +91,33 @@ assert resolve_action(0x40000002) == 0
 assert resolve_action(None) == 0
 assert resolve_action(0x108) == 0
 assert "Enter adaptável" in readme and "não houve compilação local" in readme.lower()
-for deferred in ("apagar palavra", "atalhos", "palavras pessoais", "corrector personalizado", "tradução mistral"):
+for deferred in ("atalhos", "palavras pessoais", "corrector personalizado", "tradução mistral"):
     assert deferred in readme.lower()
-print("RoyalKeys accent and adaptive Enter regression checks passed.")
+# One-shot long-press backspace safety: only the ⌫ key gets the 550 ms timer;
+# normal single/double tap path remains separate, and accessibility has an explicit action.
+assert "BACKSPACE_WORD_LONG_PRESS_MS = 550L" in ime
+assert "ACCESSIBILITY_DELETE_PREVIOUS_WORD" in key and "Apagar palavra anterior" in key
+assert 'final boolean isBackspace = "⌫".equals(text)' in key
+assert "if (isBackspace && !secureField) deleteWord[0]" in key
+assert "if(isTouchExplorationEnabled()) return false;" in key
+assert "mainHandler.postDelayed(deleteWord[0], BACKSPACE_WORD_LONG_PRESS_MS)" in key
+assert "mainHandler.removeCallbacks(deleteWord[0])" in key
+assert "if(isBackspace && held >= BACKSPACE_WORD_LONG_PRESS_MS)" in key
+assert "wordLongPressed[0]" in key and "gestureMoved[0]=true" in key
+assert "MotionEvent.ACTION_CANCEL" in key
+assert 'if("double".equals(prefs.getString("activation_mode","single")))' in key
+word = ime[ime.index("private void deletePreviousWord()"):ime.index("private void commit(")]
+assert "if(secureField)return" in word and "isSecure(editor)" in word
+assert "getCurrentInputEditorInfo()" in word and "getCurrentInputConnection()" in word
+assert "getSelectedText(0)" in word and "if(selected!=null&&selected.length()>0)return" in word
+assert "getTextBeforeCursor(10000,0)" in word
+assert "Character.isWhitespace(cp)" in word and "Character.isLetterOrDigit(previous)" in word
+assert "Character.isLetterOrDigit(cp)" in word
+assert "ic.deleteSurroundingText(count,0)" in word
+assert "if(index==0)return" in word and "if(!Character.isLetterOrDigit(previous))return" in word
+assert "deleteSurroundingTextInCodePoints" not in word, "word deletion must preserve punctuation and use exact selected span"
+assert "correct(" not in word and "SpellChecker" not in word
+assert "550 ms" in readme and "não houve compilação local" in readme.lower()
+assert "pontuação adjacente não é incluída" in readme.lower()
+assert "repetição automática" in readme.lower()
+print("RoyalKeys accent, adaptive Enter, and word-delete regression checks passed.")
