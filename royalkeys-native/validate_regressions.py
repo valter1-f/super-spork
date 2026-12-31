@@ -66,7 +66,7 @@ assert "Mistral" not in accent and "correct(" not in accent
 assert "private void deleteOne()" in ime and "private void enter()" in ime
 assert "key_vibration" in ime and '"⇧"' in ime and "extraSymbols" in ime
 assert "optionsExpanded" in ime and "SpeechRecognizer" in ime
-readme = Path(__file__).with_name("README.md").read_text()
+readme = files["RoyalKeys/README.md"]
 assert "450 ms" in readme and "á à â ã ä ª" in readme
 assert "não houve teste num dispositivo" in readme.lower()
 assert "Atalhos de texto" in readme
