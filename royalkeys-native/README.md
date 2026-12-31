@@ -97,6 +97,12 @@ A tela Definições mantém o conteúdo numa área rolável e apresenta “Volta
 Ao tocar numa sugestão, RoyalKeys verifica novamente o cursor colapsado, a palavra parcial extraída e o campo activo. Em qualquer campo de texto, tenta substituir a palavra parcial e acrescentar um espaço em uma única operação de composição/commit; não insere quebra de linha nem acciona o comportamento Enter/Enviar do anfitrião. Compatibilidade final depende da aplicação/editor e requer teste físico. Avisos em fila preservam cada evento; devido à política do Android, a separação de Toasts não constitui uma garantia de não interrupção de fala. Nenhum teste em dispositivo, emulador ou TalkBack foi realizado.
 
 
+## Revisão de acentos e emojis contextuais (2027-01-01)
+
+Nas letras com alternativas, um toque físico curto e limpo continua a inserir a letra; manter a tecla premida por 450 ms abre as alternativas e não insere a letra base. Movimento além do limite de toque ou cancelamento encerra o gesto e cancela o temporizador/painel. Em exploração por toque, os eventos permanecem com o Android; “Escolher carácter acentuado” abre as alternativas sem inserir a letra base, tentando focar a primeira opção. A validação cobre estaticamente os caminhos de toque e uma simulação determinística de temporizador, movimento, libertação e cancelamento; não houve teste num dispositivo, emulador ou TalkBack.
+
+Quando “Emojis contextuais na correção Mistral” está activado, a instrução pede emojis apenas com correspondência clara e natural, distribuídos junto das ideias relevantes ao longo do texto, sem excesso ou repetição desnecessária, mantendo os emojis existentes e o sentido original. Quando desactivado, esta orientação contextual não é enviada. Não são acrescentados emojis por pós-processamento; a resposta do modelo não foi testada com a API Mistral, pelo que não se pode garantir que o modelo siga a instrução.
+
 ## Revisão de acessibilidade e resposta ao toque (2026-12-31)
 
 As definições mantêm o interruptor “Aprendizagem local offline”, sem o parágrafo explicativo extenso. “Intensidade da vibração” continua disponível com as opções Leve, Média e Forte; as descrições foram encurtadas. A consulta de modelos Mistral já não deixa texto de progresso permanente na tela; os modelos aparecem num selector quando a consulta resulta e uma mensagem curta orienta em caso de falha. A correção contextual Mistral não fixa quantidade nem posição de emoji: estes podem surgir junto das ideias relevantes ao longo do texto.
