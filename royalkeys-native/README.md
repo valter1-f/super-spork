@@ -49,3 +49,10 @@ No menu ☰ > Opções, “Atalhos de texto” permite criar uma abreviatura de 
 Esta revisão conserva os incrementos já documentados no histórico do projecto: acentos por pressão longa (450 ms), Enter adaptável, eliminação de palavra por pressão longa (550 ms), ditado, vibração e restantes opções. Não foi feita compilação local nem teste em dispositivo, emulador ou TalkBack; as verificações automatizadas são estáticas.
 
 A tecla ⌫ mantem o apagamento de carácter no toque. Uma pressão de 550 ms apaga uma única palavra imediatamente anterior apenas em campo não seguro e sem selecção; espaços imediatamente antes da palavra podem ser removidos, mas a pontuação adjacente não é incluída. O gesto é cancelado se o toque sair da tecla. A acção de acessibilidade “Apagar palavra anterior” mantém-se.
+
+
+## Incremento desta revisão: avisos transitórios espaçados
+
+Os avisos breves do teclado e das definições são encaminhados por uma fila comum em processo. A fila mantém no máximo um aviso pendente (o mais recente substitui os avisos ainda não apresentados), deduplica o mesmo aviso repetido e só apresenta o próximo pelo menos 4,5 segundos após o início do Toast anterior; usa Toast LONG e não emite, para o mesmo aviso, um segundo `announceForAccessibility`. Assim, rajadas de avisos por navegação não formam uma fila antiga interminável. O progresso da chamada Mistral permanece visível no ecrã, sem Toast de “a corrigir” nem atraso adicional; o ditado nativo permanece sem aviso personalizado para início, fim ou inserção bem-sucedida.
+
+A separação temporizada é conservadora, mas o Android/TalkBack controla quando e por quanto tempo fala um Toast; a aplicação não consegue garantir a duração exacta da fala nem interromper/medir áudio de acessibilidade já em curso. A validação automatizada é estática/simulada; não houve build nem teste em aparelho, emulador ou TalkBack.

@@ -12,6 +12,7 @@ allowed = {
     "RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/RoyalKeysImeService.java",
     "RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/MistralClient.java",
     "RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/SetupActivity.java",
+    "RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/TransientNoticeQueue.java",
     "RoyalKeys/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
     "RoyalKeys/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
     "RoyalKeys/app/src/main/res/xml/method.xml",
@@ -137,3 +138,64 @@ assert 'expansão automática ao escrever uma abreviatura ainda não está activ
 assert 'atalhos de texto' in readme.lower() and 'SharedPreferences locais' in readme
 assert 'não houve teste num dispositivo' in readme.lower() or 'não foi feita compilação local nem teste em dispositivo' in readme.lower() or 'não foi feita compilação local nem teste em dispositivo' in readme.lower()
 print("RoyalKeys accents, adaptive Enter, word-delete, and local shortcut-manager checks passed.")
+
+# Transient notice queue: statically enforce the Android implementation and run a
+# deterministic policy simulation (the latter tests coalescing + minimum spacing).
+queue_path = "RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/TransientNoticeQueue.java"
+queue = files.get(queue_path)
+if queue is None:
+    with zipfile.ZipFile(archive) as zf:
+        queue = zf.read(queue_path).decode("utf-8")
+assert "MIN_NOTICE_GAP_MS = 4500L" in queue
+assert "Toast.LENGTH_LONG" in queue and "Toast.makeText(context, message, Toast.LENGTH_LONG).show()" in queue
+assert "private static String pending;" in queue and "pending = message;" in queue
+assert "message.equals(pending)" in queue and "lastShownAt + MIN_NOTICE_GAP_MS - now" in queue
+assert "SystemClock.elapsedRealtime()" in queue
+assert "root.announceForAccessibility" not in ime
+assert ime.count("announceForAccessibility(") == 1, "Only dictated correction text may use explicit accessibility announcement"
+assert "TransientNoticeQueue.post(this,message)" in ime
+assert "TransientNoticeQueue.post(this,s)" in ime
+assert "private void notifyUi(String message){TransientNoticeQueue.post(this,message);}" in ime
+assert "private void say(String s){TransientNoticeQueue.post(this,s);}" in ime
+assert "Toast.makeText" not in ime and "Toast.makeText" not in files["RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/SetupActivity.java"]
+setup = files["RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/SetupActivity.java"]
+assert "private void toast(String s){TransientNoticeQueue.post(this,s);}" in setup
+assert "TransientNoticeQueue.post(this,\"Definições do RoyalKeys abertas\")" in setup
+assert "liveService.announceCaseMode" not in setup, "Case notice must have only one announcement path"
+assert "operationStatus.setText(\"A consultar modelos Mistral…\")" in setup
+assert "dictationProgressView.setText(\"A corrigir o texto ditado…\")" in ime
+assert 'say("A corrigir o texto ditado…")' not in ime
+speech = ime[ime.index("public void startSpeechAfterPermission()"):ime.index("private String speechError(")]
+assert "onBeginningOfSpeech(){}" in speech and "onEndOfSpeech(){}" in speech
+assert "onResults(Bundle b)" in speech and "offerDictation(a.get(0))" in speech
+assert "Toast" not in speech and "TransientNoticeQueue" not in speech
+assert "commitDictationToHost" in ime
+assert "4,5 segundos" in readme and "não consegue garantir" in readme
+
+# Model the documented latest-wins/same-message-dedup policy under a 4.5s gap.
+class NoticePolicy:
+    def __init__(self): self.last = -10**9; self.pending = None; self.output = []
+    def post(self, now, message):
+        if message == self.pending or (self.pending is None and self.output and message == self.output[-1][1]): return
+        self.pending = message
+        self.flush(now)
+    def flush(self, now):
+        if self.pending is not None and now - self.last >= 4500:
+            msg, self.pending = self.pending, None
+            self.output.append((now, msg)); self.last = now
+policy = NoticePolicy()
+policy.post(0, "A")
+policy.post(50, "B")
+policy.post(80, "C") # latest-wins coalescing while waiting
+policy.flush(4499)
+assert [msg for _, msg in policy.output] == ["A"]
+policy.flush(4500)
+assert policy.output == [(0, "A"), (4500, "C")]
+policy.post(4600, "C") # adjacent duplicate suppressed
+policy.post(4700, "D")
+policy.flush(8999)
+assert policy.output == [(0, "A"), (4500, "C")]
+policy.flush(9000)
+assert policy.output[-1] == (9000, "D")
+assert all(b[0]-a[0] >= 4500 for a,b in zip(policy.output, policy.output[1:]))
+print("RoyalKeys transient-notice spacing, coalescing, deduplication, and dictation/progress checks passed.")
