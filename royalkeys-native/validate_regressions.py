@@ -77,14 +77,14 @@ assert 'Adicione manualmente uma palavra de cada vez' not in personal
 
 # Accent key: short click retained, physical touch staging, native long-click fallback, accessible action.
 key = ime[ime.index("private void addKey"):ime.index("/** One feedback event per activated key")]
-assert 'b.setOnLongClickListener(v->{showAccentPopup(b,accents,false);return true;});' in key
+assert 'b.setOnLongClickListener(v->{accentLongPressConsumed[0]=true;showAccentPopup(b,accents,false);return true;});' in key
 assert 'b.setLongClickable(true);' in key
 assert 'Escolher acento' in key
 assert 'showAccentPopup(b, accents, true); return true;' in key
 assert 'if(isTouchExplorationEnabled()) return false;' in key
 assert 'if(activateBase) v.performClick();' in key
-assert 'MotionEvent.ACTION_CANCEL' in key and 'if(popupShown[0]){ dismissAccentPopup(); popupShown[0]=false; }' in key
-assert "b.setOnClickListener(v->{ playKeyFeedback(v); action.run(); });" in key
+assert 'MotionEvent.ACTION_CANCEL' in key and 'Keep the accent choices open' in key
+assert "b.setOnClickListener(v->{ if(accentLongPressConsumed[0])" in key and "playKeyFeedback(v); action.run();" in key
 
 # Space-triggered Android SpellChecker correction remains guarded and falls back to a literal space.
 auto = ime[ime.index("private void commitSpaceBoundary"):ime.index("private boolean isConservativeAutoWord")]
@@ -96,4 +96,9 @@ assert 'if(candidate==null){commitSpaceIfSnapshotStillCurrent(pending);return;}'
 assert 'commitText(candidate+" ",1)' in apply_auto
 
 assert "validação estática" in readme.lower() and "não houve teste" in readme.lower()
+assert 'addKey(tools,"Traduzir","Traduzir"' in ime
+assert 'private void savePersonalWordDraft()' in ime and 'personalWordEntryVisible=true' in ime
+assert 'Button copy=new Button(this);copy.setText("Guardar texto seleccionado no histórico")' not in ime
+assert 'Atalhos abertos.' in ime and 'Palavras do Utilizador aberto.' in ime
+assert 'Coloque cada emoji junto da frase ou ideia específica' in client
 print("RoyalKeys packaged ZIP regression checks passed: 25 entries, exact Enter baseline, emoji guidance, guarded direct translation, concise panels/clipboard labels, accent activation, and guarded Space-triggered SpellChecker autocorrection with literal-space fallback.")

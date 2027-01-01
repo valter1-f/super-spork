@@ -16,3 +16,6 @@ RoyalKeys é um IME Android nativo em Java (`InputMethodService`), compilado a p
 `validate_regressions.py` lê o ZIP publicado (não cópias descompactadas) e verifica a lista completa de 25 entradas, o código e os rótulos. A rotina compara literalmente `enter_baseline.txt` com o método Enter incluído no ZIP. A compilação Android é executada pelo workflow **Build RoyalKeys native Android**.
 
 A validação estática e o build não substituem testes no aparelho. Não houve teste com dispositivo, emulador, TalkBack ou chamada real à Mistral. A activação por pressão longa, acessibilidade, interacção com editores anfitriões e resultado do modelo precisam de validação real nesses ambientes.
+
+
+Nesta revisão, a acentuação foi apresentada numa janela que não toma o foco do IME; “Traduzir” permanece visível na fila de opções, e a inclusão de palavra pessoal usa um campo de composição no próprio teclado para evitar que uma caixa de diálogo externa o feche. Avisos de abertura e resultado foram restaurados de forma concisa, e a acção de guardar texto seleccionado no histórico foi removida. As interacções de acentos e TalkBack não foram testadas num aparelho.
