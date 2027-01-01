@@ -87,4 +87,4 @@ assert 'MotionEvent.ACTION_CANCEL' in key and 'if(popupShown[0]){ dismissAccentP
 assert "b.setOnClickListener(v->{ playKeyFeedback(v); action.run(); });" in key
 
 assert "validação estática" in readme.lower() and "não houve teste" in readme.lower()
-print("RoyalKeys packaged ZIP regression checks passed: 25 entries, exact Enter baseline, emoji guidance, guarded direct translation, concise panels/clipboard labels, and accent activation paths.")
+print("RoyalKeys packaged ZIP regression checks passed: 25 entries, exact Enter baseline, emoji guidance, guarded direct translation, concise panels/clipboard labels, accent activation, and delayed spell-check autocorrection.")
