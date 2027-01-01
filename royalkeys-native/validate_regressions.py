@@ -86,5 +86,14 @@ assert 'if(activateBase) v.performClick();' in key
 assert 'MotionEvent.ACTION_CANCEL' in key and 'if(popupShown[0]){ dismissAccentPopup(); popupShown[0]=false; }' in key
 assert "b.setOnClickListener(v->{ playKeyFeedback(v); action.run(); });" in key
 
+# Space-triggered Android SpellChecker correction remains guarded and falls back to a literal space.
+auto = ime[ime.index("private void commitSpaceBoundary"):ime.index("private boolean isConservativeAutoWord")]
+assert 'if(!requestAutoCorrectionForLastWord())commitRaw(" ");' in auto
+assert 'if(!Character.isWhitespace(previous))return false;' in auto
+assert 'pendingAutoCorrection=null;commitSpaceIfSnapshotStillCurrent(queued);' in auto
+apply_auto = ime[ime.index("private void applyAutoCorrectionIfUnchanged"):ime.index("private boolean endsWordBoundary")]
+assert 'if(candidate==null){commitSpaceIfSnapshotStillCurrent(pending);return;}' in apply_auto
+assert 'commitText(candidate+" ",1)' in apply_auto
+
 assert "validação estática" in readme.lower() and "não houve teste" in readme.lower()
-print("RoyalKeys packaged ZIP regression checks passed: 25 entries, exact Enter baseline, emoji guidance, guarded direct translation, concise panels/clipboard labels, accent activation, and delayed spell-check autocorrection.")
+print("RoyalKeys packaged ZIP regression checks passed: 25 entries, exact Enter baseline, emoji guidance, guarded direct translation, concise panels/clipboard labels, accent activation, and guarded Space-triggered SpellChecker autocorrection with literal-space fallback.")
