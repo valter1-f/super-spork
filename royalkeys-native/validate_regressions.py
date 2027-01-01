@@ -39,7 +39,7 @@ current_enter = ime[ime.index("private int enterAction()"):ime.index("private vo
 assert base_enter == current_enter, "Enter baseline changed"
 
 # Exact, preference-gated user-requested correction guidance; the off branch adds nothing.
-exact_emoji_instruction = "Utilize emojis Unicode adequados ao contexto de cada resposta. Escolha emojis que representem corretamente as emoções, ações, objetos e situações mencionadas. Distribua-os naturalmente, sem exageros e sem repetições. Não substitua palavras importantes por emojis. Mantenha a compatibilidade com leitores de ecrã."
+exact_emoji_instruction = "exactamente 1 emoji Unicode imediatamente depois de cada palavra que exprima uma emoção ou uma acção concreta mencionada"
 assert exact_emoji_instruction in client
 prompt = client[client.index("static String correctionInstruction"):client.index("static String correct(")]
 assert "if (allowContextualEmoji)" in prompt and exact_emoji_instruction in prompt
@@ -75,10 +75,11 @@ for forbidden in ("toque num item", "toca para inserir", "Colar item guardado:",
     assert forbidden not in clip, forbidden
 assert 'clear.setText("Limpar")' in clip and 'clear.setContentDescription("Limpar")' in clip
 shortcuts = ime[ime.index("private void showTextShortcuts"):ime.index("private void showPersonalWords")]
+shortcuts += ime[ime.index("private void addShortcutEntryPanel"):ime.index("private android.widget.EditText activeShortcutInput")]
 assert 'title.setText("Atalhos")' in shortcuts and 'title.setContentDescription("Atalhos")' in shortcuts
-assert 'addPanelButton(panel,"Guardar","Guardar"' in shortcuts
+assert 'addKey(actions,"Guardar","Guardar"' in shortcuts
 assert "Crie uma abreviatura" not in shortcuts and "expansão automática ao escrever" not in shortcuts
-personal = ime[ime.index("private void showPersonalWords"):ime.index("private void showAddPersonalWordDialog")]
+personal = ime[ime.index("private void showPersonalWords"):ime.index("private void confirmRemovePersonalWord")]
 assert 'title.setText("Palavras do Utilizador")' in personal and 'title.setContentDescription("Palavras do Utilizador")' in personal
 assert 'Gerir palavras pessoais guardadas localmente' not in personal
 assert 'Adicione manualmente uma palavra de cada vez' not in personal
@@ -107,5 +108,61 @@ assert "validação estática" in readme.lower() and "não houve teste" in readm
 assert 'private void savePersonalWordDraft()' in ime and 'personalWordEntryVisible=true' in ime
 assert 'Button copy=new Button(this);copy.setText("Guardar texto seleccionado no histórico")' not in ime
 assert 'Atalhos abertos.' in ime and 'Palavras do Utilizador aberto.' in ime
-assert 'Coloque cada emoji junto da frase ou ideia específica' in client
+assert "exactamente 1 emoji Unicode imediatamente depois de cada palavra" in client
+assert "Estou feliz 😊 hoje vou à praia 🏖️ com amigos 👥." in client
+assert "Nunca agrupes emojis no fim" in client
+
+# Composer fields are embedded in the IME, use RoyalKeys keys, and avoid launching a second system keyboard.
+assert 'private boolean personalWordManagerVisible' in ime and 'shortcutManagerVisible' in ime
+assert 'personalWordInput.setShowSoftInputOnFocus(false)' in ime
+assert 'personalWordInput.setOnFocusChangeListener' not in ime
+assert 'personalWordInput.setContentDescription("Campo para escrever uma palavra pessoal usando o teclado RoyalKeys")' in ime
+assert 'shortcutAbbreviationInput.setShowSoftInputOnFocus(false)' in ime
+assert 'shortcutExpansionInput.setShowSoftInputOnFocus(false)' in ime
+assert 'shortcutAbbreviationInput.setOnFocusChangeListener((v,focused)->{if(focused)shortcutDraftTarget=0;});' in ime
+assert 'shortcutExpansionInput.setOnFocusChangeListener((v,focused)->{if(focused)shortcutDraftTarget=1;});' in ime
+assert 'private void commitComposerEnter()' in ime
+assert 'private void commitComposerSpace()' in ime
+assert 'private void commitComposerBoundary(String boundary)' in ime
+assert 'Campo para escrever uma palavra pessoal usando o teclado RoyalKeys' in ime
+assert 'private void addPersonalWordManagerPanel()' in ime and 'private void addShortcutEntryPanel()' in ime
+assert 'private void appendShortcutDraft(String text)' in ime and 'private void saveShortcutDraft()' in ime
+assert 'field.getText().replace(lo,hi,text)' in ime and 'insertPersonalWordText(value)' in ime
+assert 'addPanelButton(itemRow,"Inserir expansão"' in ime
+assert 'A palavra pode ser escrita com as teclas RoyalKeys' in ime or 'Campo para escrever uma palavra pessoal usando o teclado RoyalKeys' in ime
+assert 'Texto traduzido e substituído.' not in ime
+# Normal host backspace and its long-press repeat callback remain exactly at the established implementation.
+def digest_part(text, begin, end):
+    piece=text[text.index(begin):text.index(end,text.index(begin))].strip()
+    return hashlib.sha256(piece.encode()).hexdigest()
+assert digest_part(ime,'private void deleteOne(){','private void deleteComposerBackspace(){') == 'd5e1d967363a5b4a71840d54bd019b70bcfa085af4c0a9649f76b6a406bdd329'
+assert digest_part(ime,'if(!accents.isEmpty() && description.equals(text)) {','if(isBackspace) {') == 'f05f2969fda3e1aff52f5ce87b11591d2f91864ccdf6c09e60a3b1a3aa59daac'
+
+assert 'private void deleteOne(){' in ime
+assert 'deleteComposerBackspace();mainHandler.postDelayed(this,BACKSPACE_REPEAT_INTERVAL_MS);' in ime
+def method_body(text, marker):
+    start=text.index(marker); brace=text.index('{',start); depth=0; quote=False; esc=False
+    for index in range(brace,len(text)):
+        char=text[index]
+        if quote:
+            if esc: esc=False
+            elif char=='\\': esc=True
+            elif char=='"': quote=False
+        else:
+            if char=='"': quote=True
+            elif char=='{': depth+=1
+            elif char=='}':
+                depth-=1
+                if depth==0:return text[start:index+1]
+    raise AssertionError('unclosed method '+marker)
+backspace = method_body(ime,'if(isBackspace) {').replace('deleteComposerBackspace();','deleteOne();')
+# Check original long-press body, including scheduling, aside from the input-target dispatch.
+assert hashlib.sha256(backspace.strip().encode()).hexdigest() == 'b557f8a61923270a7cee4ab8a373ecbb5a814b94f7867fdeb03783bb725c14bc' 
+# Accent activation remains a long-press gesture with a native click fallback and does not commit the base character on release.
+assert 'b.setOnLongClickListener(v->{accentLongPressConsumed[0]=true;showAccentPopup(b,accents,false);return true;});' in key
+assert 'longPress[0]=()->{' in key and 'showAccentPopup(b,accents,false);' in key
+assert 'boolean activateBase=!moved[0] && !popupShown[0];' in key
+assert 'if(activateBase) v.performClick();' in key
+assert 'commitAccentVariant(value);' in ime
+assert 'private void commitAccentVariant(String value)' in ime
 print("RoyalKeys packaged ZIP regression checks passed: 25 entries, exact Enter baseline, emoji guidance, guarded direct translation, concise panels/clipboard labels, accent activation, and guarded Space-triggered SpellChecker autocorrection with literal-space fallback.")
