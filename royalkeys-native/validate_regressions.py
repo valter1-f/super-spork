@@ -47,15 +47,23 @@ assert "return base+\" Não acrescentes emojis.\";" in prompt
 assert "text=dictated" in ime and "textWithoutEmoji" not in ime
 assert "MistralClient.correct(token,model,text,keepEmoji)" in ime
 
-# Translation: no review UI; preserve same editor/session/selection before replacing directly.
-assert "private void applySelectedTranslation(" in ime
-apply = ime[ime.index("private void applySelectedTranslation"):ime.index("private void refreshOptionsRow")]
-for phrase in ("getCurrentInputConnection()!=capturedConnection", "generation!=inputGeneration", "captureSelectedText()", "captured.text.equals(verified.text)", "captured.start!=verified.start", "captured.end!=verified.end", "capturedConnection.commitText(translated,1)", "A selecção mudou; tradução cancelada."):
+# Translation: translate the complete active ordinary text field, with no selection prerequisite or review UI.
+assert "private ActiveTextSnapshot captureActiveText()" in ime
+capture = ime[ime.index("private ActiveTextSnapshot captureActiveText"):ime.index("private void beginActiveTextTranslation")]
+assert "extracted.selectionStart>=extracted.selectionEnd" not in capture
+assert "extracted.selectionStart!=extracted.selectionEnd" not in capture
+assert "getSelectedText(" not in capture
+assert "extracted.startOffset!=0" in capture and "extracted.partialStartOffset!=-1" in capture
+assert "Traduzir o texto do campo activo com Mistral" in ime
+assert "@Override public void onFinishInput(){inputGeneration++;" in ime
+assert "private void applyActiveTextTranslation(" in ime
+apply = ime[ime.index("private void applyActiveTextTranslation"):ime.index("private void refreshOptionsRow")]
+for phrase in ("getCurrentInputConnection()!=capturedConnection", "generation!=inputGeneration", "captureActiveText()", "captured.text.equals(verified.text)", "captured.selectionStart!=verified.selectionStart", "captured.selectionEnd!=verified.selectionEnd", "capturedConnection.setSelection(0,captured.text.length())", "capturedConnection.commitText(translated,1)", "O texto ou cursor mudou; tradução cancelada."):
     assert phrase in apply, phrase
-assert "setSelection(" not in apply
 assert "showTranslationReview" not in ime and "reviewField" not in ime and "translationProgressView" not in ime
 assert "MistralClient.translate(token,model,captured.text,targetLanguage)" in ime
 assert 'prefs.getString("translation_target_language",DEFAULT_TRANSLATION_TARGET_LANGUAGE)' in ime
+assert 'addKey(tools,"Traduzir","Traduzir"' in ime
 
 # Concise, exact panel headings and no action-prefix for clipboard item labels.
 clip = ime[ime.index("private void showClipboardItems"):ime.index("private void onCreate") ] if "private void onCreate" in ime[ime.index("private void showClipboardItems"): ] else ime[ime.index("private void showClipboardItems"):ime.index("private void say(")]
@@ -83,7 +91,7 @@ assert 'Escolher acento' in key
 assert 'showAccentPopup(b, accents, true); return true;' in key
 assert 'if(isTouchExplorationEnabled()) return false;' in key
 assert 'if(activateBase) v.performClick();' in key
-assert 'MotionEvent.ACTION_CANCEL' in key and 'Keep the accent choices open' in key
+assert 'MotionEvent.ACTION_CANCEL' in key and 'if(popupShown[0]){ dismissAccentPopup(); popupShown[0]=false; }' in key
 assert "b.setOnClickListener(v->{ if(accentLongPressConsumed[0])" in key and "playKeyFeedback(v); action.run();" in key
 
 # Space-triggered Android SpellChecker correction remains guarded and falls back to a literal space.
@@ -96,7 +104,6 @@ assert 'if(candidate==null){commitSpaceIfSnapshotStillCurrent(pending);return;}'
 assert 'commitText(candidate+" ",1)' in apply_auto
 
 assert "validação estática" in readme.lower() and "não houve teste" in readme.lower()
-assert 'addKey(tools,"Traduzir","Traduzir"' in ime
 assert 'private void savePersonalWordDraft()' in ime and 'personalWordEntryVisible=true' in ime
 assert 'Button copy=new Button(this);copy.setText("Guardar texto seleccionado no histórico")' not in ime
 assert 'Atalhos abertos.' in ime and 'Palavras do Utilizador aberto.' in ime
