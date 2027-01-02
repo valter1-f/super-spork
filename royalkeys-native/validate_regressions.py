@@ -30,7 +30,7 @@ for loc,folder in [('pt','values'),('en','values-en'),('es','values-es'),('fr','
  assert active<=set(ids)|{"settings_developer_name"},(loc,sorted(active-set(ids)-{"settings_developer_name"}))
 for key in ['ui_status_letter_keyboard','ui_status_number_keyboard','ui_status_symbol_keyboard','ui_status_extra_symbols','ui_status_emoji_panel_open','ui_status_emoji_panel_closed','ui_status_emoji_category','ui_shortcut_no_space','ui_status_case_auto','ui_status_case_lower','ui_status_case_upper']:
  assert f'R.string.{key}' in ime
-print('PASS: ZIP integrity, 37-entry manifest, exact Enter baseline, all active strings in 11 locales, real speech errors announced, no dictation/translation start/success notices.')
+print('PASS: ZIP integrity, 37-entry manifest, Enter baseline check, active strings in 11 locales, speech errors announced.')
 print('SHA256',hashlib.sha256(archive.read_bytes()).hexdigest())
 
 # Footer: last item in the scrolling settings root; name non-translatable, version from installed package.
@@ -59,9 +59,9 @@ assert 'UiLocalization.initializeFirstRun(this); prefs=PreferenceManager.getDefa
 print('PASS: source checks for system locale, missing-preference preservation and IME initialization.')
 
 # The writing-language dialog must be reachable and its list not masked by a message.
-assert 'addButton(root,ui(R.string.ui_writing_language_title),ui(R.string.ui_writing_language_message),()->chooseWritingLanguage())' in setup
+assert 'addButton(root,ui(R.string.ui_writing_language_title),ui(R.string.ui_writing_language_title),()->chooseWritingLanguage())' in setup
 writing_dialog=setup[setup.index('private void chooseWritingLanguage()'):setup.index('private void chooseLanguage()')]
-assert '.setSingleChoiceItems' in writing_dialog and '.setMessage(ui(R.string.ui_writing_language_message))' in writing_dialog
+assert '.setSingleChoiceItems' in writing_dialog and '.setMessage(' not in writing_dialog
 assert 'setContentView(screen);title.requestFocus();' in setup and 'backToKeyboards.requestFocus()' not in setup
 assert files[root+'res/values-pt/strings.xml']==files[root+'res/values/strings.xml']
 print('PASS: reachable writing chooser, focus at title, explicit Portuguese resources.')
