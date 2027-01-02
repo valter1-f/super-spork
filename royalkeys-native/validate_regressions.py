@@ -50,15 +50,9 @@ print('PASS: accessible footer placed last in scrolling settings, non-translatab
 assert "applicationId 'com.royalkeys.vf'" in files['RoyalKeys/app/build.gradle']
 assert "namespace 'mz.valterfernandomanuessa.royalkeys'" in files['RoyalKeys/app/build.gradle']
 
-# First-run device locale initialization: eleven supported language mappings, English fallback, preserve saved preferences.
-assert 'PREF_FIRST_LOCALE_SETUP="first_locale_setup_done"' in ui
-assert 'findSupportedDeviceLanguage(context)' in ui and 'supported==null?"en":supported' in ui
+# Startup coverage is additionally exercised by the first-run behavior test.
+assert 'Resources.getSystem().getConfiguration()' in ui and 'locales.get(0)' in ui
 assert 'if(!prefs.contains(PREF_UI_LANGUAGE))edit.putString(PREF_UI_LANGUAGE,language);' in ui
-assert 'if(!prefs.contains("writing_locale"))edit.putString("writing_locale",writing);' in ui
-assert 'edit.putBoolean(PREF_FIRST_LOCALE_SETUP,true).commit();' in ui
-assert 'getLocales()' in ui and 'locales.get(0)' in ui
-assert 'info.firstInstallTime==info.lastUpdateTime' in ui and 'fresh?findSupportedDeviceLanguage(context):"pt"' in ui
-assert 'String[] DEVICE_LANGUAGE_CODES={"pt","en","es","fr","ar","hi","bn","km","fa","id","uk"}' in ui
-assert 'String[] WRITING_LOCALES={"pt-PT","en-US","es-ES","fr-FR","ar","hi-IN","bn-BD","km-KH","fa-IR","id-ID","uk-UA"}' in ui
+assert 'if(!prefs.contains("writing_locale"))edit.putString("writing_locale",writingLocaleForLanguage(language));' in ui
 assert 'UiLocalization.initializeFirstRun(this); prefs=PreferenceManager.getDefaultSharedPreferences(this)' in ime
-print('PASS: first-run locale detection covers all 11 supported languages, English fallback and preserves saved preferences.')
+print('PASS: source checks for system locale, missing-preference preservation and IME initialization.')
