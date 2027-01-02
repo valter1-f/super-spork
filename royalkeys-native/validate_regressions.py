@@ -168,6 +168,23 @@ assert 'private void commitAccentVariant(String value)' in ime
 print("RoyalKeys packaged ZIP regression checks passed: 25 entries, exact Enter baseline, emoji guidance, guarded direct translation, concise panels/clipboard labels, accent activation, and guarded Space-triggered SpellChecker autocorrection with literal-space fallback.")
 
 # Writing-language coverage: persisted selector IDs, Unicode rows, explicit spell locale,
+# RTL row direction, and unchanged Enter baseline. Ensure normal alphabetic mode actually
+# obtains its rows from writingLetters(), while symbol/digit/phone precedence stays intact.
+rows_source = ime[ime.index("String[][] rows="):ime.index(";", ime.index("String[][] rows="))]
+assert "phoneField?phoneDigits" in rows_source
+assert "digitsOnly?new String[][]" in rows_source
+assert "symbols?(moreSymbols?extraSymbols:digits)" in rows_source
+assert rows_source.endswith(":writingLetters())"), rows_source
+assert "private String[][] writingLetters()" in ime
+writing_method = method_body(ime, "private String[][] writingLetters()")
+for locale in ("uk-UA", "fr-FR", "id-ID", "ar", "fa-IR", "hi-IN", "bn-BD", "km-KH"):
+    assert f'"{locale}".equals(writingLocale)' in writing_method, locale
+assert 'if("hi-IN".equals(writingLocale))return new String[][]{{"ौ","ै","ा","ी","ू","ब","ह","ग","द","ज","ड","़"},{"ो","े","्","ि","ु","प","र","क","त","च","ट"},{"⇧","अ","आ","इ","ई","उ","म","न","व","ल","स","⌫"}};' in writing_method
+assert 'if("ar".equals(writingLocale))return new String[][]{{"ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج","د"},{"ش","س","ي","ب","ل","ا","ت","ن","م","ك","ط"},{"⇧","ئ","ء","ؤ","ر","لا","ى","ة","و","ز","ظ","⌫"}};' in writing_method
+assert 'if("fa-IR".equals(writingLocale))return new String[][]{{"ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج","چ"},{"ش","س","ی","ب","ل","ا","ت","ن","م","ک","گ"},{"ظ","ط","ز","ر","ذ","د","پ","و","⌫"}};' in writing_method
+assert 'line.setLayoutDirection(View.LAYOUT_DIRECTION_RTL)' in ime
+assert "writingLetters()" not in ime[ime.index("String[][] rows="):ime.index("private String[][] writingLetters()")].split("String[][] rows=")[0]
+# Writing-language coverage: persisted selector IDs, Unicode rows, explicit spell locale,
 # RTL row direction, and unchanged Enter baseline.
 setup = files["RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/SetupActivity.java"]
 for locale in ("id-ID", "ar", "hi-IN", "fa-IR", "bn-BD", "km-KH"):
