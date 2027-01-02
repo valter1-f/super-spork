@@ -49,11 +49,6 @@ As letras, fileiras de teclas, símbolos e layouts não são traduzidos: continu
 Os caminhos de inserção de ditado e correção Mistral agora obtêm os avisos sobre campo perdido, texto vazio, modelo/chave indisponível e falha de correção de recursos localizados. Os retornos fixos da função de erros do reconhecimento de voz também usam recursos PT/EN. A verificação de regressão bloqueia as frases portuguesas antigas nesses caminhos e valida que todos os IDs adicionados existem nos dois catálogos.
 
 
-### Ditado silencioso
+### Avisos do ditado e da tradução
 
-O fluxo de ditado não apresenta Toasts nem avisos de estado/erro. Falha de reconhecimento, indisponibilidade de chave/modelo ou impossibilidade de inserir o resultado deixam o texto sem alteração e não interrompem o utilizador. Os avisos da ação manual Traduzir permanecem separados.
-
-
-### Tradução sem avisos de erro
-
-A tradução direta do campo não apresenta aviso ao iniciar nem mensagens de erro/cancelamento. Se não puder concluir, deixa o texto original intacto e não mostra aviso. Depois de substituir o texto com sucesso, apresenta apenas “Tradução concluída.” (PT) ou “Translation complete.” (EN). O ditado permanece silencioso.
+Os avisos de erro existentes são mantidos. Não há anúncio de início do ditado nem aviso de conclusão após a tradução; o aviso de início da tradução também foi retirado.

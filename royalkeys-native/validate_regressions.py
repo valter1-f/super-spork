@@ -59,7 +59,7 @@ assert 'l10n_ime_001' in ime and 'Translate the active field text with Mistral i
 assert "@Override public void onFinishInput(){inputGeneration++;" in ime
 assert "private void applyActiveTextTranslation(" in ime
 apply = ime[ime.index("private void applyActiveTextTranslation"):ime.index("private void refreshOptionsRow")]
-for phrase in ("getCurrentInputConnection()!=capturedConnection", "generation!=inputGeneration", "captureActiveText()", "captured.text.equals(verified.text)", "captured.selectionStart!=verified.selectionStart", "captured.selectionEnd!=verified.selectionEnd", "capturedConnection.setSelection(0,captured.text.length())", "capturedConnection.commitText(translated,1)"):
+for phrase in ("getCurrentInputConnection()!=capturedConnection", "generation!=inputGeneration", "captureActiveText()", "captured.text.equals(verified.text)", "captured.selectionStart!=verified.selectionStart", "captured.selectionEnd!=verified.selectionEnd", "capturedConnection.setSelection(0,captured.text.length())", "capturedConnection.commitText(translated,1)", "ui(R.string.l10n_ime_021)"):
     assert phrase in apply, phrase
 assert "showTranslationReview" not in ime and "reviewField" not in ime and "translationProgressView" not in ime
 assert "MistralClient.translate(token,model,captured.text,targetLanguage)" in ime
@@ -254,21 +254,35 @@ print("Mistral API-key creation browser launch and fallback checks passed.")
 assert "settings_enable_keyboard" in files["RoyalKeys/app/src/main/res/values/strings.xml"]
 assert "settings_enable_keyboard" in files["RoyalKeys/app/src/main/res/values-en/strings.xml"]
 print("PT/EN interface localization selector and scoped text resources verified in packaged ZIP.")
-# Translation reports success only after commit; all failures/cancellations are silent.
+# Final audit: Mistral/dictation notices and speech error fixed messages must use localized resources.
+for legacy in (
+    'O campo activo mudou ou não pôde ser confirmado; o ditado não foi inserido.',
+    'Não há texto para corrigir.',
+    'Escolhe primeiro um modelo Mistral nas definições.',
+    'Não foi possível ler a chave cifrada.',
+    'Guarda a tua chave API Mistral nas definições.',
+    'O campo activo mudou; a correcção não foi inserida.',
+    'Falha na correção Mistral. Verifica a chave, o modelo, a ligação ou os limites da conta.',
+    'Falha na gravação de áudio', 'O reconhecimento de voz foi interrompido',
+    'É necessária a permissão do microfone', 'Verifica a ligação à Internet e tenta novamente',
+    'Não foi reconhecida fala; tenta novamente', 'O reconhecimento de voz está ocupado',
+    'Erro no serviço de voz', 'Não foi detetada fala', 'Falha no reconhecimento de voz'):
+    assert legacy not in ime, f'Unlocalized legacy message: {legacy}'
+for rid in range(85, 102):
+    assert f'R.string.l10n_ime_{rid:03d}' in ime
+    assert f'<string name="l10n_ime_{rid:03d}"' in files['RoyalKeys/app/src/main/res/values/strings.xml']
+    assert f'<string name="l10n_ime_{rid:03d}"' in files['RoyalKeys/app/src/main/res/values-en/strings.xml']
+print('Final PT/EN audit passed: dictation/Mistral and speech-error fixed messages resolve through both locale resources.')
+
+# Preserve existing error notices; suppress translation start and success notices.
 translation = ime[ime.index("private void beginActiveTextTranslation()"):ime.index("private void refreshOptionsRow")]
-assert "say(" not in translation[:translation.index("private void applyActiveTextTranslation")]
-assert "say(" not in translation[translation.index("private void applyActiveTextTranslation"):].replace("say(ui(R.string.l10n_ime_102))", "")
-assert "say(ui(R.string.l10n_ime_102))" in translation
-assert 'name="l10n_ime_102"' in files['RoyalKeys/app/src/main/res/values/strings.xml']
-assert 'name="l10n_ime_102"' in files['RoyalKeys/app/src/main/res/values-en/strings.xml']
-for rid in range(14,24):
-    assert f'l10n_ime_{rid:03d}' not in ime
-    assert f'name="l10n_ime_{rid:03d}"' not in files['RoyalKeys/app/src/main/res/values/strings.xml']
-    assert f'name="l10n_ime_{rid:03d}"' not in files['RoyalKeys/app/src/main/res/values-en/strings.xml']
-dictation = ime[ime.index("private void offerDictation("):ime.index("private String speechError(")]
-assert "say(" not in dictation and "TransientNoticeQueue.post" not in dictation and "notifyUi(" not in dictation
-assert "startSpeechAfterPermission(){if(secureField)return;if(!SpeechRecognizer.isRecognitionAvailable(this)){return;}" in ime
-setup = files["RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/SetupActivity.java"]
-permission_result = setup[setup.index("@Override public void onRequestPermissionsResult"): ]
-assert "settings_mic_denied" not in permission_result
-print("Silent dictation and success-only translation checks passed.")
+assert "l10n_ime_018" not in translation
+for rid in [14,15,16,17,19,20,21,22,23]: assert f'l10n_ime_{rid:03d}' in translation
+assert translation.count("say(") == 12
+assert 'name="l10n_ime_018"' not in files['RoyalKeys/app/src/main/res/values/strings.xml']
+assert 'name="l10n_ime_018"' not in files['RoyalKeys/app/src/main/res/values-en/strings.xml']
+dictation=ime[ime.index("private void offerDictation("):ime.index("private String speechError(")]
+assert "l10n_ime_085" in dictation and "l10n_ime_092" in dictation
+assert "public void onReadyForSpeech(Bundle p){}" in dictation and "public void onBeginningOfSpeech(){}" in dictation
+assert "settings_mic_denied" in files["RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/SetupActivity.java"]
+print("Error notices retained, translation start and success notices absent; no speech-start callbacks.")

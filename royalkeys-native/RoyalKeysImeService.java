@@ -222,37 +222,38 @@ public final class RoyalKeysImeService extends InputMethodService {
     private void beginActiveTextTranslation(){
         if(secureField)return;
         final ActiveTextSnapshot captured=captureActiveText();
-        if(captured==null)return;
+        if(captured==null){say(ui(R.string.l10n_ime_014));return;}
         final String model=prefs.getString("mistral_model","");final String token;
-        try{token=MistralKeyStore.load(this);}catch(Exception failure){return;}
-        if(token.isEmpty()||model.isEmpty())return;
+        try{token=MistralKeyStore.load(this);}catch(Exception failure){say(ui(R.string.l10n_ime_015));return;}
+        if(token.isEmpty()){say(ui(R.string.l10n_ime_016));return;}
+        if(model.isEmpty()){say(ui(R.string.l10n_ime_017));return;}
         final long generation=inputGeneration;final InputConnection capturedConnection=getCurrentInputConnection();
         final String targetLanguage=translationTargetLanguage();
         new Thread(()->{try{
             String translated=MistralClient.translate(token,model,captured.text,targetLanguage);
-            if(translated==null||translated.trim().isEmpty())return;
+            if(translated==null||translated.trim().isEmpty())throw new Exception("empty translation");
             mainHandler.post(()->applyActiveTextTranslation(translated,captured,capturedConnection,generation));
-        }catch(Exception ignored){}}).start();
+        }catch(Exception failure){mainHandler.post(()->{if(generation==inputGeneration&&!secureField&&getCurrentInputConnection()==capturedConnection)say(ui(R.string.l10n_ime_019));});}}).start();
     }
     private void applyActiveTextTranslation(String translated,ActiveTextSnapshot captured,InputConnection capturedConnection,long generation){
-        if(generation!=inputGeneration||secureField||capturedConnection==null||getCurrentInputConnection()!=capturedConnection)return;
+        if(generation!=inputGeneration||secureField||capturedConnection==null||getCurrentInputConnection()!=capturedConnection){say(ui(R.string.l10n_ime_020));return;}
         ActiveTextSnapshot current=captureActiveText();
-        if(current==null||!captured.text.equals(current.text)||captured.selectionStart!=current.selectionStart||captured.selectionEnd!=current.selectionEnd)return;
+        if(current==null||!captured.text.equals(current.text)||captured.selectionStart!=current.selectionStart||captured.selectionEnd!=current.selectionEnd){say(ui(R.string.l10n_ime_021));return;}
         boolean batch=false,selectionChanged=false;
         try{
             batch=capturedConnection.beginBatchEdit();
-            if(getCurrentInputConnection()!=capturedConnection||generation!=inputGeneration)return;
+            if(getCurrentInputConnection()!=capturedConnection||generation!=inputGeneration){say(ui(R.string.l10n_ime_020));return;}
             ActiveTextSnapshot verified=captureActiveText();
-            if(verified==null||!captured.text.equals(verified.text)||captured.selectionStart!=verified.selectionStart||captured.selectionEnd!=verified.selectionEnd)return;
-            if(!capturedConnection.setSelection(0,captured.text.length()))return;
+            if(verified==null||!captured.text.equals(verified.text)||captured.selectionStart!=verified.selectionStart||captured.selectionEnd!=verified.selectionEnd){say(ui(R.string.l10n_ime_021));return;}
+            if(!capturedConnection.setSelection(0,captured.text.length())){say(ui(R.string.l10n_ime_022));return;}
             selectionChanged=true;
             if(!capturedConnection.commitText(translated,1)){
                 capturedConnection.setSelection(captured.selectionStart,captured.selectionEnd);selectionChanged=false;
-                return;
+                say(ui(R.string.l10n_ime_023));return;
             }
-        }catch(RuntimeException failure){if(selectionChanged)try{capturedConnection.setSelection(captured.selectionStart,captured.selectionEnd);}catch(RuntimeException ignored){}return;}
+        }catch(RuntimeException failure){if(selectionChanged)try{capturedConnection.setSelection(captured.selectionStart,captured.selectionEnd);}catch(RuntimeException ignored){}say(ui(R.string.l10n_ime_023));return;}
         finally{if(batch)try{capturedConnection.endBatchEdit();}catch(RuntimeException ignored){}}
-        trackedSelStart=trackedSelEnd=expectedCursor=-1;inspectEditorContext();say(ui(R.string.l10n_ime_102));
+        trackedSelStart=trackedSelEnd=expectedCursor=-1;inspectEditorContext();
     }
     private void refreshOptionsRow(){
         if(root==null||!optionsExpanded||secureField)return;
@@ -957,38 +958,38 @@ public final class RoyalKeysImeService extends InputMethodService {
         if(secureField)return;if(text==null||text.trim().isEmpty())return;
         String dictated=formatDictation(text);
         if(!canOfferMistralCorrection()){
-            insertDictationIntoCapturedHost(dictated);
+            if(!insertDictationIntoCapturedHost(dictated))say(ui(R.string.l10n_ime_085));
             return;
         }
         correctDictation(dictated);
     }
     private void correctDictation(String dictated){
         if(secureField||!prefs.getBoolean("mistral_correction",false)){
-            insertDictationIntoCapturedHost(dictated);
+            if(!insertDictationIntoCapturedHost(dictated))say(ui(R.string.l10n_ime_085));
             return;
         }
         final String model=prefs.getString("mistral_model","");
         final boolean keepEmoji=prefs.getBoolean("mistral_keep_emojis",false);
         final String text=dictated;
-        if(text.trim().isEmpty())return;
-        if(model.isEmpty())return;
+        if(text.trim().isEmpty()){say(ui(R.string.l10n_ime_086));return;}
+        if(model.isEmpty()){say(ui(R.string.l10n_ime_087));return;}
         final String token;
-        try{token=MistralKeyStore.load(this);}catch(Exception e){return;}
-        if(token.isEmpty())return;
+        try{token=MistralKeyStore.load(this);}catch(Exception e){say(ui(R.string.l10n_ime_088));return;}
+        if(token.isEmpty()){say(ui(R.string.l10n_ime_089));return;}
         final long generation=inputGeneration;final DictationHostSnapshot captured=dictationHostSnapshot;
         new Thread(()->{try{
             String corrected=MistralClient.correct(token,model,text,keepEmoji);
             mainHandler.post(()->{
                 if(generation!=inputGeneration||captured==null||captured!=dictationHostSnapshot
                         ||!prefs.getBoolean("mistral_correction",false)||secureField){
-                    return;
+                    say(ui(R.string.l10n_ime_090));return;
                 }
-                insertDictationIntoCapturedHost(corrected);
+                if(!insertDictationIntoCapturedHost(corrected))say(ui(R.string.l10n_ime_091));
             });
-        }catch(Exception ignored){}}).start();
+        }catch(Exception e){mainHandler.post(()->say(ui(R.string.l10n_ime_092)));}}).start();
     }
     public void onMicrophonePermissionGranted(){mainHandler.postDelayed(()->{if(!secureField)startSpeechAfterPermission();},350);}
-    public void startSpeechAfterPermission(){if(secureField)return;if(!SpeechRecognizer.isRecognitionAvailable(this)){return;}stopRecognizer();recognizer=SpeechRecognizer.createSpeechRecognizer(this);recognizer.setRecognitionListener(new RecognitionListener(){public void onReadyForSpeech(Bundle p){}public void onBeginningOfSpeech(){}public void onRmsChanged(float r){}public void onBufferReceived(byte[] b){}public void onEndOfSpeech(){}public void onError(int e){stopRecognizer();}public void onResults(Bundle b){ArrayList<String>a=b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);if(!secureField&&a!=null&&!a.isEmpty())offerDictation(a.get(0));stopRecognizer();}public void onPartialResults(Bundle b){}public void onEvent(int t,Bundle p){}});Intent i=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);i.putExtra(RecognizerIntent.EXTRA_LANGUAGE,speechLocale);i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE,speechLocale);i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS,false);try{recognizer.startListening(i);}catch(Exception e){stopRecognizer();}}
+    public void startSpeechAfterPermission(){if(secureField)return;if(!SpeechRecognizer.isRecognitionAvailable(this)){say(ui(R.string.ui_speech_unavailable));return;}stopRecognizer();recognizer=SpeechRecognizer.createSpeechRecognizer(this);recognizer.setRecognitionListener(new RecognitionListener(){public void onReadyForSpeech(Bundle p){}public void onBeginningOfSpeech(){}public void onRmsChanged(float r){}public void onBufferReceived(byte[] b){}public void onEndOfSpeech(){}public void onError(int e){stopRecognizer();}public void onResults(Bundle b){ArrayList<String>a=b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);if(!secureField&&a!=null&&!a.isEmpty())offerDictation(a.get(0));stopRecognizer();}public void onPartialResults(Bundle b){}public void onEvent(int t,Bundle p){}});Intent i=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);i.putExtra(RecognizerIntent.EXTRA_LANGUAGE,speechLocale);i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE,speechLocale);i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS,false);try{recognizer.startListening(i);}catch(Exception e){stopRecognizer();}}
     private String speechError(int e){switch(e){case SpeechRecognizer.ERROR_AUDIO:return ui(R.string.l10n_ime_093);case SpeechRecognizer.ERROR_CLIENT:return ui(R.string.l10n_ime_094);case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS:return ui(R.string.l10n_ime_095);case SpeechRecognizer.ERROR_NETWORK:case SpeechRecognizer.ERROR_NETWORK_TIMEOUT:return ui(R.string.l10n_ime_096);case SpeechRecognizer.ERROR_NO_MATCH:return ui(R.string.l10n_ime_097);case SpeechRecognizer.ERROR_RECOGNIZER_BUSY:return ui(R.string.l10n_ime_098);case SpeechRecognizer.ERROR_SERVER:return ui(R.string.l10n_ime_099);case SpeechRecognizer.ERROR_SPEECH_TIMEOUT:return ui(R.string.l10n_ime_100);default:return ui(R.string.l10n_ime_101);}}
     @Override public void onStartInput(EditorInfo attribute,boolean restarting){super.onStartInput(attribute,restarting);shifted="upper".equals(prefs.getString("case_mode","auto"));refreshSystemHapticsSetting();inputGeneration++;pendingAutoCorrection=null;closeSpellChecker();clearLearningToken();secureField=isSecure(attribute);int fieldClass=attribute==null?0:(attribute.inputType&android.text.InputType.TYPE_MASK_CLASS);int fieldVariation=attribute==null?0:(attribute.inputType&android.text.InputType.TYPE_MASK_VARIATION);phoneField=attribute!=null&&fieldClass==android.text.InputType.TYPE_CLASS_PHONE;boolean emailOrWeb=fieldClass==android.text.InputType.TYPE_CLASS_TEXT&&(fieldVariation==android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS||fieldVariation==android.text.InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS||fieldVariation==android.text.InputType.TYPE_TEXT_VARIATION_URI||fieldVariation==android.text.InputType.TYPE_TEXT_VARIATION_WEB_EDIT_TEXT);learningAllowedField=attribute!=null&&!secureField&&fieldClass==android.text.InputType.TYPE_CLASS_TEXT&&!emailOrWeb&&!phoneField;suggestionsAllowedField=learningAllowedField;if(secureField){pendingDictation="";}digitsOnly=attribute!=null&&!secureField&&!phoneField&&(attribute.inputType&android.text.InputType.TYPE_MASK_CLASS)==android.text.InputType.TYPE_CLASS_NUMBER;if(secureField){symbols=false;emojiMode=false;stopRecognizer();}if(phoneField){symbols=true;digitsOnly=false;moreSymbols=false;emojiMode=false;}else digitsOnly=false;if(attribute!=null&&(attribute.inputType&android.text.InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS)!=0)shifted=true;trackedSelStart=attribute==null?-1:attribute.initialSelStart;trackedSelEnd=attribute==null?-1:attribute.initialSelEnd;inspectEditorContext();if(root!=null)buildKeyboard();}
     @Override public void onUpdateSelection(int oldSelStart,int oldSelEnd,int newSelStart,int newSelEnd,int candidatesStart,int candidatesEnd){super.onUpdateSelection(oldSelStart,oldSelEnd,newSelStart,newSelEnd,candidatesStart,candidatesEnd);boolean expected=newSelStart==newSelEnd&&expectedCursor>=0&&newSelStart==expectedCursor;trackedSelStart=newSelStart;trackedSelEnd=newSelEnd;if(expected){cursorAtEnd=cursorAtEnd&&newSelStart>=0;}else{expectedCursor=-1;clearLearningToken();inspectEditorContext();refreshLetterLabels();}refreshOptionsRow();}
