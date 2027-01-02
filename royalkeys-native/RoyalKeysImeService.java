@@ -730,7 +730,7 @@ public final class RoyalKeysImeService extends InputMethodService {
     private boolean ensureSpellSession(){
         if(spellSession!=null)return true;
         TextServicesManager tsm=(TextServicesManager)getSystemService(TEXT_SERVICES_MANAGER_SERVICE);if(tsm==null)return false;
-        try{spellSession=tsm.newSpellCheckerSession(Locale.forLanguageTag(writingLocale),null,new SpellCheckerSession.SpellCheckerSessionListener(){
+        try{spellSession=tsm.newSpellCheckerSession(null,Locale.forLanguageTag(writingLocale),new SpellCheckerSession.SpellCheckerSessionListener(){
             public void onGetSuggestions(SuggestionsInfo[] results){mainHandler.post(()->{
                 PendingAutoCorrection pending=pendingAutoCorrection;
                 if(pending!=null&&results!=null&&results.length>0&&results[0]!=null&&pending.sequence==results[0].getSequence()){
