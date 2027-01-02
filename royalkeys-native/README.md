@@ -52,3 +52,8 @@ Os caminhos de inserção de ditado e correção Mistral agora obtêm os avisos 
 ### Avisos do ditado e da tradução
 
 Os avisos de erro existentes são mantidos. Não há anúncio de início do ditado nem aviso de conclusão após a tradução; o aviso de início da tradução também foi retirado.
+
+
+### Anúncios de erro do ditado
+
+Os erros devolvidos pelo reconhecedor de voz e as falhas ao iniciar o reconhecimento são anunciados com a mensagem correspondente, salvo em campos seguros. O código não anuncia o início do ditado nem o sucesso da tradução.

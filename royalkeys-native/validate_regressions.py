@@ -286,3 +286,19 @@ assert "l10n_ime_085" in dictation and "l10n_ime_092" in dictation
 assert "public void onReadyForSpeech(Bundle p){}" in dictation and "public void onBeginningOfSpeech(){}" in dictation
 assert "settings_mic_denied" in files["RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/SetupActivity.java"]
 print("Error notices retained, translation start and success notices absent; no speech-start callbacks.")
+
+# Real speech recognizer errors must be announced to the user, not discarded.
+recognition = ime[ime.index("public void startSpeechAfterPermission()"):ime.index("private String speechError(")]
+assert "public void onError(int e){String error=speechError(e);stopRecognizer();if(!secureField)say(error);}" in recognition
+assert "if(!secureField)say(speechError(SpeechRecognizer.ERROR_CLIENT));" in recognition
+assert "speechError(e)" in recognition and "say(ui(R.string.ui_speech_unavailable))" in recognition
+print("Speech recognizer error callbacks announce the mapped localized error; start/success notices remain absent.")
+
+# Report actual recognizer errors; keep start/success announcements absent.
+recognition = ime[ime.index("public void startSpeechAfterPermission()"):ime.index("private String speechError(")]
+assert "public void onError(int e){String error=speechError(e);stopRecognizer();if(!secureField)say(error);}" in recognition
+assert "if(!secureField)say(speechError(SpeechRecognizer.ERROR_CLIENT));" in recognition
+assert "say(ui(R.string.ui_speech_unavailable))" in recognition
+translation = ime[ime.index("private void beginActiveTextTranslation()"):ime.index("private void refreshOptionsRow")]
+assert "l10n_ime_018" not in translation
+print("Speech errors are announced; dictation-start and translation-start/success notices remain absent.")
