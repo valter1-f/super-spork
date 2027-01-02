@@ -9,7 +9,7 @@ archive = base / "royalkeys-native-project.zip"
 with zipfile.ZipFile(archive) as zf:
     assert zf.testzip() is None, "Corrupt source archive"
     names = zf.namelist()
-    assert len(names) == 25 and len(set(names)) == 25, f"Expected 25 unique files, got {len(names)}"
+    assert len(names) == 27 and len(set(names)) == 27, f"Expected 27 unique files, got {len(names)}"
     expected = {
         "RoyalKeys/README.md", "RoyalKeys/app/build.gradle", "RoyalKeys/app/src/main/AndroidManifest.xml",
         "RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/MistralClient.java",
@@ -19,13 +19,14 @@ with zipfile.ZipFile(archive) as zf:
         "RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/RoyalKeysImeService.java",
         "RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/SetupActivity.java",
         "RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/TransientNoticeQueue.java",
+        "RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/UiLocalization.java",
         "RoyalKeys/app/src/main/res/drawable/ic_royalkeys_foreground.xml",
         "RoyalKeys/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
         "RoyalKeys/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml",
         "RoyalKeys/app/src/main/res/mipmap-hdpi/ic_launcher.png", "RoyalKeys/app/src/main/res/mipmap-mdpi/ic_launcher.png",
         "RoyalKeys/app/src/main/res/mipmap-xhdpi/ic_launcher.png", "RoyalKeys/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
         "RoyalKeys/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png", "RoyalKeys/app/src/main/res/values/royalkeys_icon_colors.xml",
-        "RoyalKeys/app/src/main/res/values/strings.xml", "RoyalKeys/app/src/main/res/xml/method.xml",
+        "RoyalKeys/app/src/main/res/values/strings.xml", "RoyalKeys/app/src/main/res/values-en/strings.xml", "RoyalKeys/app/src/main/res/xml/method.xml",
         "RoyalKeys/assets/royalkeys-icon.svg", "RoyalKeys/build.gradle", "RoyalKeys/gradle.properties", "RoyalKeys/settings.gradle",
     }
     assert set(names) == expected, "Unexpected/missing packaged project files"
@@ -54,33 +55,33 @@ assert "extracted.selectionStart>=extracted.selectionEnd" not in capture
 assert "extracted.selectionStart!=extracted.selectionEnd" not in capture
 assert "getSelectedText(" not in capture
 assert "extracted.startOffset!=0" in capture and "extracted.partialStartOffset!=-1" in capture
-assert "Traduzir o texto do campo activo com Mistral" in ime
+assert 'l10n_ime_001' in ime and 'Translate the active field text with Mistral into ' in files["RoyalKeys/app/src/main/res/values-en/strings.xml"]
 assert "@Override public void onFinishInput(){inputGeneration++;" in ime
 assert "private void applyActiveTextTranslation(" in ime
 apply = ime[ime.index("private void applyActiveTextTranslation"):ime.index("private void refreshOptionsRow")]
-for phrase in ("getCurrentInputConnection()!=capturedConnection", "generation!=inputGeneration", "captureActiveText()", "captured.text.equals(verified.text)", "captured.selectionStart!=verified.selectionStart", "captured.selectionEnd!=verified.selectionEnd", "capturedConnection.setSelection(0,captured.text.length())", "capturedConnection.commitText(translated,1)", "O texto ou cursor mudou; tradução cancelada."):
+for phrase in ("getCurrentInputConnection()!=capturedConnection", "generation!=inputGeneration", "captureActiveText()", "captured.text.equals(verified.text)", "captured.selectionStart!=verified.selectionStart", "captured.selectionEnd!=verified.selectionEnd", "capturedConnection.setSelection(0,captured.text.length())", "capturedConnection.commitText(translated,1)", "ui(R.string.l10n_ime_021)"):
     assert phrase in apply, phrase
 assert "showTranslationReview" not in ime and "reviewField" not in ime and "translationProgressView" not in ime
 assert "MistralClient.translate(token,model,captured.text,targetLanguage)" in ime
 assert 'prefs.getString("translation_target_language",DEFAULT_TRANSLATION_TARGET_LANGUAGE)' in ime
-assert 'addKey(tools,"Traduzir","Traduzir"' in ime
+assert 'addKey(tools,ui(R.string.l10n_ime_000),ui(R.string.l10n_ime_000)' in ime
 
 # Concise, exact panel headings and no action-prefix for clipboard item labels.
 clip = ime[ime.index("private void showClipboardItems"):ime.index("private void onCreate") ] if "private void onCreate" in ime[ime.index("private void showClipboardItems"): ] else ime[ime.index("private void showClipboardItems"):ime.index("private void say(")]
-assert 'title.setText("Área de Transferência")' in clip
-assert 'title.setContentDescription("Área de Transferência")' in clip
-assert 'empty.setText("Histórico vazio.")' in clip
+assert 'title.setText(ui(R.string.ui_clipboard_title))' in clip
+assert 'title.setContentDescription(ui(R.string.ui_clipboard_title))' in clip
+assert 'empty.setText(ui(R.string.l10n_ime_024))' in clip
 assert 'b.setText(item);' in clip and 'b.setContentDescription(item);' in clip
 for forbidden in ("toque num item", "toca para inserir", "Colar item guardado:", "toque num item para inserir"):
     assert forbidden not in clip, forbidden
-assert 'clear.setText("Limpar")' in clip and 'clear.setContentDescription("Limpar")' in clip
+assert 'clear.setText(ui(R.string.l10n_ime_029))' in clip and 'clear.setContentDescription(ui(R.string.l10n_ime_029))' in clip
 shortcuts = ime[ime.index("private void showTextShortcuts"):ime.index("private void showPersonalWords")]
 shortcuts += ime[ime.index("private void addShortcutEntryPanel"):ime.index("private android.widget.EditText activeShortcutInput")]
-assert 'title.setText("Atalhos")' in shortcuts and 'title.setContentDescription("Atalhos")' in shortcuts
-assert 'addKey(actions,"Guardar","Guardar"' in shortcuts
+assert 'title.setText(ui(R.string.l10n_ime_051))' in shortcuts and 'title.setContentDescription(ui(R.string.l10n_ime_051))' in shortcuts
+assert 'addKey(actions,ui(R.string.l10n_ime_052),ui(R.string.l10n_ime_052)' in shortcuts
 assert "Crie uma abreviatura" not in shortcuts and "expansão automática ao escrever" not in shortcuts
 personal = ime[ime.index("private void showPersonalWords"):ime.index("private void confirmRemovePersonalWord")]
-assert 'title.setText("Palavras do Utilizador")' in personal and 'title.setContentDescription("Palavras do Utilizador")' in personal
+assert 'title.setText(ui(R.string.l10n_ime_067))' in personal and 'title.setContentDescription(ui(R.string.l10n_ime_067))' in personal
 assert 'Gerir palavras pessoais guardadas localmente' not in personal
 assert 'Adicione manualmente uma palavra de cada vez' not in personal
 
@@ -107,7 +108,7 @@ assert 'commitText(candidate+" ",1)' in apply_auto
 assert "validação estática" in readme.lower() and "não houve teste" in readme.lower()
 assert 'private void savePersonalWordDraft()' in ime and 'personalWordEntryVisible=true' in ime
 assert 'Button copy=new Button(this);copy.setText("Guardar texto seleccionado no histórico")' not in ime
-assert 'Atalhos abertos.' in ime and 'Palavras do Utilizador aberto.' in ime
+assert 'ui(R.string.l10n_ime_035)' in ime and 'ui(R.string.l10n_ime_066)' in ime
 assert "exactamente 1 emoji Unicode imediatamente depois de cada palavra" in client
 assert "Estou feliz 😊 hoje vou à praia 🏖️ com amigos 👥." in client
 assert "Nunca agrupes emojis no fim" in client
@@ -116,7 +117,7 @@ assert "Nunca agrupes emojis no fim" in client
 assert 'private boolean personalWordManagerVisible' in ime and 'shortcutManagerVisible' in ime
 assert 'personalWordInput.setShowSoftInputOnFocus(false)' in ime
 assert 'personalWordInput.setOnFocusChangeListener' not in ime
-assert 'personalWordInput.setContentDescription("Campo para escrever uma palavra pessoal usando o teclado RoyalKeys")' in ime
+assert 'personalWordInput.setContentDescription(ui(R.string.l10n_ime_069))' in ime
 assert 'shortcutAbbreviationInput.setShowSoftInputOnFocus(false)' in ime
 assert 'shortcutExpansionInput.setShowSoftInputOnFocus(false)' in ime
 assert 'shortcutAbbreviationInput.setOnFocusChangeListener((v,focused)->{if(focused)shortcutDraftTarget=0;});' in ime
@@ -124,12 +125,12 @@ assert 'shortcutExpansionInput.setOnFocusChangeListener((v,focused)->{if(focused
 assert 'private void commitComposerEnter()' in ime
 assert 'private void commitComposerSpace()' in ime
 assert 'private void commitComposerBoundary(String boundary)' in ime
-assert 'Campo para escrever uma palavra pessoal usando o teclado RoyalKeys' in ime
+assert 'l10n_ime_069' in ime
 assert 'private void addPersonalWordManagerPanel()' in ime and 'private void addShortcutEntryPanel()' in ime
 assert 'private void appendShortcutDraft(String text)' in ime and 'private void saveShortcutDraft()' in ime
 assert 'field.getText().replace(lo,hi,text)' in ime and 'insertPersonalWordText(value)' in ime
-assert 'addPanelButton(itemRow,"Inserir expansão"' in ime
-assert 'A palavra pode ser escrita com as teclas RoyalKeys' in ime or 'Campo para escrever uma palavra pessoal usando o teclado RoyalKeys' in ime
+assert 'addPanelButton(itemRow,ui(R.string.l10n_ime_040)' in ime
+assert 'l10n_ime_069' in ime
 assert 'Texto traduzido e substituído.' not in ime
 # Normal host backspace and its long-press repeat callback remain exactly at the established implementation.
 def digest_part(text, begin, end):
@@ -165,7 +166,7 @@ assert 'boolean activateBase=!moved[0] && !popupShown[0];' in key
 assert 'if(activateBase) v.performClick();' in key
 assert 'commitAccentVariant(value);' in ime
 assert 'private void commitAccentVariant(String value)' in ime
-print("RoyalKeys packaged ZIP regression checks passed: 25 entries, exact Enter baseline, emoji guidance, guarded direct translation, concise panels/clipboard labels, accent activation, and guarded Space-triggered SpellChecker autocorrection with literal-space fallback.")
+print("RoyalKeys packaged ZIP regression checks passed: 27 entries, exact Enter baseline, emoji guidance, guarded direct translation, concise panels/clipboard labels, accent activation, and guarded Space-triggered SpellChecker autocorrection with literal-space fallback.")
 
 # Writing-language coverage: persisted selector IDs, Unicode rows, explicit spell locale,
 # RTL row direction, and unchanged Enter baseline. Ensure normal alphabetic mode actually
@@ -197,13 +198,59 @@ assert 'line.setLayoutDirection(View.LAYOUT_DIRECTION_RTL)' in ime
 assert 'Hindi, Bengali and Khmer' in readme or 'Hindi/Bengali/Khmer' in readme
 print("RoyalKeys writing-locale coverage and locale-specific spell session checks passed.")
 
+# PT/EN selector is fully localized for its bounded scope and separated from all other locale preferences.
+ui = files["RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/UiLocalization.java"]
+assert 'PREF_UI_LANGUAGE = "ui_language"' in ui
+assert 'return "en".equals(v)?"en":"pt";' in ui
+assert "setLocale(Locale.forLanguageTag(getLanguage(context)))" in ui
+assert '<string name="app_name">RoyalKeys</string>' in files["RoyalKeys/app/src/main/res/values/strings.xml"]
+assert "chooseUiLanguage()" in setup and 'putString(UiLocalization.PREF_UI_LANGUAGE,next)' in setup
+assert 'ui_language_label' in setup and 'ui_options_accessibility' in ime
+assert 'onUiLanguageChanged()' in ime and 'refreshKeyboard();' in setup
+assert 'writing_locale' not in setup[setup.index('private void chooseUiLanguage'):setup.index('private void confirmClearLearnedWords')]
+assert 'speech_locale' not in setup[setup.index('private void chooseUiLanguage'):setup.index('private void confirmClearLearnedWords')]
+assert 'translation_target_language' not in setup[setup.index('private void chooseUiLanguage'):setup.index('private void confirmClearLearnedWords')]
+assert 'onUiLanguageChanged(){if(root==null)return;' in ime and 'personalWordDraft.append(personalWordInput.getText())' in ime
+assert 'ui(R.string.ui_write_pt)' in setup and 'ui(R.string.ui_write_en)' in setup
+assert 'buildEmojiPanel()' in ime and 'private void buildEmojiPanel()' in ime
+assert 'writingLetters()' in ime and 'private String[][] writingLetters()' in ime
+assert 'PREF_UI_LANGUAGE' in ui and 'ui_language_description' in setup
+assert "settings_enable_keyboard" in files["RoyalKeys/app/src/main/res/values/strings.xml"]
+assert "settings_enable_keyboard" in files["RoyalKeys/app/src/main/res/values-en/strings.xml"]
+assert 'ui_clipboard_title' in ime and 'l10n_ime_035' in ime and 'l10n_ime_066' in ime
+assert 'onUiLanguageChanged(){' in ime
+assert 'ui_language_portuguese' in files["RoyalKeys/app/src/main/res/values/strings.xml"]
+assert 'ui_language_english' in files["RoyalKeys/app/src/main/res/values-en/strings.xml"]
+assert "Idioma da interface" not in ime and "Interface language" not in ime
+assert 'private void chooseUiLanguage()' in setup
+assert 'ui(R.string.ui_language_label)' in setup and setup.count('chooseUiLanguage()') == 2
+assert 'putString(UiLocalization.PREF_UI_LANGUAGE,next)' in setup
+assert 'onUiLanguageChanged(){if(root==null)return;' in ime
+assert 'clipboardPanelVisible' in ime and 'showClipboardItems(loadClipboardHistory())' in ime
+assert 'personalWordDraft.append(personalWordInput.getText())' in ime
+assert 'shortcutExpansionDraft.append(shortcutExpansionInput.getText())' in ime
+# Emoji category panel is on the lower emoji action; excluded from options-above-keyboard scope.
+emoji_panel=ime[ime.index('private void buildEmojiPanel()'):ime.index('private void refreshEmojiGrid()')]
+assert 'addKey(bottom,"☺","Emojis"' in ime
+assert 'String[] labels={"Recentes","Rostos","Pessoas","Animais e natureza","Comida","Viagens","Actividades","Símbolos e bandeiras"}' in emoji_panel
+assert 'writingLetters()' in ime and 'selected_ui_locale' not in ime
+assert 'writing_locale' not in setup[setup.index('private void chooseUiLanguage'):setup.index('private void confirmClearLearnedWords')]
+assert 'speech_locale' not in setup[setup.index('private void chooseUiLanguage'):setup.index('private void confirmClearLearnedWords')]
+assert 'translation_target_language' not in setup[setup.index('private void chooseUiLanguage'):setup.index('private void confirmClearLearnedWords')]
+assert 'RoyalKeys/app/build.gradle' in names
+
 # Mistral API-key creation opens the official console outside the app.
 setup = files["RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/SetupActivity.java"]
-assert 'addButton(root,"Consultar modelos da conta"' in setup
-assert setup.index('addButton(root,"Criar chave API"') > setup.index('addButton(root,"Consultar modelos da conta"')
+assert 'addButton(root,getString(R.string.settings_query_models)' in setup
+assert setup.index('addButton(root,getString(R.string.settings_create_key)') > setup.index('addButton(root,getString(R.string.settings_query_models)')
 assert 'https://console.mistral.ai/api-keys' in setup
 assert 'intent.setPackage("com.android.chrome")' in setup and 'intent.setPackage(null)' in setup
 assert 'startActivity(intent);\n            finish();' in setup
-assert 'Não foi encontrado um navegador' in setup
+assert 'getString(R.string.settings_no_browser)' in setup
 assert 'intent.putExtra' not in setup and 'WebView' not in setup
 print("Mistral API-key creation browser launch and fallback checks passed.")
+
+# Ensure both string resources include the existing base settings catalog too.
+assert "settings_enable_keyboard" in files["RoyalKeys/app/src/main/res/values/strings.xml"]
+assert "settings_enable_keyboard" in files["RoyalKeys/app/src/main/res/values-en/strings.xml"]
+print("PT/EN interface localization selector and scoped text resources verified in packaged ZIP.")

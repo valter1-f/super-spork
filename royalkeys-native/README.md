@@ -14,7 +14,7 @@ RoyalKeys é um IME Android nativo em Java (`InputMethodService`), compilado a p
 
 ## Verificação e limites
 
-`validate_regressions.py` lê o ZIP publicado (não cópias descompactadas) e verifica a lista completa de 25 entradas, o código e os rótulos. A rotina compara literalmente `enter_baseline.txt` com o método Enter incluído no ZIP. A compilação Android é executada pelo workflow **Build RoyalKeys native Android**.
+`validate_regressions.py` lê o ZIP empacotado (não cópias descompactadas) e verifica a lista completa de 27 entradas, o código e os rótulos. A rotina compara literalmente `enter_baseline.txt` com o método Enter incluído no ZIP. A compilação Android é executada pelo workflow **Build RoyalKeys native Android**.
 
 A validação estática e o build não substituem testes no aparelho. Não houve teste com dispositivo, emulador, TalkBack ou chamada real à Mistral. A activação por pressão longa, acessibilidade, interacção com editores anfitriões e resultado do modelo precisam de validação real nesses ambientes.
 
@@ -32,3 +32,12 @@ A opção independente **Idioma de escrita** mantém a escolha local `writing_lo
 Esquemas presentes: QWERTY (pt/en/es/id), AZERTY francês, cirílico ucraniano, linhas de letras árabes baseadas no Arabic 101 e persas baseadas no conjunto principal persa; e conjuntos de caracteres Unicode Devanágari, Bengali e Khmer, rotulados como caracteres diretos. A seleção é aplicada ao teclado alfabético normal; filas de símbolos, dígitos e telefone continuam a usar os seus modos próprios. Árabe/Persa usam direção RTL nas filas alfabéticas. Shift/capitalização é relevante para alfabetos latinos/cirílico; nos alfabetos sem caixa não altera os caracteres. As teclas enviam o conteúdo Unicode seleccionado através do caminho de commit de texto já existente. Em Hindi/Bengali/Khmer, matras e sinais são caracteres directos: Android/editor pode exibir combinações, mas o RoyalKeys não implementa composição de grafemas, regras de ordem, conjunctos, reph, teclas mortas, transliteração, nem uma reprodução certificada do layout padrão completo. As filas são conjuntos compactos para escrita, não layouts completos de PC; Arabic 101/Persian são baseados em layouts conhecidos, e os demais não são declarados layouts padrão. Não se afirma suporte avançado de IME para scripts complexos.
 
 A validação é estática e o build é delegado ao workflow. Não houve validação em dispositivo, emulador ou com TalkBack.
+
+
+## Localização da interface PT/EN
+
+O idioma da interface é independente e fica guardado em `ui_language` (catálogo completo limitado a Português e English). O seletor aparece nas Definições e atualiza imediatamente o contexto de Definições e os controlos/painéis acionados pela barra superior: tradução, área de transferência, atalhos de texto e palavras pessoais. Textos, avisos, rótulos de acessibilidade e controlos desses fluxos estão localizados; a recriação da tela preserva rascunhos e preferências. Não modifica `writing_locale`, `speech_locale` ou `translation_target_language`, e não remove dados. As listas de opções de escrita nas Definições também acompanham PT/EN.
+
+As letras, fileiras de teclas, símbolos e layouts não são traduzidos: continuam sob `writing_locale`. O painel de categorias de emoji é aberto pelo botão da barra inferior, fora do escopo solicitado de opções acima do teclado; por isso os nomes das categorias permanecem em Português. As frases do ciclo de ditado são localizadas; os valores de locale usados internamente permanecem intactos.
+
+`validate_regressions.py` valida o ZIP empacotado, os recursos PT/EN, a visibilidade e persistência do seletor, escopo das traduções, independência das preferências e regressões previamente cobertas. Isto é validação estática. Não houve teste em dispositivo/emulador, TalkBack ou serviço de voz.
