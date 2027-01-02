@@ -8,7 +8,7 @@ with zipfile.ZipFile(archive) as z:
  expected={"RoyalKeys/README.md","RoyalKeys/app/build.gradle","RoyalKeys/app/src/main/AndroidManifest.xml","RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/MistralClient.java","RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/MistralKeyStore.java","RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/PersonalWordStore.java","RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/OfflineWordLearner.java","RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/RoyalKeysImeService.java","RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/SetupActivity.java","RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/TransientNoticeQueue.java","RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/UiLocalization.java","RoyalKeys/app/src/main/res/drawable/ic_royalkeys_foreground.xml","RoyalKeys/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml","RoyalKeys/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml","RoyalKeys/app/src/main/res/mipmap-hdpi/ic_launcher.png","RoyalKeys/app/src/main/res/mipmap-mdpi/ic_launcher.png","RoyalKeys/app/src/main/res/mipmap-xhdpi/ic_launcher.png","RoyalKeys/app/src/main/res/mipmap-xxhdpi/ic_launcher.png","RoyalKeys/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png","RoyalKeys/app/src/main/res/values/royalkeys_icon_colors.xml","RoyalKeys/app/src/main/res/values/strings.xml","RoyalKeys/app/src/main/res/values-en/strings.xml","RoyalKeys/app/src/main/res/xml/method.xml","RoyalKeys/assets/royalkeys-icon.svg","RoyalKeys/build.gradle","RoyalKeys/gradle.properties","RoyalKeys/settings.gradle"}
  expected|={f'RoyalKeys/app/src/main/res/{x}/strings.xml' for x in ['values-es','values-fr','values-ar','values-hi','values-bn','values-km','values-fa','values-uk','values-b+id']}
  assert set(names)==expected,(set(names)-expected,expected-set(names))
- files={n:z.read(n).decode('utf8','replace') for n in names if n.endswith(('.java','.xml','.md'))}
+ files={n:z.read(n).decode('utf8','replace') for n in names if n.endswith(('.java','.xml','.md','.gradle'))}
 root='RoyalKeys/app/src/main/';ime=files[root+'java/mz/valterfernandomanuessa/royalkeys/RoyalKeysImeService.java'];setup=files[root+'java/mz/valterfernandomanuessa/royalkeys/SetupActivity.java'];ui=files[root+'java/mz/valterfernandomanuessa/royalkeys/UiLocalization.java']
 assert (base/'enter_baseline.txt').read_text()==ime[ime.index('private int enterAction()'):ime.index('private void closeSpellChecker()')]
 assert 'public void onError(int e){String error=speechError(e);stopRecognizer();if(!secureField)say(error);}' in ime
@@ -45,3 +45,7 @@ for folder in ['values','values-en','values-es','values-fr','values-ar','values-
   assert d.get(k) and '%1$s' in d[k],(folder,k)
  assert '2027' in d['settings_copyright_notice']
 print('PASS: accessible footer placed last in scrolling settings, non-translatable developer name, installed version, 11 localized labels.')
+
+# Android application ID requested by Valter; keep Java namespace unchanged.
+assert "applicationId 'com.RoyalKeys.vf'" in files['RoyalKeys/app/build.gradle']
+assert "namespace 'mz.valterfernandomanuessa.royalkeys'" in files['RoyalKeys/app/build.gradle']
