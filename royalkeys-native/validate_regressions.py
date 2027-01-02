@@ -166,3 +166,16 @@ assert 'if(activateBase) v.performClick();' in key
 assert 'commitAccentVariant(value);' in ime
 assert 'private void commitAccentVariant(String value)' in ime
 print("RoyalKeys packaged ZIP regression checks passed: 25 entries, exact Enter baseline, emoji guidance, guarded direct translation, concise panels/clipboard labels, accent activation, and guarded Space-triggered SpellChecker autocorrection with literal-space fallback.")
+
+# Writing-language coverage: persisted selector IDs, Unicode rows, explicit spell locale,
+# RTL row direction, and unchanged Enter baseline.
+setup = files["RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/SetupActivity.java"]
+for locale in ("id-ID", "ar", "hi-IN", "fa-IR", "bn-BD", "km-KH"):
+    assert f'"{locale}"' in setup, locale
+assert 'putString("writing_locale",vals[w])' in setup
+assert 'Locale.forLanguageTag(writingLocale)' in ime
+for phrase in ('"ض"','"ص"','"ौ"','"ৌ"','"ឆ"','"q","w","e"'):
+    assert phrase in ime, phrase
+assert 'line.setLayoutDirection(View.LAYOUT_DIRECTION_RTL)' in ime
+assert 'Hindi, Bengali and Khmer' in readme or 'Hindi/Bengali/Khmer' in readme
+print("RoyalKeys writing-locale coverage and locale-specific spell session checks passed.")
