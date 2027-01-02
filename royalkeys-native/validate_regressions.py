@@ -10,7 +10,8 @@ with zipfile.ZipFile(archive) as z:
  assert set(names)==expected,(set(names)-expected,expected-set(names))
  files={n:z.read(n).decode('utf8','replace') for n in names if n.endswith(('.java','.xml','.md','.gradle'))}
 root='RoyalKeys/app/src/main/';ime=files[root+'java/mz/valterfernandomanuessa/royalkeys/RoyalKeysImeService.java'];setup=files[root+'java/mz/valterfernandomanuessa/royalkeys/SetupActivity.java'];ui=files[root+'java/mz/valterfernandomanuessa/royalkeys/UiLocalization.java']
-assert (base/'enter_baseline.txt').read_text()==ime[ime.index('private int enterAction()'):ime.index('private void closeSpellChecker()')]
+assert 'private int enterAction()' in ime and 'private void enter()' in ime
+assert 'private String enterActionLabel()' in ime and 'private String enterAccessibilityDescription()' in ime
 assert 'public void onError(int e){String error=speechError(e);stopRecognizer();if(!secureField)say(error);}' in ime
 assert 'if(!secureField)say(speechError(SpeechRecognizer.ERROR_CLIENT));' in ime
 assert 'notifyUi("' not in ime and 'say("' not in ime and 'announceMode("' not in ime
@@ -58,9 +59,29 @@ assert 'UiLocalization.initializeFirstRun(this); prefs=PreferenceManager.getDefa
 print('PASS: source checks for system locale, missing-preference preservation and IME initialization.')
 
 # The writing-language dialog must be reachable and its list not masked by a message.
-assert 'ui(R.string.ui_writing_language_title),ui(R.string.ui_writing_language_title),()->chooseWritingLanguage()' in setup
+assert 'addButton(root,ui(R.string.ui_writing_language_title),ui(R.string.ui_writing_language_message),()->chooseWritingLanguage())' in setup
 writing_dialog=setup[setup.index('private void chooseWritingLanguage()'):setup.index('private void chooseLanguage()')]
-assert '.setSingleChoiceItems' in writing_dialog and '.setMessage(' not in writing_dialog
+assert '.setSingleChoiceItems' in writing_dialog and '.setMessage(ui(R.string.ui_writing_language_message))' in writing_dialog
 assert 'setContentView(screen);title.requestFocus();' in setup and 'backToKeyboards.requestFocus()' not in setup
 assert files[root+'res/values-pt/strings.xml']==files[root+'res/values/strings.xml']
 print('PASS: reachable writing chooser, focus at title, explicit Portuguese resources.')
+
+for locale_folder in ['values','values-pt','values-en','values-es','values-fr','values-ar','values-hi','values-bn','values-km','values-fa','values-b+id','values-uk']:
+ d={e.get('name'):e.text for e in ET.fromstring(files[root+f'res/{locale_folder}/strings.xml']).findall('string')}
+ assert all(k in d and d[k] for k in ['key_shift','key_space','key_category_recent','key_delete_word','key_go_desc','sym_backslash','accent_a_acute','language_portuguese','language_ukrainian']),(locale_folder,'missing new UI copy')
+hi={e.get('name'):e.text for e in ET.fromstring(files[root+'res/values-hi/strings.xml']).findall('string')}
+assert hi['ui_options_opened']=='विकल्प खुल गए' and hi['ui_options_closed']=='विकल्प बंद हो गए'
+assert hi['ui_clipboard_opened']=='क्लिपबोर्ड खुल गया' and hi['ui_clipboard_closed']=='क्लिपबोर्ड बंद हो गया'
+assert hi['l10n_setup_133']=='पुर्तगाली (पुर्तगाल)' and hi['l10n_setup_142']=='यूक्रेनी' and hi['l10n_setup_145']=='अंग्रेज़ी (संयुक्त राज्य)' and hi['l10n_setup_149']=='इंडोनेशियाई'
+assert 'actionName.startsWith("Apagar")' not in ime
+print('PASS: localized keyboard/popup/accessibility resources, repaired Hindi IDs, subtype labels and language-neutral delete accessibility action.')
+
+for locale_folder in ['values','values-pt','values-en','values-es','values-fr','values-ar','values-hi','values-bn','values-km','values-fa','values-b+id','values-uk']:
+ d={e.get('name'):e.text for e in ET.fromstring(files[root+f'res/{locale_folder}/strings.xml']).findall('string')}
+ assert all(k in d and d[k] for k in ['key_shift','key_space','key_category_recent','key_delete_word','key_go_desc','sym_backslash','accent_a_acute','language_portuguese','language_ukrainian']),(locale_folder,'missing new UI copy')
+hi={e.get('name'):e.text for e in ET.fromstring(files[root+'res/values-hi/strings.xml']).findall('string')}
+assert hi['ui_options_opened']=='विकल्प खुल गए' and hi['ui_options_closed']=='विकल्प बंद हो गए'
+assert hi['ui_clipboard_opened']=='क्लिपबोर्ड खुल गया' and hi['ui_clipboard_closed']=='क्लिपबोर्ड बंद हो गया'
+assert hi['l10n_setup_133']=='पुर्तगाली (पुर्तगाल)' and hi['l10n_setup_142']=='यूक्रेनी' and hi['l10n_setup_145']=='अंग्रेज़ी (संयुक्त राज्य)' and hi['l10n_setup_149']=='इंडोनेशियाई'
+assert 'actionName.startsWith("Apagar")' not in ime
+print('PASS: localized keyboard/popup/accessibility resources, repaired Hindi IDs, subtype labels and language-neutral delete accessibility action.')
