@@ -57,3 +57,12 @@ Os avisos de erro existentes são mantidos. Não há anúncio de início do dita
 ### Anúncios de erro do ditado
 
 Os erros devolvidos pelo reconhecedor de voz e as falhas ao iniciar o reconhecimento são anunciados com a mensagem correspondente, salvo em campos seguros. O código não anuncia o início do ditado nem o sucesso da tradução.
+
+
+## Idiomas de interface e anúncios de erro
+
+A seleção independente de interface oferece Português, English, Español, Français, العربية, हिन्दी, বাংলা, ខ្មែរ, فارسی, Bahasa Indonesia e Українська. A interface cobre as Definições, opções superiores, painéis de área de transferência/atalhos/palavras pessoais, descrições de acessibilidade e avisos fixos dos fluxos cobertos. Textos de dados escritos pelo utilizador, conteúdo da área de transferência e modelos Mistral não são traduzidos. Teclas/layouts continuam a seguir writing_locale; categorias de emoji permanecem fora do escopo acordado.
+
+Os erros retornados pelo reconhecimento de voz e a falha ao iniciar o reconhecedor são anunciados; os erros existentes de ditado/correção e tradução são mantidos. Não há anúncio de início do ditado, início da tradução ou sucesso da tradução. Idioma da interface não altera idioma de escrita, ditado ou destino de tradução. Árabe e persa usam a direção de leitura do locale nos ecrãs e painéis programáticos.
+
+A validação estática confere recursos ativos resolvidos para todos os locales, XML, regressões de Enter e os caminhos de erro. Ainda não houve teste em dispositivo ou TalkBack; builds devem ser confirmados nos workflows antes de entregar para teste.
