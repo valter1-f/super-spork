@@ -69,6 +69,7 @@ public final class RoyalKeysImeService extends InputMethodService {
     private String pendingDictation = "";
     private int emojiCategory;
     private boolean optionsExpanded;
+    private boolean clipboardPanelVisible;
     private LinearLayout suggestionRow;
     private LinearLayout emojiList;
     private SpellCheckerSession spellSession;
@@ -127,6 +128,7 @@ public final class RoyalKeysImeService extends InputMethodService {
     private void refreshSystemHapticsSetting(){try{systemHapticsEnabled=Settings.System.getInt(getContentResolver(),Settings.System.HAPTIC_FEEDBACK_ENABLED,1)!=0;}catch(Exception ignored){systemHapticsEnabled=true;}}
     public void setSpeechLocale(String locale){speechLocale=locale; if(prefs!=null)prefs.edit().putString("speech_locale",locale).apply();}
     public void refreshKeyboard(){if(root!=null)buildKeyboard();}
+    public void onUiLanguageChanged(){if(root==null)return;if(personalWordInput!=null){personalWordDraft.setLength(0);personalWordDraft.append(personalWordInput.getText());}if(shortcutAbbreviationInput!=null){shortcutAbbreviationDraft.setLength(0);shortcutAbbreviationDraft.append(shortcutAbbreviationInput.getText());}if(shortcutExpansionInput!=null){shortcutExpansionDraft.setLength(0);shortcutExpansionDraft.append(shortcutExpansionInput.getText());}buildKeyboard();}
     public void onWritingLanguageChanged(){writingLocale=prefs==null?"pt-PT":prefs.getString("writing_locale","pt-PT");closeSpellChecker();spellSequence++;if(root!=null)buildKeyboard();}
     public void refreshSpellcheck(){if(root!=null){if(!prefs.getBoolean("spellcheck_enabled",true))closeSpellChecker();buildKeyboard();}}
     public void announceCaseMode(String message){if(message!=null)TransientNoticeQueue.post(this,message);}
@@ -145,12 +147,13 @@ public final class RoyalKeysImeService extends InputMethodService {
         // Fixed ten-column header: options occupy the first cell, dictation always the last (above P).
         // The eight-cell spacer is reserved whether options are expanded or this is a secure field.
         LinearLayout top=row();
-        addKey(top,optionsExpanded?"×":"☰",optionsExpanded?"Ocultar opções":"Mostrar opções","Mostrar ou ocultar opções do teclado",this::toggleOptions,1f);
+        addKey(top,optionsExpanded?"×":"☰",optionsExpanded?ui(R.string.ui_options_hide):ui(R.string.ui_options_show),ui(R.string.ui_options_accessibility),this::toggleOptions,1f);
         View spacer=new View(this); top.addView(spacer,new LinearLayout.LayoutParams(0,dp(44),8f));
-        if(!secureField)addKey(top,"🎙","Ditado de voz","Iniciar ditado de voz",this::startDictation,1f);
+        if(!secureField)addKey(top,"🎙",ui(R.string.ui_dictation_voice),ui(R.string.ui_start_dictation),this::startDictation,1f);
         else top.addView(new View(this),new LinearLayout.LayoutParams(0,dp(44),1f));
         root.addView(top);
         if(optionsExpanded&&!secureField){LinearLayout tools=createOptionsRow();tools.setTag("royalkeys_options_row");root.addView(tools,1);}
+        if(clipboardPanelVisible&&!secureField){showClipboardItems(loadClipboardHistory());return;}
         if(personalWordManagerVisible&&!secureField) addPersonalWordManagerPanel();
         if(shortcutEntryVisible&&!secureField) addShortcutEntryPanel();
         if(shortcutManagerVisible&&!secureField) addShortcutManagerPanel();
@@ -159,7 +162,7 @@ public final class RoyalKeysImeService extends InputMethodService {
         emojiList=null;
         if(!symbols&&!digitsOnly&&!phoneField&&prefs.getBoolean("number_row_enabled",false)){LinearLayout numberRow=row();for(String n:new String[]{"1","2","3","4","5","6","7","8","9","0"})addKey(numberRow,n,n,"",()->commit(n),1f);root.addView(numberRow);}
         if(!symbols&&!digitsOnly&&!phoneField&&prefs.getBoolean("emoji_bar_enabled",false)){String recent=prefs.getString("recent_emoji","");if(!recent.isEmpty()){LinearLayout recentRow=row();String[] arr=recent.split("\\|");for(int i=0;i<Math.min(arr.length,10);i++){String em=arr[i];addKey(recentRow,em,"Emoji "+em,"Inserir emoji recente "+em,()->{commit(em);rememberEmoji(em);},1f);}root.addView(recentRow);}}
-        String[][] rows=phoneField?phoneDigits:(digitsOnly?new String[][]{{"1","2","3","4","5","6","7","8","9","0"},{"*","#","+"}}:symbols?(moreSymbols?extraSymbols:digits):letters);
+        String[][] rows=phoneField?phoneDigits:(digitsOnly?new String[][]{{"1","2","3","4","5","6","7","8","9","0"},{"*","#","+"}}:symbols?(moreSymbols?extraSymbols:digits):writingLetters());
         if(symbols&&!phoneField){LinearLayout returnRow=row();addKey(returnRow,"ABC","Voltar para teclados","Voltar para teclados",()->{symbols=false;moreSymbols=false;digitsOnly=false;buildKeyboard();notifyUi("Teclado de letras");},1f);root.addView(returnRow);}
         for(int r=0;r<rows.length;r++) { LinearLayout line=row(); if(("ar".equals(writingLocale)||"fa-IR".equals(writingLocale)))line.setLayoutDirection(View.LAYOUT_DIRECTION_RTL); if(r==1) line.setPadding(12,0,12,0);
             for(String value:rows[r]) { String label=value; String mode=prefs.getString("case_mode","auto"); String rendered=label.equals("⇧")?"Shift":(label.equals("⌫")||symbols)?label:(mode.equals("upper")||(mode.equals("auto")&&shouldAutoCapitalize())||(shifted&&(mode.equals("auto")||mode.equals("shift")))?label.toUpperCase(Locale.ROOT):label);
@@ -176,16 +179,16 @@ public final class RoyalKeysImeService extends InputMethodService {
         // Arabic 101-derived character rows; Shift exposes the documented 101 shifted letter layer below.
         if("ar".equals(writingLocale))return new String[][]{{"ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج","د"},{"ش","س","ي","ب","ل","ا","ت","ن","م","ك","ط"},{"⇧","ئ","ء","ؤ","ر","لا","ى","ة","و","ز","ظ","⌫"}};
         // Persian letter rows based on the Persian standard keyboard's primary letter layer.
-        if("fa-IR".equals(writingLocale))return new String[][]{{"ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج","چ"},{"ش","س","ی","ب","ل","ا","ت","ن","م","ک","گ"},{"⇧","ظ","ط","ز","ر","ذ","د","پ","و","⌫"}};
+        if("fa-IR".equals(writingLocale))return new String[][]{{"ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج","چ"},{"ش","س","ی","ب","ل","ا","ت","ن","م","ک","گ"},{"ظ","ط","ز","ر","ذ","د","پ","و","⌫"}};
         // Direct Unicode InScript-style character rows. Vowel signs are committed as Unicode marks;
         // Android editors perform display shaping, while this IME does not implement composition.
-        if("hi-IN".equals(writingLocale))return new String[][]{{"ौ","ै","ा","ी","ू","ब","ह","ग","द","ज","ड","़"},{"ो","े","्","ि","ु","प","र","क","त","च","ट"},{"⇧","ॉ","े","्","ि","ु","म","न","व","ल","स","⌫"}};
+        if("hi-IN".equals(writingLocale))return new String[][]{{"ौ","ै","ा","ी","ू","ब","ह","ग","द","ज","ड","़"},{"ो","े","्","ि","ु","प","र","क","त","च","ट"},{"⇧","अ","आ","इ","ई","उ","म","न","व","ल","स","⌫"}};
         if("bn-BD".equals(writingLocale))return new String[][]{{"ৌ","ৈ","া","ী","ূ","ব","হ","গ","দ","জ","ড"},{"ো","ে","্","ি","ু","প","র","ক","ত","চ","ট"},{"⇧","অ","আ","ই","ঈ","উ","ম","ন","ল","স","⌫"}};
         // Khmer NiDA-style Unicode character set. Vowels/marks are direct commits, not a composing IME.
         if("km-KH".equals(writingLocale))return new String[][]{{"ឆ","ឹ","េ","រ","ត","យ","ុ","ិ","ោ","ផ","ៀ"},{"ា","ស","ដ","ថ","ង","ហ","ជ","ក","ល","ើ"},{"⇧","ឋ","ខ","ច","វ","ប","ន","ម","⌫"}};
         return letters;
     }
-    private LinearLayout createOptionsRow(){LinearLayout tools=row();addKey(tools,"Traduzir","Traduzir","Traduzir o texto do campo activo com Mistral para "+translationTargetLanguage(),this::beginActiveTextTranslation,1f);addKey(tools,"📋","Área de transferência","Abrir histórico da área de transferência",this::showClipboard,1f);addKey(tools,"⚙","Definições","Abrir definições do RoyalKeys",this::openSetup,1f);addKey(tools,"Idioma","Idioma do ditado","Alterar idioma do ditado",this::cycleLanguage,1f);addKey(tools,"Abc","Atalhos de texto","Gerir atalhos de texto guardados localmente",this::showTextShortcuts,1f);addKey(tools,"Palavras","Palavras pessoais","Gerir palavras pessoais guardadas localmente",this::showPersonalWords,1f);return tools;}
+    private LinearLayout createOptionsRow(){LinearLayout tools=row();addKey(tools,ui(R.string.l10n_ime_000),ui(R.string.l10n_ime_000),ui(R.string.l10n_ime_001)+translationTargetLanguage(),this::beginActiveTextTranslation,1f);addKey(tools,"📋",ui(R.string.l10n_ime_002),ui(R.string.l10n_ime_003),this::showClipboard,1f);addKey(tools,"⚙",ui(R.string.l10n_ime_004),ui(R.string.l10n_ime_005),this::openSetup,1f);addKey(tools,ui(R.string.l10n_ime_006),ui(R.string.l10n_ime_007),ui(R.string.l10n_ime_008),this::cycleLanguage,1f);addKey(tools,"Abc",ui(R.string.l10n_ime_009),ui(R.string.l10n_ime_010),this::showTextShortcuts,1f);addKey(tools,ui(R.string.l10n_ime_011),ui(R.string.l10n_ime_012),ui(R.string.l10n_ime_013),this::showPersonalWords,1f);return tools;}
     private static final String DEFAULT_TRANSLATION_TARGET_LANGUAGE = "Portuguese (Portugal)";
     private String translationTargetLanguage(){return prefs.getString("translation_target_language",DEFAULT_TRANSLATION_TARGET_LANGUAGE);}
     private static final class ActiveTextSnapshot {
@@ -219,36 +222,36 @@ public final class RoyalKeysImeService extends InputMethodService {
     private void beginActiveTextTranslation(){
         if(secureField)return;
         final ActiveTextSnapshot captured=captureActiveText();
-        if(captured==null){say("Não encontrei texto completo no campo activo para traduzir.");return;}
+        if(captured==null){say(ui(R.string.l10n_ime_014));return;}
         final String model=prefs.getString("mistral_model","");final String token;
-        try{token=MistralKeyStore.load(this);}catch(Exception failure){say("Não foi possível ler a chave cifrada.");return;}
-        if(token.isEmpty()){say("Guarda a tua chave API Mistral nas definições.");return;}
-        if(model.isEmpty()){say("Escolhe primeiro um modelo Mistral nas definições.");return;}
+        try{token=MistralKeyStore.load(this);}catch(Exception failure){say(ui(R.string.l10n_ime_015));return;}
+        if(token.isEmpty()){say(ui(R.string.l10n_ime_016));return;}
+        if(model.isEmpty()){say(ui(R.string.l10n_ime_017));return;}
         final long generation=inputGeneration;final InputConnection capturedConnection=getCurrentInputConnection();
-        final String targetLanguage=translationTargetLanguage();say("A traduzir o texto do campo activo.");
+        final String targetLanguage=translationTargetLanguage();say(ui(R.string.l10n_ime_018));
         new Thread(()->{try{
             String translated=MistralClient.translate(token,model,captured.text,targetLanguage);
             if(translated==null||translated.trim().isEmpty())throw new Exception("empty translation");
             mainHandler.post(()->applyActiveTextTranslation(translated,captured,capturedConnection,generation));
-        }catch(Exception failure){mainHandler.post(()->{if(generation==inputGeneration&&!secureField&&getCurrentInputConnection()==capturedConnection)say("Falha na tradução Mistral.");});}}).start();
+        }catch(Exception failure){mainHandler.post(()->{if(generation==inputGeneration&&!secureField&&getCurrentInputConnection()==capturedConnection)say(ui(R.string.l10n_ime_019));});}}).start();
     }
     private void applyActiveTextTranslation(String translated,ActiveTextSnapshot captured,InputConnection capturedConnection,long generation){
-        if(generation!=inputGeneration||secureField||capturedConnection==null||getCurrentInputConnection()!=capturedConnection){say("O campo mudou; tradução cancelada.");return;}
+        if(generation!=inputGeneration||secureField||capturedConnection==null||getCurrentInputConnection()!=capturedConnection){say(ui(R.string.l10n_ime_020));return;}
         ActiveTextSnapshot current=captureActiveText();
-        if(current==null||!captured.text.equals(current.text)||captured.selectionStart!=current.selectionStart||captured.selectionEnd!=current.selectionEnd){say("O texto ou cursor mudou; tradução cancelada.");return;}
+        if(current==null||!captured.text.equals(current.text)||captured.selectionStart!=current.selectionStart||captured.selectionEnd!=current.selectionEnd){say(ui(R.string.l10n_ime_021));return;}
         boolean batch=false,selectionChanged=false;
         try{
             batch=capturedConnection.beginBatchEdit();
-            if(getCurrentInputConnection()!=capturedConnection||generation!=inputGeneration){say("O campo mudou; tradução cancelada.");return;}
+            if(getCurrentInputConnection()!=capturedConnection||generation!=inputGeneration){say(ui(R.string.l10n_ime_020));return;}
             ActiveTextSnapshot verified=captureActiveText();
-            if(verified==null||!captured.text.equals(verified.text)||captured.selectionStart!=verified.selectionStart||captured.selectionEnd!=verified.selectionEnd){say("O texto ou cursor mudou; tradução cancelada.");return;}
-            if(!capturedConnection.setSelection(0,captured.text.length())){say("O campo não permitiu substituir o texto.");return;}
+            if(verified==null||!captured.text.equals(verified.text)||captured.selectionStart!=verified.selectionStart||captured.selectionEnd!=verified.selectionEnd){say(ui(R.string.l10n_ime_021));return;}
+            if(!capturedConnection.setSelection(0,captured.text.length())){say(ui(R.string.l10n_ime_022));return;}
             selectionChanged=true;
             if(!capturedConnection.commitText(translated,1)){
                 capturedConnection.setSelection(captured.selectionStart,captured.selectionEnd);selectionChanged=false;
-                say("O campo não aceitou a tradução.");return;
+                say(ui(R.string.l10n_ime_023));return;
             }
-        }catch(RuntimeException failure){if(selectionChanged)try{capturedConnection.setSelection(captured.selectionStart,captured.selectionEnd);}catch(RuntimeException ignored){}say("O campo não aceitou a tradução.");return;}
+        }catch(RuntimeException failure){if(selectionChanged)try{capturedConnection.setSelection(captured.selectionStart,captured.selectionEnd);}catch(RuntimeException ignored){}say(ui(R.string.l10n_ime_023));return;}
         finally{if(batch)try{capturedConnection.endBatchEdit();}catch(RuntimeException ignored){}}
         trackedSelStart=trackedSelEnd=expectedCursor=-1;inspectEditorContext();
     }
@@ -257,28 +260,28 @@ public final class RoyalKeysImeService extends InputMethodService {
         View old=root.findViewWithTag("royalkeys_options_row");if(old==null)return;
         int index=root.indexOfChild(old);root.removeView(old);LinearLayout replacement=createOptionsRow();replacement.setTag("royalkeys_options_row");root.addView(replacement,index);
     }
-    private void toggleOptions(){optionsExpanded=!optionsExpanded;if(root==null)return;View old=root.findViewWithTag("royalkeys_options_row");if(optionsExpanded&&!secureField){LinearLayout tools=createOptionsRow();tools.setTag("royalkeys_options_row");root.addView(tools,1);}else if(old!=null)root.removeView(old);View button=root.getChildAt(0) instanceof LinearLayout?((LinearLayout)root.getChildAt(0)).getChildAt(0):null;if(button instanceof Button){((Button)button).setText(optionsExpanded?"×":"☰");((Button)button).setContentDescription(optionsExpanded?"Ocultar opções":"Mostrar opções");}notifyUi(optionsExpanded?"Opções abertas":"Opções fechadas");}
+    private void toggleOptions(){optionsExpanded=!optionsExpanded;if(root==null)return;View old=root.findViewWithTag("royalkeys_options_row");if(optionsExpanded&&!secureField){LinearLayout tools=createOptionsRow();tools.setTag("royalkeys_options_row");root.addView(tools,1);}else if(old!=null)root.removeView(old);View button=root.getChildAt(0) instanceof LinearLayout?((LinearLayout)root.getChildAt(0)).getChildAt(0):null;if(button instanceof Button){((Button)button).setText(optionsExpanded?"×":"☰");((Button)button).setContentDescription(optionsExpanded?ui(R.string.ui_options_hide):ui(R.string.ui_options_show));}notifyUi(optionsExpanded?ui(R.string.ui_options_opened):ui(R.string.ui_options_closed));}
     private static final String TEXT_SHORTCUTS_KEY = "text_shortcuts_json";
     private ArrayList<String[]> loadTextShortcuts(){ArrayList<String[]> out=new ArrayList<>();String raw=prefs.getString(TEXT_SHORTCUTS_KEY,"");if(!raw.isEmpty())try{org.json.JSONArray a=new org.json.JSONArray(raw);for(int i=0;i<a.length();i++){org.json.JSONObject o=a.optJSONObject(i);if(o==null)continue;String ab=o.optString("abbreviation","");String ex=o.optString("expansion","");if(!ab.isEmpty()&&!ex.isEmpty())out.add(new String[]{ab,ex});}}catch(Exception ignored){}return out;}
     private void saveTextShortcuts(ArrayList<String[]> entries){org.json.JSONArray a=new org.json.JSONArray();for(String[] entry:entries){org.json.JSONObject o=new org.json.JSONObject();try{o.put("abbreviation",entry[0]);o.put("expansion",entry[1]);a.put(o);}catch(org.json.JSONException ignored){}}prefs.edit().putString(TEXT_SHORTCUTS_KEY,a.toString()).apply();}
-    private void showTextShortcuts(){if(secureField)return;personalWordManagerVisible=false;personalWordEntryVisible=false;shortcutManagerVisible=true;shortcutEntryVisible=true;shortcutDraftTarget=0;shortcutAbbreviationDraft.setLength(0);shortcutExpansionDraft.setLength(0);shortcutAbbreviationInput=null;shortcutExpansionInput=null;buildKeyboard();say("Atalhos abertos.");}
+    private void showTextShortcuts(){if(secureField)return;personalWordManagerVisible=false;personalWordEntryVisible=false;shortcutManagerVisible=true;shortcutEntryVisible=true;shortcutDraftTarget=0;shortcutAbbreviationDraft.setLength(0);shortcutExpansionDraft.setLength(0);shortcutAbbreviationInput=null;shortcutExpansionInput=null;buildKeyboard();say(ui(R.string.l10n_ime_035));}
     private void addShortcutManagerPanel(){
         ScrollView sc=new ScrollView(this);LinearLayout panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);panel.setPadding(dp(8),dp(4),dp(8),dp(4));
 
-        TextView listTitle=new TextView(this);listTitle.setText("Atalhos guardados");panel.addView(listTitle);ArrayList<String[]> entries=loadTextShortcuts();
-        if(entries.isEmpty()){TextView empty=new TextView(this);empty.setText("Ainda não há atalhos guardados.");panel.addView(empty);}
-        for(String[] item:entries){LinearLayout itemRow=new LinearLayout(this);itemRow.setOrientation(LinearLayout.VERTICAL);TextView desc=new TextView(this);desc.setText(item[0]+" → "+item[1]);desc.setContentDescription("Abreviatura: "+item[0]+". Expansão: "+item[1]);itemRow.addView(desc);
-            addPanelButton(itemRow,"Inserir expansão","Inserir a expansão de "+item[0]+" no campo activo",()->{if(secureField)return;InputConnection ic=getCurrentInputConnection();if(ic==null){say("Não há campo de texto activo.");return;}CharSequence selected=ic.getSelectedText(0);if(selected!=null&&selected.length()>0){say("Desmarque o texto seleccionado antes de inserir a expansão.");return;}shortcutManagerVisible=false;shortcutEntryVisible=false;buildKeyboard();commit(item[1]);say("Expansão inserida.");});
-            addPanelButton(itemRow,"Eliminar atalho","Eliminar o atalho "+item[0],()->{ArrayList<String[]> latest=loadTextShortcuts();for(int i=0;i<latest.size();i++)if(latest.get(i)[0].equals(item[0])){latest.remove(i);break;}saveTextShortcuts(latest);buildKeyboard();say("Atalho eliminado.");});panel.addView(itemRow);}
-        addPanelButton(panel,"Voltar ao teclado","Fechar a gestão de atalhos e voltar ao teclado",()->{shortcutManagerVisible=false;shortcutEntryVisible=false;buildKeyboard();});sc.addView(panel);root.addView(sc,new LinearLayout.LayoutParams(-1,dp(90)));
+        TextView listTitle=new TextView(this);listTitle.setText(ui(R.string.l10n_ime_036));panel.addView(listTitle);ArrayList<String[]> entries=loadTextShortcuts();
+        if(entries.isEmpty()){TextView empty=new TextView(this);empty.setText(ui(R.string.l10n_ime_037));panel.addView(empty);}
+        for(String[] item:entries){LinearLayout itemRow=new LinearLayout(this);itemRow.setOrientation(LinearLayout.VERTICAL);TextView desc=new TextView(this);desc.setText(item[0]+" → "+item[1]);desc.setContentDescription(ui(R.string.l10n_ime_038)+item[0]+". Expansão: "+item[1]);desc.setContentDescription(ui(R.string.l10n_ime_038)+item[0]+". "+ui(R.string.ui_shortcut_expansion_fragment)+item[1]);desc.setContentDescription(ui(R.string.l10n_ime_038)+item[0]+". "+ui(R.string.ui_shortcut_expansion_fragment)+item[1]);desc.setContentDescription(ui(R.string.l10n_ime_038)+item[0]+". "+ui(R.string.ui_shortcut_expansion_fragment)+item[1]);desc.setContentDescription(ui(R.string.l10n_ime_038)+item[0]+". "+ui(R.string.ui_shortcut_expansion_fragment)+item[1]);desc.setContentDescription(ui(R.string.l10n_ime_038)+item[0]+". "+ui(R.string.ui_shortcut_expansion_fragment)+item[1]);desc.setContentDescription(ui(R.string.l10n_ime_038)+item[0]+". "+ui(R.string.ui_shortcut_expansion_fragment)+item[1]);itemRow.addView(desc);
+            addPanelButton(itemRow,ui(R.string.l10n_ime_040),ui(R.string.l10n_ime_041)+item[0]+ui(R.string.l10n_ime_042),()->{if(secureField)return;InputConnection ic=getCurrentInputConnection();if(ic==null){say(ui(R.string.l10n_ime_043));return;}CharSequence selected=ic.getSelectedText(0);if(selected!=null&&selected.length()>0){say(ui(R.string.l10n_ime_044));return;}shortcutManagerVisible=false;shortcutEntryVisible=false;buildKeyboard();commit(item[1]);say(ui(R.string.l10n_ime_045));});
+            addPanelButton(itemRow,ui(R.string.l10n_ime_046),ui(R.string.l10n_ime_047)+item[0],()->{ArrayList<String[]> latest=loadTextShortcuts();for(int i=0;i<latest.size();i++)if(latest.get(i)[0].equals(item[0])){latest.remove(i);break;}saveTextShortcuts(latest);buildKeyboard();say(ui(R.string.l10n_ime_048));});panel.addView(itemRow);}
+        addPanelButton(panel,ui(R.string.l10n_ime_031),ui(R.string.l10n_ime_049),()->{shortcutManagerVisible=false;shortcutEntryVisible=false;buildKeyboard();});sc.addView(panel);root.addView(sc,new LinearLayout.LayoutParams(-1,dp(90)));
     }
-    private void beginShortcutEntry(){shortcutManagerVisible=false;shortcutEntryVisible=true;shortcutDraftTarget=0;shortcutAbbreviationDraft.setLength(0);shortcutExpansionDraft.setLength(0);buildKeyboard();say("Escreve a abreviatura e o texto expandido.");}
+    private void beginShortcutEntry(){shortcutManagerVisible=false;shortcutEntryVisible=true;shortcutDraftTarget=0;shortcutAbbreviationDraft.setLength(0);shortcutExpansionDraft.setLength(0);buildKeyboard();say(ui(R.string.l10n_ime_050));}
     private void addShortcutEntryPanel(){
         LinearLayout panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);panel.setPadding(dp(8),dp(4),dp(8),dp(4));
-        TextView title=new TextView(this);title.setText("Atalhos");title.setTextSize(18);title.setContentDescription("Atalhos");title.setFocusable(true);panel.addView(title);
-        shortcutAbbreviationInput=new android.widget.EditText(this);shortcutAbbreviationInput.setSingleLine(true);shortcutAbbreviationInput.setShowSoftInputOnFocus(false);shortcutAbbreviationInput.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);shortcutAbbreviationInput.setHint("Abreviatura");shortcutAbbreviationInput.setContentDescription("Abreviatura, até 32 letras, números ou sublinhados; toca para escrever aqui");shortcutAbbreviationInput.setText(shortcutAbbreviationDraft.toString());shortcutAbbreviationInput.setFocusable(true);shortcutAbbreviationInput.setFocusableInTouchMode(true);shortcutAbbreviationInput.setOnFocusChangeListener((v,focused)->{if(focused)shortcutDraftTarget=0;});shortcutAbbreviationInput.setOnClickListener(v->{shortcutDraftTarget=0;shortcutAbbreviationInput.requestFocus();});panel.addView(shortcutAbbreviationInput,new LinearLayout.LayoutParams(-1,-2));
-        shortcutExpansionInput=new android.widget.EditText(this);shortcutExpansionInput.setShowSoftInputOnFocus(false);shortcutExpansionInput.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE|android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);shortcutExpansionInput.setHint("Texto expandido");shortcutExpansionInput.setMinLines(1);shortcutExpansionInput.setMaxLines(2);shortcutExpansionInput.setContentDescription("Texto expandido, até 500 caracteres; toca para escrever aqui");shortcutExpansionInput.setText(shortcutExpansionDraft.toString());shortcutExpansionInput.setFocusable(true);shortcutExpansionInput.setFocusableInTouchMode(true);shortcutExpansionInput.setOnFocusChangeListener((v,focused)->{if(focused)shortcutDraftTarget=1;});shortcutExpansionInput.setOnClickListener(v->{shortcutDraftTarget=1;shortcutExpansionInput.requestFocus();});panel.addView(shortcutExpansionInput,new LinearLayout.LayoutParams(-1,-2));
-        LinearLayout actions=row();addKey(actions,"Guardar","Guardar","Guardar atalho",()->saveShortcutDraft(),1f);addKey(actions,"Cancelar","Cancelar","Cancelar novo atalho",()->{shortcutEntryVisible=false;shortcutManagerVisible=false;shortcutAbbreviationDraft.setLength(0);shortcutExpansionDraft.setLength(0);buildKeyboard();say("Adição cancelada.");},1f);panel.addView(actions);root.addView(panel,Math.min(1,root.getChildCount()));
+        TextView title=new TextView(this);title.setText(ui(R.string.l10n_ime_051));title.setTextSize(18);title.setContentDescription(ui(R.string.l10n_ime_051));title.setFocusable(true);panel.addView(title);
+        shortcutAbbreviationInput=new android.widget.EditText(this);shortcutAbbreviationInput.setSingleLine(true);shortcutAbbreviationInput.setShowSoftInputOnFocus(false);shortcutAbbreviationInput.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);shortcutAbbreviationInput.setHint(ui(R.string.l10n_ime_057));shortcutAbbreviationInput.setContentDescription(ui(R.string.l10n_ime_059));shortcutAbbreviationInput.setText(shortcutAbbreviationDraft.toString());shortcutAbbreviationInput.setFocusable(true);shortcutAbbreviationInput.setFocusableInTouchMode(true);shortcutAbbreviationInput.setOnFocusChangeListener((v,focused)->{if(focused)shortcutDraftTarget=0;});shortcutAbbreviationInput.setOnClickListener(v->{shortcutDraftTarget=0;shortcutAbbreviationInput.requestFocus();});panel.addView(shortcutAbbreviationInput,new LinearLayout.LayoutParams(-1,-2));
+        shortcutExpansionInput=new android.widget.EditText(this);shortcutExpansionInput.setShowSoftInputOnFocus(false);shortcutExpansionInput.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE|android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);shortcutExpansionInput.setHint(ui(R.string.l10n_ime_058));shortcutExpansionInput.setMinLines(1);shortcutExpansionInput.setMaxLines(2);shortcutExpansionInput.setContentDescription(ui(R.string.l10n_ime_060));shortcutExpansionInput.setText(shortcutExpansionDraft.toString());shortcutExpansionInput.setFocusable(true);shortcutExpansionInput.setFocusableInTouchMode(true);shortcutExpansionInput.setOnFocusChangeListener((v,focused)->{if(focused)shortcutDraftTarget=1;});shortcutExpansionInput.setOnClickListener(v->{shortcutDraftTarget=1;shortcutExpansionInput.requestFocus();});panel.addView(shortcutExpansionInput,new LinearLayout.LayoutParams(-1,-2));
+        LinearLayout actions=row();addKey(actions,ui(R.string.l10n_ime_052),ui(R.string.l10n_ime_052),ui(R.string.l10n_ime_053),()->saveShortcutDraft(),1f);addKey(actions,ui(R.string.l10n_ime_054),ui(R.string.l10n_ime_054),ui(R.string.l10n_ime_055),()->{shortcutEntryVisible=false;shortcutManagerVisible=false;shortcutAbbreviationDraft.setLength(0);shortcutExpansionDraft.setLength(0);buildKeyboard();say(ui(R.string.l10n_ime_056));},1f);panel.addView(actions);root.addView(panel,Math.min(1,root.getChildCount()));
         (shortcutDraftTarget==0?shortcutAbbreviationInput:shortcutExpansionInput).setSelection((shortcutDraftTarget==0?shortcutAbbreviationInput:shortcutExpansionInput).length());
         (shortcutDraftTarget==0?shortcutAbbreviationInput:shortcutExpansionInput).requestFocus();
     }
@@ -286,7 +289,7 @@ public final class RoyalKeysImeService extends InputMethodService {
     private void syncDraft(StringBuilder target,android.widget.EditText field){target.setLength(0);target.append(field.getText());}
     private void appendShortcutDraft(String text){
         if(text==null||text.isEmpty())return;android.widget.EditText field=activeShortcutInput();if(field==null)return;
-        if(shortcutDraftTarget==0&&!text.matches("[\\p{L}\\p{N}_]+")){say("A abreviatura aceita letras, números e sublinhados.");return;}
+        if(shortcutDraftTarget==0&&!text.matches("[\\p{L}\\p{N}_]+")){say(ui(R.string.l10n_ime_061));return;}
         int start=Math.max(0,field.getSelectionStart()),end=Math.max(0,field.getSelectionEnd());int lo=Math.min(start,end),hi=Math.max(start,end);
         if(field.length()-(hi-lo)+text.length()>(shortcutDraftTarget==0?32:500))return;
         field.getText().replace(lo,hi,text);field.setSelection(lo+text.length());syncDraft(shortcutDraftTarget==0?shortcutAbbreviationDraft:shortcutExpansionDraft,field);
@@ -296,21 +299,21 @@ public final class RoyalKeysImeService extends InputMethodService {
         if(lo==hi){if(lo==0)return;lo-=Character.charCount(Character.codePointBefore(field.getText(),lo));}
         field.getText().delete(lo,hi);field.setSelection(lo);syncDraft(shortcutDraftTarget==0?shortcutAbbreviationDraft:shortcutExpansionDraft,field);
     }
-    private void saveShortcutDraft(){if(!shortcutEntryVisible||shortcutAbbreviationInput==null||shortcutExpansionInput==null)return;String ab=shortcutAbbreviationInput.getText().toString().trim(),ex=shortcutExpansionInput.getText().toString().trim();if(!ab.matches("[\\p{L}\\p{N}_]{1,32}")||ex.isEmpty()||ex.length()>500){say("Preenche uma abreviatura e um texto expandido válido.");return;}ArrayList<String[]> entries=loadTextShortcuts();for(String[] item:entries)if(item[0].equalsIgnoreCase(ab)){say("Essa abreviatura já existe.");return;}if(entries.size()>=100){say("O limite de 100 atalhos foi atingido.");return;}entries.add(new String[]{ab,ex});saveTextShortcuts(entries);shortcutEntryVisible=true;shortcutManagerVisible=true;shortcutDraftTarget=0;shortcutAbbreviationDraft.setLength(0);shortcutExpansionDraft.setLength(0);shortcutAbbreviationInput=null;shortcutExpansionInput=null;buildKeyboard();say("Atalho guardado apenas neste dispositivo.");}
+    private void saveShortcutDraft(){if(!shortcutEntryVisible||shortcutAbbreviationInput==null||shortcutExpansionInput==null)return;String ab=shortcutAbbreviationInput.getText().toString().trim(),ex=shortcutExpansionInput.getText().toString().trim();if(!ab.matches("[\\p{L}\\p{N}_]{1,32}")||ex.isEmpty()||ex.length()>500){say(ui(R.string.l10n_ime_062));return;}ArrayList<String[]> entries=loadTextShortcuts();for(String[] item:entries)if(item[0].equalsIgnoreCase(ab)){say(ui(R.string.l10n_ime_063));return;}if(entries.size()>=100){say(ui(R.string.l10n_ime_064));return;}entries.add(new String[]{ab,ex});saveTextShortcuts(entries);shortcutEntryVisible=true;shortcutManagerVisible=true;shortcutDraftTarget=0;shortcutAbbreviationDraft.setLength(0);shortcutExpansionDraft.setLength(0);shortcutAbbreviationInput=null;shortcutExpansionInput=null;buildKeyboard();say(ui(R.string.l10n_ime_065));}
 
 
     private void showPersonalWords(){
-        if(secureField)return;shortcutManagerVisible=false;shortcutEntryVisible=false;personalWordManagerVisible=true;personalWordEntryVisible=true;personalWordDraft.setLength(0);personalWordInput=null;buildKeyboard();say("Palavras do Utilizador aberto. Escreve no campo e guarda.");
+        if(secureField)return;shortcutManagerVisible=false;shortcutEntryVisible=false;personalWordManagerVisible=true;personalWordEntryVisible=true;personalWordDraft.setLength(0);personalWordInput=null;buildKeyboard();say(ui(R.string.l10n_ime_066));
     }
     private void showAddPersonalWordDialog(){showPersonalWords();}
     private void addPersonalWordManagerPanel(){
         LinearLayout panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);panel.setPadding(dp(8),dp(4),dp(8),dp(4));
-        TextView title=new TextView(this);title.setText("Palavras do Utilizador");title.setTextSize(18);title.setFocusable(true);title.setContentDescription("Palavras do Utilizador");panel.addView(title);
-        personalWordInput=new android.widget.EditText(this);personalWordInput.setSingleLine(true);personalWordInput.setShowSoftInputOnFocus(false);personalWordInput.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);personalWordInput.setHint("Escreve uma palavra pessoal");personalWordInput.setContentDescription("Campo para escrever uma palavra pessoal usando o teclado RoyalKeys");personalWordInput.setFocusable(true);personalWordInput.setFocusableInTouchMode(true);personalWordInput.setText(personalWordDraft.toString());personalWordInput.setOnClickListener(v->{personalWordEntryVisible=true;personalWordInput.requestFocus();});panel.addView(personalWordInput,new LinearLayout.LayoutParams(-1,-2));
-        LinearLayout actions=row();addKey(actions,"Guardar","Guardar","Guardar palavra pessoal",()->savePersonalWordDraft(),1f);addKey(actions,"Fechar","Fechar","Fechar palavras pessoais",()->{personalWordManagerVisible=false;personalWordEntryVisible=false;personalWordDraft.setLength(0);personalWordInput=null;buildKeyboard();},1f);panel.addView(actions);
+        TextView title=new TextView(this);title.setText(ui(R.string.l10n_ime_067));title.setTextSize(18);title.setFocusable(true);title.setContentDescription(ui(R.string.l10n_ime_067));panel.addView(title);
+        personalWordInput=new android.widget.EditText(this);personalWordInput.setSingleLine(true);personalWordInput.setShowSoftInputOnFocus(false);personalWordInput.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);personalWordInput.setHint(ui(R.string.l10n_ime_068));personalWordInput.setContentDescription(ui(R.string.l10n_ime_069));personalWordInput.setFocusable(true);personalWordInput.setFocusableInTouchMode(true);personalWordInput.setText(personalWordDraft.toString());personalWordInput.setOnClickListener(v->{personalWordEntryVisible=true;personalWordInput.requestFocus();});panel.addView(personalWordInput,new LinearLayout.LayoutParams(-1,-2));
+        LinearLayout actions=row();addKey(actions,ui(R.string.l10n_ime_052),ui(R.string.l10n_ime_052),ui(R.string.l10n_ime_070),()->savePersonalWordDraft(),1f);addKey(actions,ui(R.string.l10n_ime_071),ui(R.string.l10n_ime_071),ui(R.string.l10n_ime_072),()->{personalWordManagerVisible=false;personalWordEntryVisible=false;personalWordDraft.setLength(0);personalWordInput=null;buildKeyboard();},1f);panel.addView(actions);
         ScrollView wordsScroll=new ScrollView(this);LinearLayout wordsList=new LinearLayout(this);wordsList.setOrientation(LinearLayout.VERTICAL);
-        TextView wordsTitle=new TextView(this);wordsTitle.setText("Palavras guardadas");wordsList.addView(wordsTitle);ArrayList<String> words=PersonalWordStore.load(prefs);
-        if(words.isEmpty()){TextView empty=new TextView(this);empty.setText("Ainda não há palavras pessoais guardadas.");wordsList.addView(empty);}else for(String word:words){LinearLayout item=row();TextView label=new TextView(this);label.setText(word);label.setContentDescription("Palavra pessoal: "+word);item.addView(label,new LinearLayout.LayoutParams(0,-2,1f));addKey(item,"×","Remover palavra","Remover a palavra pessoal "+word,()->confirmRemovePersonalWord(word),0.6f);wordsList.addView(item);}
+        TextView wordsTitle=new TextView(this);wordsTitle.setText(ui(R.string.l10n_ime_073));wordsList.addView(wordsTitle);ArrayList<String> words=PersonalWordStore.load(prefs);
+        if(words.isEmpty()){TextView empty=new TextView(this);empty.setText(ui(R.string.l10n_ime_074));wordsList.addView(empty);}else for(String word:words){LinearLayout item=row();TextView label=new TextView(this);label.setText(word);label.setContentDescription(ui(R.string.l10n_ime_075)+word);item.addView(label,new LinearLayout.LayoutParams(0,-2,1f));addKey(item,"×",ui(R.string.l10n_ime_076),ui(R.string.l10n_ime_077)+word,()->confirmRemovePersonalWord(word),0.6f);wordsList.addView(item);}
         wordsScroll.addView(wordsList);panel.addView(wordsScroll,new LinearLayout.LayoutParams(-1,dp(65)));
         root.addView(panel,Math.min(1,root.getChildCount()));personalWordInput.requestFocus();personalWordInput.setSelection(personalWordInput.length());
     }
@@ -320,14 +323,14 @@ public final class RoyalKeysImeService extends InputMethodService {
     private void refreshPersonalWordDraft(){if(personalWordDraftView!=null){personalWordDraftView.setText(personalWordDraft.toString());personalWordDraftView.setContentDescription(personalWordDraft.toString());}if(personalWordInput!=null){personalWordInput.setText(personalWordDraft.toString());personalWordInput.setSelection(personalWordInput.length());personalWordInput.requestFocus();}}
     private void savePersonalWordDraft(){
         if(!personalWordManagerVisible)return;
-        String value=personalWordInput==null?"":personalWordInput.getText().toString().trim();if(value.isEmpty()){say("Escreve uma palavra.");return;}
-        for(int i=0;i<value.length();){int cp=value.codePointAt(i);if(Character.isWhitespace(cp)||Character.isSpaceChar(cp)){say("Usa uma palavra sem espaços.");return;}i+=Character.charCount(cp);}
-        if(!PersonalWordStore.add(prefs,value)){say("Essa palavra já existe.");return;}
-        personalWordDraft.setLength(0);personalWordEntryVisible=true;personalWordInput=null;buildKeyboard();say("Palavra guardada.");
+        String value=personalWordInput==null?"":personalWordInput.getText().toString().trim();if(value.isEmpty()){say(ui(R.string.l10n_ime_078));return;}
+        for(int i=0;i<value.length();){int cp=value.codePointAt(i);if(Character.isWhitespace(cp)||Character.isSpaceChar(cp)){say(ui(R.string.l10n_ime_079));return;}i+=Character.charCount(cp);}
+        if(!PersonalWordStore.add(prefs,value)){say(ui(R.string.l10n_ime_080));return;}
+        personalWordDraft.setLength(0);personalWordEntryVisible=true;personalWordInput=null;buildKeyboard();say(ui(R.string.l10n_ime_081));
     }
     private void confirmRemovePersonalWord(String word){
         if(secureField)return;
-        new android.app.AlertDialog.Builder(this).setTitle("Remover palavra?").setMessage("Remover "+word+"?").setPositiveButton("Remover",(dialog,which)->{if(PersonalWordStore.remove(prefs,word)){say("Palavra removida.");showPersonalWords();}}).setNegativeButton("Cancelar",(dialog,which)->dialog.dismiss()).show();
+        new android.app.AlertDialog.Builder(this).setTitle(ui(R.string.l10n_ime_082)).setMessage(ui(R.string.l10n_ime_083)+word+"?").setPositiveButton(ui(R.string.l10n_ime_076),(dialog,which)->{if(PersonalWordStore.remove(prefs,word)){say(ui(R.string.l10n_ime_084));showPersonalWords();}}).setNegativeButton(ui(R.string.l10n_ime_054),(dialog,which)->dialog.dismiss()).show();
     }
 
     private void announceMode(String message){TransientNoticeQueue.post(this,message);}
@@ -531,7 +534,7 @@ public final class RoyalKeysImeService extends InputMethodService {
 
     private void commitAccentVariant(String value){
         if(shortcutEntryVisible){appendShortcutDraft(value);return;}
-        if(personalWordManagerVisible||personalWordEntryVisible){if(value.codePoints().allMatch(Character::isLetter)){insertPersonalWordText(value);}else say("Escreve apenas letras.");return;}
+        if(personalWordManagerVisible||personalWordEntryVisible){if(value.codePoints().allMatch(Character::isLetter)){insertPersonalWordText(value);}else say(ui(R.string.ui_personal_letters_only));return;}
         commit(value);
     }
     private void showAccentPopup(View anchor, String variants, boolean focusFirstForAccessibility) {
@@ -622,7 +625,7 @@ public final class RoyalKeysImeService extends InputMethodService {
     }
     private void playKeyTone(){try{if(keyTone==null)keyTone=new ToneGenerator(AudioManager.STREAM_NOTIFICATION,80);keyTone.startTone(ToneGenerator.TONE_PROP_ACK,180);}catch(Exception ignored){}}
     private int dp(int v){return (int)(v*getResources().getDisplayMetrics().density+0.5f);}
-    private void onKey(String key){ if("⇧".equals(key)){String mode=prefs.getString("case_mode","auto");String next=mode.equals("auto")?"lower":mode.equals("lower")?"upper":"auto";prefs.edit().putString("case_mode",next).apply();shifted=next.equals("upper");refreshLetterLabels();announceMode(next.equals("auto")?"Automático ativado":next.equals("lower")?"Minúsculas activadas":"Maiúsculas activadas");return;} if("⌫".equals(key)){deleteComposerBackspace();return;} String mode=prefs.getString("case_mode","auto");boolean autoUpper=mode.equals("auto")&&shouldAutoCapitalize();boolean upper=mode.equals("upper")||autoUpper||(shifted&&(mode.equals("auto")||mode.equals("shift")));boolean wasShifted=shifted;String emitted=upper?key.toUpperCase(Locale.ROOT):key.toLowerCase(Locale.ROOT);if(shortcutEntryVisible){appendShortcutDraft(emitted);}else if(personalWordManagerVisible||personalWordEntryVisible){if(emitted.codePoints().allMatch(Character::isLetter)){insertPersonalWordText(emitted);}else if(personalWordManagerVisible)say("Escreve apenas letras.");else say("Escreve apenas letras.");}else if(!symbols&&!digitsOnly&&!phoneField&&emitted.codePointCount(0,emitted.length())==1&&Character.isLetter(emitted.codePointAt(0)))commitTypedLetter(emitted);else{clearLearningToken();commit(emitted);} if(wasShifted&&mode.equals("shift")){shifted=false;refreshLetterLabels();} }
+    private void onKey(String key){ if("⇧".equals(key)){String mode=prefs.getString("case_mode","auto");String next=mode.equals("auto")?"lower":mode.equals("lower")?"upper":"auto";prefs.edit().putString("case_mode",next).apply();shifted=next.equals("upper");refreshLetterLabels();announceMode(next.equals("auto")?"Automático ativado":next.equals("lower")?"Minúsculas activadas":"Maiúsculas activadas");return;} if("⌫".equals(key)){deleteComposerBackspace();return;} String mode=prefs.getString("case_mode","auto");boolean autoUpper=mode.equals("auto")&&shouldAutoCapitalize();boolean upper=mode.equals("upper")||autoUpper||(shifted&&(mode.equals("auto")||mode.equals("shift")));boolean wasShifted=shifted;String emitted=upper?key.toUpperCase(Locale.ROOT):key.toLowerCase(Locale.ROOT);if(shortcutEntryVisible){appendShortcutDraft(emitted);}else if(personalWordManagerVisible||personalWordEntryVisible){if(emitted.codePoints().allMatch(Character::isLetter)){insertPersonalWordText(emitted);}else if(personalWordManagerVisible)say(ui(R.string.ui_personal_letters_only));else say(ui(R.string.ui_personal_letters_only));}else if(!symbols&&!digitsOnly&&!phoneField&&emitted.codePointCount(0,emitted.length())==1&&Character.isLetter(emitted.codePointAt(0)))commitTypedLetter(emitted);else{clearLearningToken();commit(emitted);} if(wasShifted&&mode.equals("shift")){shifted=false;refreshLetterLabels();} }
     private boolean shouldAutoCapitalize(){return cursorAtEnd&&autoSentenceStart;}
     private void inspectEditorContext(){InputConnection ic=getCurrentInputConnection();if(ic==null){cursorAtEnd=false;autoSentenceStart=false;return;}try{CharSequence sel=ic.getSelectedText(0);if(sel!=null&&sel.length()>0){cursorAtEnd=false;autoSentenceStart=false;return;}CharSequence after=ic.getTextAfterCursor(1,0);cursorAtEnd=after!=null&&after.length()==0;CharSequence before=ic.getTextBeforeCursor(100,0);String t=before==null?"":before.toString();if(!cursorAtEnd){autoSentenceStart=false;return;}if(t.isEmpty()){autoSentenceStart=true;return;}int i=t.length()-1;while(i>=0&&Character.isWhitespace(t.charAt(i)))i--;char c=i<0?'\0':t.charAt(i);autoSentenceStart=c=='.'||c=='?'||c=='!'||c=='\n'||c=='\r';}catch(Exception ignored){cursorAtEnd=false;autoSentenceStart=false;}}
     private void updateAutoStateAfterCommit(String text){if(text==null||text.isEmpty())return;int i=text.length()-1;while(i>=0&&Character.isWhitespace(text.charAt(i)))i--;if(i<0){if(!autoSentenceStart)autoSentenceStart=false;return;}char c=text.charAt(i);autoSentenceStart=(c=='.'||c=='?'||c=='!'||c=='\n'||c=='\r');}
@@ -655,7 +658,7 @@ public final class RoyalKeysImeService extends InputMethodService {
     }
     private void commit(String text){
         if(shortcutEntryVisible){appendShortcutDraft(text);return;}
-        if(personalWordManagerVisible||personalWordEntryVisible){if(text.codePoints().allMatch(Character::isLetter)){insertPersonalWordText(text);}else say("Uma palavra pessoal só pode conter letras.");return;}
+        if(personalWordManagerVisible||personalWordEntryVisible){if(text.codePoints().allMatch(Character::isLetter)){insertPersonalWordText(text);}else say(ui(R.string.ui_personal_letters_only_full));return;}
         clearLearningToken();commitRaw(text);
     }
     private void commitRaw(String text){InputConnection ic=getCurrentInputConnection();if(ic!=null){int base=trackedSelStart<0?-1:Math.min(trackedSelStart,trackedSelEnd);boolean wasSentenceStart=autoSentenceStart;ic.commitText(text,1);updateAutoStateAfterCommit(text);cursorAtEnd=cursorAtEnd&&base>=0;expectedCursor=base<0?-1:base+text.length();trackedSelStart=trackedSelEnd=expectedCursor;if(wasSentenceStart!=autoSentenceStart)refreshLetterLabels();if(endsWordBoundary(text))scheduleSpellCheck();}}
@@ -681,12 +684,12 @@ public final class RoyalKeysImeService extends InputMethodService {
         }
         clearLearningToken();
     }
-    private void commitComposerBoundary(String boundary){if(shortcutEntryVisible){appendShortcutDraft(boundary);return;}if(personalWordManagerVisible||personalWordEntryVisible){say("Uma palavra pessoal só pode conter letras.");return;}commitLearningBoundary(boundary);}
+    private void commitComposerBoundary(String boundary){if(shortcutEntryVisible){appendShortcutDraft(boundary);return;}if(personalWordManagerVisible||personalWordEntryVisible){say(ui(R.string.ui_personal_letters_only_full));return;}commitLearningBoundary(boundary);}
     private void commitLearningBoundary(String boundary){recordLearningBoundary();commitRaw(boundary);}
     /** Delay the space only while Android spell check has a guarded, pending correction request. */
-    private void commitComposerSpace(){if(shortcutEntryVisible){if(shortcutDraftTarget==1)appendShortcutDraft(" ");else say("A abreviatura não aceita espaços.");return;}if(personalWordManagerVisible||personalWordEntryVisible){say("Uma palavra pessoal não pode conter espaços.");return;}commitSpaceBoundary();}
+    private void commitComposerSpace(){if(shortcutEntryVisible){if(shortcutDraftTarget==1)appendShortcutDraft(" ");else say("A abreviatura não aceita espaços.");return;}if(personalWordManagerVisible||personalWordEntryVisible){say(ui(R.string.ui_personal_no_space));return;}commitSpaceBoundary();}
     private void commitSpaceBoundary(){
-        if(personalWordEntryVisible){say("A palavra não pode conter espaços.");return;}
+        if(personalWordEntryVisible){say(ui(R.string.ui_personal_no_space_short));return;}
         recordLearningBoundary();
         if(!requestAutoCorrectionForLastWord())commitRaw(" ");
     }
@@ -898,11 +901,12 @@ public final class RoyalKeysImeService extends InputMethodService {
         },1f);}
     }
     private void openSetup(){Intent i=new Intent(this,SetupActivity.class);i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);startActivity(i);}
-    private void cycleLanguage(){String[] choices={"pt-PT","uk-UA","en-US","es-ES","ar-SA","hi-IN","fa-IR","bn-BD","km-KH","id-ID"};int n=0;for(int j=0;j<choices.length;j++)if(choices[j].equals(speechLocale))n=j;speechLocale=choices[(n+1)%choices.length];prefs.edit().putString("speech_locale",speechLocale).apply();notifyUi("Idioma do ditado: "+speechLocale);}
+    private void cycleLanguage(){String[] choices={"pt-PT","uk-UA","en-US","es-ES","ar-SA","hi-IN","fa-IR","bn-BD","km-KH","id-ID"};int n=0;for(int j=0;j<choices.length;j++)if(choices[j].equals(speechLocale))n=j;speechLocale=choices[(n+1)%choices.length];prefs.edit().putString("speech_locale",speechLocale).apply();notifyUi(ui(R.string.ui_dictation_lang)+speechLocale);}
     private ArrayList<String> loadClipboardHistory(){ArrayList<String> h=new ArrayList<>();String json=prefs.getString("clipboard_history_json","");if(!json.isEmpty())try{org.json.JSONArray a=new org.json.JSONArray(json);for(int i=0;i<a.length();i++){String item=a.optString(i,"");if(!item.isEmpty()&&!h.contains(item))h.add(item);}}catch(Exception ignored){}if(h.isEmpty()){String legacy=prefs.getString("clipboard_history","");for(String item:legacy.split("\\n---\\n"))if(!item.isEmpty()&&!h.contains(item))h.add(item);}return h;}
     private void saveClipboardHistory(ArrayList<String> h){org.json.JSONArray a=new org.json.JSONArray();for(String item:h)a.put(item);prefs.edit().putString("clipboard_history_json",a.toString()).apply();}
-    private void showClipboard(){if(secureField)return;ClipboardManager cm=(ClipboardManager)getSystemService(CLIPBOARD_SERVICE);ArrayList<String> history=loadClipboardHistory();try{if(cm!=null&&cm.hasPrimaryClip()){ClipData clip=cm.getPrimaryClip();if(clip!=null)for(int i=clip.getItemCount()-1;i>=0;i--){CharSequence c=clip.getItemAt(i).coerceToText(this);if(c!=null&&!c.toString().trim().isEmpty()&&!history.contains(c.toString()))history.add(0,c.toString());}}}catch(SecurityException ignored){}while(history.size()>10)history.remove(history.size()-1);saveClipboardHistory(history);showClipboardItems(history);notifyUi("Área de transferência aberta");}
-    private void showClipboardItems(ArrayList<String> items){if(secureField)return;ScrollView sc=new ScrollView(this);LinearLayout panel=new LinearLayout(this);panel.setPadding(dp(8),dp(8),dp(8),dp(8));panel.setOrientation(LinearLayout.VERTICAL);TextView title=new TextView(this);title.setText("Área de Transferência");title.setTextSize(18);title.setContentDescription("Área de Transferência");title.setFocusable(true);panel.addView(title);if(items.isEmpty()){TextView empty=new TextView(this);empty.setText("Histórico vazio.");panel.addView(empty);}for(String item:items){Button b=new Button(this);b.setText(item);b.setAllCaps(false);b.setContentDescription(item);b.setOnClickListener(v->{InputConnection active=getCurrentInputConnection();if(active==null){say("Não foi possível inserir no campo activo.");return;}try{if(!active.commitText(item,1)){say("O campo activo não aceitou o item do histórico.");return;}trackedSelStart=trackedSelEnd=expectedCursor=-1;dictationSelectionStart=dictationSelectionEnd=-1;inspectEditorContext();buildKeyboard();announceMode("Texto do histórico inserido no campo activo");}catch(RuntimeException failure){say("Não foi possível inserir o item no campo activo.");}});panel.addView(b,new LinearLayout.LayoutParams(-1,-2));}Button clear=new Button(this);clear.setText("Limpar");clear.setAllCaps(false);clear.setContentDescription("Limpar");clear.setOnClickListener(v->{prefs.edit().remove("clipboard_history").remove("clipboard_history_json").apply();say("Histórico apagado; não alterou o conteúdo actual do sistema.");showClipboard();});panel.addView(clear);Button back=new Button(this);back.setText("Voltar ao teclado");back.setAllCaps(false);back.setContentDescription("Voltar para teclados");back.setOnClickListener(v->{buildKeyboard();notifyUi("Área de transferência fechada");});panel.addView(back);sc.addView(panel);root.removeAllViews();root.addView(sc);title.requestFocus();}
+    private void showClipboard(){if(secureField)return;ClipboardManager cm=(ClipboardManager)getSystemService(CLIPBOARD_SERVICE);ArrayList<String> history=loadClipboardHistory();try{if(cm!=null&&cm.hasPrimaryClip()){ClipData clip=cm.getPrimaryClip();if(clip!=null)for(int i=clip.getItemCount()-1;i>=0;i--){CharSequence c=clip.getItemAt(i).coerceToText(this);if(c!=null&&!c.toString().trim().isEmpty()&&!history.contains(c.toString()))history.add(0,c.toString());}}}catch(SecurityException ignored){}while(history.size()>10)history.remove(history.size()-1);saveClipboardHistory(history);showClipboardItems(history);notifyUi(ui(R.string.l10n_ime_033));}
+    private void showClipboardItems(ArrayList<String> items){if(secureField)return;clipboardPanelVisible=true;ScrollView sc=new ScrollView(this);LinearLayout panel=new LinearLayout(this);panel.setPadding(dp(8),dp(8),dp(8),dp(8));panel.setOrientation(LinearLayout.VERTICAL);TextView title=new TextView(this);title.setText(ui(R.string.ui_clipboard_title));title.setTextSize(18);title.setContentDescription(ui(R.string.ui_clipboard_title));title.setFocusable(true);panel.addView(title);if(items.isEmpty()){TextView empty=new TextView(this);empty.setText(ui(R.string.l10n_ime_024));panel.addView(empty);}for(String item:items){Button b=new Button(this);b.setText(item);b.setAllCaps(false);b.setContentDescription(item);b.setOnClickListener(v->{clipboardPanelVisible=false;InputConnection active=getCurrentInputConnection();if(active==null){say(ui(R.string.l10n_ime_025));return;}try{if(!active.commitText(item,1)){say(ui(R.string.l10n_ime_026));return;}trackedSelStart=trackedSelEnd=expectedCursor=-1;dictationSelectionStart=dictationSelectionEnd=-1;inspectEditorContext();buildKeyboard();announceMode(ui(R.string.l10n_ime_027));}catch(RuntimeException failure){say(ui(R.string.l10n_ime_028));}});panel.addView(b,new LinearLayout.LayoutParams(-1,-2));}Button clear=new Button(this);clear.setText(ui(R.string.l10n_ime_029));clear.setAllCaps(false);clear.setContentDescription(ui(R.string.l10n_ime_029));clear.setOnClickListener(v->{clipboardPanelVisible=true;prefs.edit().remove("clipboard_history").remove("clipboard_history_json").apply();say(ui(R.string.l10n_ime_030));showClipboard();});panel.addView(clear);Button back=new Button(this);back.setText(ui(R.string.l10n_ime_031));back.setAllCaps(false);back.setContentDescription(ui(R.string.l10n_ime_032));back.setOnClickListener(v->{clipboardPanelVisible=false;buildKeyboard();notifyUi(ui(R.string.l10n_ime_034));});panel.addView(back);sc.addView(panel);root.removeAllViews();root.addView(sc);title.requestFocus();}
+    private String ui(int id){return UiLocalization.localizedContext(this).getString(id);}
     private void say(String s){TransientNoticeQueue.post(this,s);}
     private void startDictation(){if(secureField)return;captureDictationSelection();if(android.os.Build.VERSION.SDK_INT>=23&&checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==android.content.pm.PackageManager.PERMISSION_GRANTED){startSpeechAfterPermission();return;}Intent i=new Intent(this,SetupActivity.class);i.setAction(SetupActivity.ACTION_REQUEST_MIC);i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);startActivity(i);}
     private void captureDictationSelection(){
@@ -937,8 +941,8 @@ public final class RoyalKeysImeService extends InputMethodService {
     }
     private String formatDictation(String text){String t=text==null?"":text.trim();if(t.isEmpty())return t;int cp=t.codePointAt(0);t=new String(Character.toChars(cp)).toUpperCase(new Locale(speechLocale))+t.substring(Character.charCount(cp));if(!t.matches("(?s).*[.!?؟۔।។！？。]$"))t+=(speechLocale.startsWith("hi")||speechLocale.startsWith("bn"))?"।":speechLocale.startsWith("km")?"។":".";return t;}
     private void commitComposerEnter(){
-        if(shortcutEntryVisible){if(shortcutDraftTarget==1)appendShortcutDraft("\n");else say("A abreviatura não aceita quebras de linha.");return;}
-        if(personalWordManagerVisible||personalWordEntryVisible){say("Uma palavra pessoal não pode conter espaços.");return;}
+        if(shortcutEntryVisible){if(shortcutDraftTarget==1)appendShortcutDraft("\n");else say(ui(R.string.ui_shortcut_no_newline));return;}
+        if(personalWordManagerVisible||personalWordEntryVisible){say(ui(R.string.ui_personal_no_space));return;}
         enter();
     }
     private void addPanelButton(LinearLayout panel,String label,String description,Runnable action){
@@ -954,39 +958,39 @@ public final class RoyalKeysImeService extends InputMethodService {
         if(secureField)return;if(text==null||text.trim().isEmpty())return;
         String dictated=formatDictation(text);
         if(!canOfferMistralCorrection()){
-            if(!insertDictationIntoCapturedHost(dictated))say("O campo activo mudou ou não pôde ser confirmado; o ditado não foi inserido.");
+            if(!insertDictationIntoCapturedHost(dictated))say(ui(R.string.l10n_ime_085));
             return;
         }
         correctDictation(dictated);
     }
     private void correctDictation(String dictated){
         if(secureField||!prefs.getBoolean("mistral_correction",false)){
-            if(!insertDictationIntoCapturedHost(dictated))say("O campo activo mudou ou não pôde ser confirmado; o ditado não foi inserido.");
+            if(!insertDictationIntoCapturedHost(dictated))say(ui(R.string.l10n_ime_085));
             return;
         }
         final String model=prefs.getString("mistral_model","");
         final boolean keepEmoji=prefs.getBoolean("mistral_keep_emojis",false);
         final String text=dictated;
-        if(text.trim().isEmpty()){say("Não há texto para corrigir.");return;}
-        if(model.isEmpty()){say("Escolhe primeiro um modelo Mistral nas definições.");return;}
+        if(text.trim().isEmpty()){say(ui(R.string.l10n_ime_086));return;}
+        if(model.isEmpty()){say(ui(R.string.l10n_ime_087));return;}
         final String token;
-        try{token=MistralKeyStore.load(this);}catch(Exception e){say("Não foi possível ler a chave cifrada.");return;}
-        if(token.isEmpty()){say("Guarda a tua chave API Mistral nas definições.");return;}
+        try{token=MistralKeyStore.load(this);}catch(Exception e){say(ui(R.string.l10n_ime_088));return;}
+        if(token.isEmpty()){say(ui(R.string.l10n_ime_089));return;}
         final long generation=inputGeneration;final DictationHostSnapshot captured=dictationHostSnapshot;
         new Thread(()->{try{
             String corrected=MistralClient.correct(token,model,text,keepEmoji);
             mainHandler.post(()->{
                 if(generation!=inputGeneration||captured==null||captured!=dictationHostSnapshot
                         ||!prefs.getBoolean("mistral_correction",false)||secureField){
-                    say("O campo activo mudou; a correcção não foi inserida.");return;
+                    say(ui(R.string.l10n_ime_090));return;
                 }
-                if(!insertDictationIntoCapturedHost(corrected))say("O campo activo mudou ou não pôde ser confirmado; a correcção não foi inserida.");
+                if(!insertDictationIntoCapturedHost(corrected))say(ui(R.string.l10n_ime_091));
             });
-        }catch(Exception e){mainHandler.post(()->say("Falha na correção Mistral. Verifica a chave, o modelo, a ligação ou os limites da conta."));}}).start();
+        }catch(Exception e){mainHandler.post(()->say(ui(R.string.l10n_ime_092)));}}).start();
     }
     public void onMicrophonePermissionGranted(){mainHandler.postDelayed(()->{if(!secureField)startSpeechAfterPermission();},350);}
-    public void startSpeechAfterPermission(){if(secureField)return;if(!SpeechRecognizer.isRecognitionAvailable(this)){say("O reconhecimento de voz não está disponível neste dispositivo");return;}stopRecognizer();recognizer=SpeechRecognizer.createSpeechRecognizer(this);recognizer.setRecognitionListener(new RecognitionListener(){public void onReadyForSpeech(Bundle p){}public void onBeginningOfSpeech(){}public void onRmsChanged(float r){}public void onBufferReceived(byte[] b){}public void onEndOfSpeech(){}public void onError(int e){stopRecognizer();}public void onResults(Bundle b){ArrayList<String>a=b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);if(!secureField&&a!=null&&!a.isEmpty())offerDictation(a.get(0));stopRecognizer();}public void onPartialResults(Bundle b){}public void onEvent(int t,Bundle p){}});Intent i=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);i.putExtra(RecognizerIntent.EXTRA_LANGUAGE,speechLocale);i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE,speechLocale);i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS,false);try{recognizer.startListening(i);}catch(Exception e){stopRecognizer();}}
-    private String speechError(int e){switch(e){case SpeechRecognizer.ERROR_AUDIO:return "Falha na gravação de áudio";case SpeechRecognizer.ERROR_CLIENT:return "O reconhecimento de voz foi interrompido";case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS:return "É necessária a permissão do microfone";case SpeechRecognizer.ERROR_NETWORK:case SpeechRecognizer.ERROR_NETWORK_TIMEOUT:return "Verifica a ligação à Internet e tenta novamente";case SpeechRecognizer.ERROR_NO_MATCH:return "Não foi reconhecida fala; tenta novamente";case SpeechRecognizer.ERROR_RECOGNIZER_BUSY:return "O reconhecimento de voz está ocupado";case SpeechRecognizer.ERROR_SERVER:return "Erro no serviço de voz";case SpeechRecognizer.ERROR_SPEECH_TIMEOUT:return "Não foi detetada fala";default:return "Falha no reconhecimento de voz";}}
+    public void startSpeechAfterPermission(){if(secureField)return;if(!SpeechRecognizer.isRecognitionAvailable(this)){say(ui(R.string.ui_speech_unavailable));return;}stopRecognizer();recognizer=SpeechRecognizer.createSpeechRecognizer(this);recognizer.setRecognitionListener(new RecognitionListener(){public void onReadyForSpeech(Bundle p){}public void onBeginningOfSpeech(){}public void onRmsChanged(float r){}public void onBufferReceived(byte[] b){}public void onEndOfSpeech(){}public void onError(int e){stopRecognizer();}public void onResults(Bundle b){ArrayList<String>a=b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);if(!secureField&&a!=null&&!a.isEmpty())offerDictation(a.get(0));stopRecognizer();}public void onPartialResults(Bundle b){}public void onEvent(int t,Bundle p){}});Intent i=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);i.putExtra(RecognizerIntent.EXTRA_LANGUAGE,speechLocale);i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE,speechLocale);i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS,false);try{recognizer.startListening(i);}catch(Exception e){stopRecognizer();}}
+    private String speechError(int e){switch(e){case SpeechRecognizer.ERROR_AUDIO:return ui(R.string.l10n_ime_093);case SpeechRecognizer.ERROR_CLIENT:return ui(R.string.l10n_ime_094);case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS:return ui(R.string.l10n_ime_095);case SpeechRecognizer.ERROR_NETWORK:case SpeechRecognizer.ERROR_NETWORK_TIMEOUT:return ui(R.string.l10n_ime_096);case SpeechRecognizer.ERROR_NO_MATCH:return ui(R.string.l10n_ime_097);case SpeechRecognizer.ERROR_RECOGNIZER_BUSY:return ui(R.string.l10n_ime_098);case SpeechRecognizer.ERROR_SERVER:return ui(R.string.l10n_ime_099);case SpeechRecognizer.ERROR_SPEECH_TIMEOUT:return ui(R.string.l10n_ime_100);default:return ui(R.string.l10n_ime_101);}}
     @Override public void onStartInput(EditorInfo attribute,boolean restarting){super.onStartInput(attribute,restarting);shifted="upper".equals(prefs.getString("case_mode","auto"));refreshSystemHapticsSetting();inputGeneration++;pendingAutoCorrection=null;closeSpellChecker();clearLearningToken();secureField=isSecure(attribute);int fieldClass=attribute==null?0:(attribute.inputType&android.text.InputType.TYPE_MASK_CLASS);int fieldVariation=attribute==null?0:(attribute.inputType&android.text.InputType.TYPE_MASK_VARIATION);phoneField=attribute!=null&&fieldClass==android.text.InputType.TYPE_CLASS_PHONE;boolean emailOrWeb=fieldClass==android.text.InputType.TYPE_CLASS_TEXT&&(fieldVariation==android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS||fieldVariation==android.text.InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS||fieldVariation==android.text.InputType.TYPE_TEXT_VARIATION_URI||fieldVariation==android.text.InputType.TYPE_TEXT_VARIATION_WEB_EDIT_TEXT);learningAllowedField=attribute!=null&&!secureField&&fieldClass==android.text.InputType.TYPE_CLASS_TEXT&&!emailOrWeb&&!phoneField;suggestionsAllowedField=learningAllowedField;if(secureField){pendingDictation="";}digitsOnly=attribute!=null&&!secureField&&!phoneField&&(attribute.inputType&android.text.InputType.TYPE_MASK_CLASS)==android.text.InputType.TYPE_CLASS_NUMBER;if(secureField){symbols=false;emojiMode=false;stopRecognizer();}if(phoneField){symbols=true;digitsOnly=false;moreSymbols=false;emojiMode=false;}else digitsOnly=false;if(attribute!=null&&(attribute.inputType&android.text.InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS)!=0)shifted=true;trackedSelStart=attribute==null?-1:attribute.initialSelStart;trackedSelEnd=attribute==null?-1:attribute.initialSelEnd;inspectEditorContext();if(root!=null)buildKeyboard();}
     @Override public void onUpdateSelection(int oldSelStart,int oldSelEnd,int newSelStart,int newSelEnd,int candidatesStart,int candidatesEnd){super.onUpdateSelection(oldSelStart,oldSelEnd,newSelStart,newSelEnd,candidatesStart,candidatesEnd);boolean expected=newSelStart==newSelEnd&&expectedCursor>=0&&newSelStart==expectedCursor;trackedSelStart=newSelStart;trackedSelEnd=newSelEnd;if(expected){cursorAtEnd=cursorAtEnd&&newSelStart>=0;}else{expectedCursor=-1;clearLearningToken();inspectEditorContext();refreshLetterLabels();}refreshOptionsRow();}
     private void cancelActiveTouchCallbacks(){for(Runnable callback:activeTouchCallbacks)mainHandler.removeCallbacks(callback);activeTouchCallbacks.clear();dismissAccentPopup();}

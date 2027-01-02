@@ -254,3 +254,22 @@ print("Mistral API-key creation browser launch and fallback checks passed.")
 assert "settings_enable_keyboard" in files["RoyalKeys/app/src/main/res/values/strings.xml"]
 assert "settings_enable_keyboard" in files["RoyalKeys/app/src/main/res/values-en/strings.xml"]
 print("PT/EN interface localization selector and scoped text resources verified in packaged ZIP.")
+# Final audit: Mistral/dictation notices and speech error fixed messages must use localized resources.
+for legacy in (
+    'O campo activo mudou ou não pôde ser confirmado; o ditado não foi inserido.',
+    'Não há texto para corrigir.',
+    'Escolhe primeiro um modelo Mistral nas definições.',
+    'Não foi possível ler a chave cifrada.',
+    'Guarda a tua chave API Mistral nas definições.',
+    'O campo activo mudou; a correcção não foi inserida.',
+    'Falha na correção Mistral. Verifica a chave, o modelo, a ligação ou os limites da conta.',
+    'Falha na gravação de áudio', 'O reconhecimento de voz foi interrompido',
+    'É necessária a permissão do microfone', 'Verifica a ligação à Internet e tenta novamente',
+    'Não foi reconhecida fala; tenta novamente', 'O reconhecimento de voz está ocupado',
+    'Erro no serviço de voz', 'Não foi detetada fala', 'Falha no reconhecimento de voz'):
+    assert legacy not in ime, f'Unlocalized legacy message: {legacy}'
+for rid in range(85, 102):
+    assert f'R.string.l10n_ime_{rid:03d}' in ime
+    assert f'<string name="l10n_ime_{rid:03d}"' in files['RoyalKeys/app/src/main/res/values/strings.xml']
+    assert f'<string name="l10n_ime_{rid:03d}"' in files['RoyalKeys/app/src/main/res/values-en/strings.xml']
+print('Final PT/EN audit passed: dictation/Mistral and speech-error fixed messages resolve through both locale resources.')

@@ -4,7 +4,7 @@ RoyalKeys é um IME Android nativo em Java (`InputMethodService`), compilado a p
 
 ## Alterações verificadas nesta revisão
 
-- Em Definições, logo abaixo de `Consultar modelos da conta`, `Criar chave API` abre externamente o Mistral Studio oficial em `https://console.mistral.ai/api-keys` (tentando Chrome e recorrendo ao navegador predefinido). A tela de configuração fecha apenas se a abertura do navegador tiver sucesso. A criação e a cópia ficam no site; a chave completa é mostrada uma única vez. O RoyalKeys não recolhe nem transmite a chave nesse fluxo.
+- Em Definições, imediatamente abaixo de `Consultar modelos da conta`, `Criar chave API` abre externamente o endereço oficial `https://console.mistral.ai/api-keys` (Chrome, com fallback para o navegador predefinido) e fecha a tela de configuração apenas após o navegador abrir. A chave é criada e copiada pelo próprio Mistral Studio, fora do RoyalKeys; o Studio mostra a chave completa uma única vez, por isso guarde-a antes de sair. O aplicativo não captura a chave nem a envia por este fluxo.
 
 - A correção Mistral envia emojis contextuais apenas quando a opção está activada. A instrução contextual é a orientação exacta acordada, preserva o sentido e os emojis existentes e não fixa exemplos ou quantidades. Desactivada, não se pede a adição de emojis; os emojis originais continuam preservados.
 - Traduzir envia o texto completo do campo activo à Mistral sem exigir selecção manual e substitui-o directamente no mesmo campo. Se o campo, texto ou posição do cursor mudar durante o pedido, a tradução é cancelada. Caso o editor não disponibilize o texto completo, não se altera o campo. O idioma-alvo mantém-se nas Definições. Não existe ecrã de revisão, nem aviso de sucesso depois da substituição.
@@ -34,6 +34,7 @@ Esquemas presentes: QWERTY (pt/en/es/id), AZERTY francês, cirílico ucraniano, 
 A validação é estática e o build é delegado ao workflow. Não houve validação em dispositivo, emulador ou com TalkBack.
 
 
+
 ## Localização da interface PT/EN
 
 O idioma da interface é independente e fica guardado em `ui_language` (catálogo completo limitado a Português e English). O seletor aparece nas Definições e atualiza imediatamente o contexto de Definições e os controlos/painéis acionados pela barra superior: tradução, área de transferência, atalhos de texto e palavras pessoais. Textos, avisos, rótulos de acessibilidade e controlos desses fluxos estão localizados; a recriação da tela preserva rascunhos e preferências. Não modifica `writing_locale`, `speech_locale` ou `translation_target_language`, e não remove dados. As listas de opções de escrita nas Definições também acompanham PT/EN.
@@ -41,3 +42,8 @@ O idioma da interface é independente e fica guardado em `ui_language` (catálog
 As letras, fileiras de teclas, símbolos e layouts não são traduzidos: continuam sob `writing_locale`. O painel de categorias de emoji é aberto pelo botão da barra inferior, fora do escopo solicitado de opções acima do teclado; por isso os nomes das categorias permanecem em Português. As frases do ciclo de ditado são localizadas; os valores de locale usados internamente permanecem intactos.
 
 `validate_regressions.py` valida o ZIP empacotado, os recursos PT/EN, a visibilidade e persistência do seletor, escopo das traduções, independência das preferências e regressões previamente cobertas. Isto é validação estática. Não houve teste em dispositivo/emulador, TalkBack ou serviço de voz.
+
+
+### Revisão de avisos e erros PT/EN
+
+Os caminhos de inserção de ditado e correção Mistral agora obtêm os avisos sobre campo perdido, texto vazio, modelo/chave indisponível e falha de correção de recursos localizados. Os retornos fixos da função de erros do reconhecimento de voz também usam recursos PT/EN. A verificação de regressão bloqueia as frases portuguesas antigas nesses caminhos e valida que todos os IDs adicionados existem nos dois catálogos.
