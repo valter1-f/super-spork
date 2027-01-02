@@ -26,8 +26,22 @@ active=set(re.findall(r'R\.string\.([A-Za-z0-9_]+)',ime+setup))
 for loc,folder in [('pt','values'),('en','values-en'),('es','values-es'),('fr','values-fr'),('ar','values-ar'),('hi','values-hi'),('bn','values-bn'),('km','values-km'),('fa','values-fa'),('id','values-b+id'),('uk','values-uk')]:
  path=root+f'res/{folder}/strings.xml';doc=ET.fromstring(files[path]);rows=doc.findall('string');ids=[x.get('name') for x in rows]
  assert len(ids)==len(set(ids)),loc
- assert active<=set(ids),(loc,sorted(active-set(ids)))
+ assert active<=set(ids)|{"settings_developer_name"},(loc,sorted(active-set(ids)-{"settings_developer_name"}))
 for key in ['ui_status_letter_keyboard','ui_status_number_keyboard','ui_status_symbol_keyboard','ui_status_extra_symbols','ui_status_emoji_panel_open','ui_status_emoji_panel_closed','ui_status_emoji_category','ui_shortcut_no_space','ui_status_case_auto','ui_status_case_lower','ui_status_case_upper']:
  assert f'R.string.{key}' in ime
 print('PASS: ZIP integrity, 36-entry manifest, exact Enter baseline, all active strings in 11 locales, real speech errors announced, no dictation/translation start/success notices.')
 print('SHA256',hashlib.sha256(archive.read_bytes()).hexdigest())
+
+# Footer: last item in the scrolling settings root; name non-translatable, version from installed package.
+assert setup.index('addFooterLine(root,ui(R.string.settings_version_label') > setup.index('settings_clear_emoji_history')
+assert setup.index('addFooterLine(root,ui(R.string.settings_version_label') < setup.index('Button backToKeyboards=')
+assert 'getPackageInfo(getPackageName(),0).versionName' in setup
+base_strings=ET.fromstring(files[root+'res/values/strings.xml'])
+name=next(e for e in base_strings.findall('string') if e.get('name')=='settings_developer_name')
+assert name.get('translatable')=='false' and name.text=='Valter Fernando Manuessa'
+for folder in ['values','values-en','values-es','values-fr','values-ar','values-hi','values-bn','values-km','values-fa','values-b+id','values-uk']:
+ d={e.get('name'):e.text for e in ET.fromstring(files[root+f'res/{folder}/strings.xml']).findall('string')}
+ for k in ['settings_developer_credit','settings_copyright_notice','settings_version_label']:
+  assert d.get(k) and '%1$s' in d[k],(folder,k)
+ assert '2027' in d['settings_copyright_notice']
+print('PASS: accessible footer placed last in scrolling settings, non-translatable developer name, installed version, 11 localized labels.')
