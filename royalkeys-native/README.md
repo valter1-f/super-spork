@@ -4,6 +4,8 @@ RoyalKeys é um IME Android nativo em Java (`InputMethodService`), compilado a p
 
 ## Alterações verificadas nesta revisão
 
+- Em Definições, logo abaixo de `Consultar modelos da conta`, `Criar chave API` abre externamente o Mistral Studio oficial em `https://console.mistral.ai/api-keys` (tentando Chrome e recorrendo ao navegador predefinido). A tela de configuração fecha apenas se a abertura do navegador tiver sucesso. A criação e a cópia ficam no site; a chave completa é mostrada uma única vez. O RoyalKeys não recolhe nem transmite a chave nesse fluxo.
+
 - A correção Mistral envia emojis contextuais apenas quando a opção está activada. A instrução contextual é a orientação exacta acordada, preserva o sentido e os emojis existentes e não fixa exemplos ou quantidades. Desactivada, não se pede a adição de emojis; os emojis originais continuam preservados.
 - Traduzir envia o texto completo do campo activo à Mistral sem exigir selecção manual e substitui-o directamente no mesmo campo. Se o campo, texto ou posição do cursor mudar durante o pedido, a tradução é cancelada. Caso o editor não disponibilize o texto completo, não se altera o campo. O idioma-alvo mantém-se nas Definições. Não existe ecrã de revisão, nem aviso de sucesso depois da substituição.
 - Os títulos dos painéis são `Área de Transferência`, `Atalhos` e `Palavras do Utilizador`. No histórico, cada item apresenta somente o texto copiado; seu rótulo acessível também é o texto, sem prefixo de acção. A limpeza aparece como `Limpar`. As notas e descrições longas removidas não alteram os controlos nem o armazenamento.

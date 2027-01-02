@@ -196,3 +196,14 @@ for phrase in ('"ض"','"ص"','"ौ"','"ৌ"','"ឆ"','"q","w","e"'):
 assert 'line.setLayoutDirection(View.LAYOUT_DIRECTION_RTL)' in ime
 assert 'Hindi, Bengali and Khmer' in readme or 'Hindi/Bengali/Khmer' in readme
 print("RoyalKeys writing-locale coverage and locale-specific spell session checks passed.")
+
+# Mistral API-key creation opens the official console outside the app.
+setup = files["RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/SetupActivity.java"]
+assert 'addButton(root,"Consultar modelos da conta"' in setup
+assert setup.index('addButton(root,"Criar chave API"') > setup.index('addButton(root,"Consultar modelos da conta"')
+assert 'https://console.mistral.ai/api-keys' in setup
+assert 'intent.setPackage("com.android.chrome")' in setup and 'intent.setPackage(null)' in setup
+assert 'startActivity(intent);\n            finish();' in setup
+assert 'Não foi encontrado um navegador' in setup
+assert 'intent.putExtra' not in setup and 'WebView' not in setup
+print("Mistral API-key creation browser launch and fallback checks passed.")
