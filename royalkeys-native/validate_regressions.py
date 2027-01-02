@@ -47,5 +47,5 @@ for folder in ['values','values-en','values-es','values-fr','values-ar','values-
 print('PASS: accessible footer placed last in scrolling settings, non-translatable developer name, installed version, 11 localized labels.')
 
 # Android application ID requested by Valter; keep Java namespace unchanged.
-assert "applicationId 'com.RoyalKeys.vf'" in files['RoyalKeys/app/build.gradle']
+assert "applicationId 'com.royalkeys.vf'" in files['RoyalKeys/app/build.gradle']
 assert "namespace 'mz.valterfernandomanuessa.royalkeys'" in files['RoyalKeys/app/build.gradle']
