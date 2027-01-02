@@ -222,38 +222,37 @@ public final class RoyalKeysImeService extends InputMethodService {
     private void beginActiveTextTranslation(){
         if(secureField)return;
         final ActiveTextSnapshot captured=captureActiveText();
-        if(captured==null){say(ui(R.string.l10n_ime_014));return;}
+        if(captured==null)return;
         final String model=prefs.getString("mistral_model","");final String token;
-        try{token=MistralKeyStore.load(this);}catch(Exception failure){say(ui(R.string.l10n_ime_015));return;}
-        if(token.isEmpty()){say(ui(R.string.l10n_ime_016));return;}
-        if(model.isEmpty()){say(ui(R.string.l10n_ime_017));return;}
+        try{token=MistralKeyStore.load(this);}catch(Exception failure){return;}
+        if(token.isEmpty()||model.isEmpty())return;
         final long generation=inputGeneration;final InputConnection capturedConnection=getCurrentInputConnection();
-        final String targetLanguage=translationTargetLanguage();say(ui(R.string.l10n_ime_018));
+        final String targetLanguage=translationTargetLanguage();
         new Thread(()->{try{
             String translated=MistralClient.translate(token,model,captured.text,targetLanguage);
-            if(translated==null||translated.trim().isEmpty())throw new Exception("empty translation");
+            if(translated==null||translated.trim().isEmpty())return;
             mainHandler.post(()->applyActiveTextTranslation(translated,captured,capturedConnection,generation));
-        }catch(Exception failure){mainHandler.post(()->{if(generation==inputGeneration&&!secureField&&getCurrentInputConnection()==capturedConnection)say(ui(R.string.l10n_ime_019));});}}).start();
+        }catch(Exception ignored){}}).start();
     }
     private void applyActiveTextTranslation(String translated,ActiveTextSnapshot captured,InputConnection capturedConnection,long generation){
-        if(generation!=inputGeneration||secureField||capturedConnection==null||getCurrentInputConnection()!=capturedConnection){say(ui(R.string.l10n_ime_020));return;}
+        if(generation!=inputGeneration||secureField||capturedConnection==null||getCurrentInputConnection()!=capturedConnection)return;
         ActiveTextSnapshot current=captureActiveText();
-        if(current==null||!captured.text.equals(current.text)||captured.selectionStart!=current.selectionStart||captured.selectionEnd!=current.selectionEnd){say(ui(R.string.l10n_ime_021));return;}
+        if(current==null||!captured.text.equals(current.text)||captured.selectionStart!=current.selectionStart||captured.selectionEnd!=current.selectionEnd)return;
         boolean batch=false,selectionChanged=false;
         try{
             batch=capturedConnection.beginBatchEdit();
-            if(getCurrentInputConnection()!=capturedConnection||generation!=inputGeneration){say(ui(R.string.l10n_ime_020));return;}
+            if(getCurrentInputConnection()!=capturedConnection||generation!=inputGeneration)return;
             ActiveTextSnapshot verified=captureActiveText();
-            if(verified==null||!captured.text.equals(verified.text)||captured.selectionStart!=verified.selectionStart||captured.selectionEnd!=verified.selectionEnd){say(ui(R.string.l10n_ime_021));return;}
-            if(!capturedConnection.setSelection(0,captured.text.length())){say(ui(R.string.l10n_ime_022));return;}
+            if(verified==null||!captured.text.equals(verified.text)||captured.selectionStart!=verified.selectionStart||captured.selectionEnd!=verified.selectionEnd)return;
+            if(!capturedConnection.setSelection(0,captured.text.length()))return;
             selectionChanged=true;
             if(!capturedConnection.commitText(translated,1)){
                 capturedConnection.setSelection(captured.selectionStart,captured.selectionEnd);selectionChanged=false;
-                say(ui(R.string.l10n_ime_023));return;
+                return;
             }
-        }catch(RuntimeException failure){if(selectionChanged)try{capturedConnection.setSelection(captured.selectionStart,captured.selectionEnd);}catch(RuntimeException ignored){}say(ui(R.string.l10n_ime_023));return;}
+        }catch(RuntimeException failure){if(selectionChanged)try{capturedConnection.setSelection(captured.selectionStart,captured.selectionEnd);}catch(RuntimeException ignored){}return;}
         finally{if(batch)try{capturedConnection.endBatchEdit();}catch(RuntimeException ignored){}}
-        trackedSelStart=trackedSelEnd=expectedCursor=-1;inspectEditorContext();
+        trackedSelStart=trackedSelEnd=expectedCursor=-1;inspectEditorContext();say(ui(R.string.l10n_ime_102));
     }
     private void refreshOptionsRow(){
         if(root==null||!optionsExpanded||secureField)return;

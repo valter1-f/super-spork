@@ -52,3 +52,8 @@ Os caminhos de inserção de ditado e correção Mistral agora obtêm os avisos 
 ### Ditado silencioso
 
 O fluxo de ditado não apresenta Toasts nem avisos de estado/erro. Falha de reconhecimento, indisponibilidade de chave/modelo ou impossibilidade de inserir o resultado deixam o texto sem alteração e não interrompem o utilizador. Os avisos da ação manual Traduzir permanecem separados.
+
+
+### Tradução sem avisos de erro
+
+A tradução direta do campo não apresenta aviso ao iniciar nem mensagens de erro/cancelamento. Se não puder concluir, deixa o texto original intacto e não mostra aviso. Depois de substituir o texto com sucesso, apresenta apenas “Tradução concluída.” (PT) ou “Translation complete.” (EN). O ditado permanece silencioso.
