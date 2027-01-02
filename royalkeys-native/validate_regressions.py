@@ -4,9 +4,9 @@ import hashlib,re,zipfile,xml.etree.ElementTree as ET
 base=Path(__file__).parent; archive=base/'royalkeys-native-project.zip'
 with zipfile.ZipFile(archive) as z:
  assert z.testzip() is None
- names=z.namelist(); assert len(names)==36 and len(set(names))==36
+ names=z.namelist(); assert len(names)==37 and len(set(names))==37
  expected={"RoyalKeys/README.md","RoyalKeys/app/build.gradle","RoyalKeys/app/src/main/AndroidManifest.xml","RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/MistralClient.java","RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/MistralKeyStore.java","RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/PersonalWordStore.java","RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/OfflineWordLearner.java","RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/RoyalKeysImeService.java","RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/SetupActivity.java","RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/TransientNoticeQueue.java","RoyalKeys/app/src/main/java/mz/valterfernandomanuessa/royalkeys/UiLocalization.java","RoyalKeys/app/src/main/res/drawable/ic_royalkeys_foreground.xml","RoyalKeys/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml","RoyalKeys/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml","RoyalKeys/app/src/main/res/mipmap-hdpi/ic_launcher.png","RoyalKeys/app/src/main/res/mipmap-mdpi/ic_launcher.png","RoyalKeys/app/src/main/res/mipmap-xhdpi/ic_launcher.png","RoyalKeys/app/src/main/res/mipmap-xxhdpi/ic_launcher.png","RoyalKeys/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png","RoyalKeys/app/src/main/res/values/royalkeys_icon_colors.xml","RoyalKeys/app/src/main/res/values/strings.xml","RoyalKeys/app/src/main/res/values-en/strings.xml","RoyalKeys/app/src/main/res/xml/method.xml","RoyalKeys/assets/royalkeys-icon.svg","RoyalKeys/build.gradle","RoyalKeys/gradle.properties","RoyalKeys/settings.gradle"}
- expected|={f'RoyalKeys/app/src/main/res/{x}/strings.xml' for x in ['values-es','values-fr','values-ar','values-hi','values-bn','values-km','values-fa','values-uk','values-b+id']}
+ expected|={f'RoyalKeys/app/src/main/res/{x}/strings.xml' for x in ['values-es','values-fr','values-ar','values-hi','values-bn','values-km','values-fa','values-uk','values-b+id','values-pt']}
  assert set(names)==expected,(set(names)-expected,expected-set(names))
  files={n:z.read(n).decode('utf8','replace') for n in names if n.endswith(('.java','.xml','.md','.gradle'))}
 root='RoyalKeys/app/src/main/';ime=files[root+'java/mz/valterfernandomanuessa/royalkeys/RoyalKeysImeService.java'];setup=files[root+'java/mz/valterfernandomanuessa/royalkeys/SetupActivity.java'];ui=files[root+'java/mz/valterfernandomanuessa/royalkeys/UiLocalization.java']
@@ -29,7 +29,7 @@ for loc,folder in [('pt','values'),('en','values-en'),('es','values-es'),('fr','
  assert active<=set(ids)|{"settings_developer_name"},(loc,sorted(active-set(ids)-{"settings_developer_name"}))
 for key in ['ui_status_letter_keyboard','ui_status_number_keyboard','ui_status_symbol_keyboard','ui_status_extra_symbols','ui_status_emoji_panel_open','ui_status_emoji_panel_closed','ui_status_emoji_category','ui_shortcut_no_space','ui_status_case_auto','ui_status_case_lower','ui_status_case_upper']:
  assert f'R.string.{key}' in ime
-print('PASS: ZIP integrity, 36-entry manifest, exact Enter baseline, all active strings in 11 locales, real speech errors announced, no dictation/translation start/success notices.')
+print('PASS: ZIP integrity, 37-entry manifest, exact Enter baseline, all active strings in 11 locales, real speech errors announced, no dictation/translation start/success notices.')
 print('SHA256',hashlib.sha256(archive.read_bytes()).hexdigest())
 
 # Footer: last item in the scrolling settings root; name non-translatable, version from installed package.
@@ -56,3 +56,11 @@ assert 'if(!prefs.contains(PREF_UI_LANGUAGE))edit.putString(PREF_UI_LANGUAGE,lan
 assert 'if(!prefs.contains("writing_locale"))edit.putString("writing_locale",writingLocaleForLanguage(language));' in ui
 assert 'UiLocalization.initializeFirstRun(this); prefs=PreferenceManager.getDefaultSharedPreferences(this)' in ime
 print('PASS: source checks for system locale, missing-preference preservation and IME initialization.')
+
+# The writing-language dialog must be reachable and its list not masked by a message.
+assert 'ui(R.string.ui_writing_language_title),ui(R.string.ui_writing_language_title),()->chooseWritingLanguage()' in setup
+writing_dialog=setup[setup.index('private void chooseWritingLanguage()'):setup.index('private void chooseLanguage()')]
+assert '.setSingleChoiceItems' in writing_dialog and '.setMessage(' not in writing_dialog
+assert 'setContentView(screen);title.requestFocus();' in setup and 'backToKeyboards.requestFocus()' not in setup
+assert files[root+'res/values-pt/strings.xml']==files[root+'res/values/strings.xml']
+print('PASS: reachable writing chooser, focus at title, explicit Portuguese resources.')
