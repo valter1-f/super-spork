@@ -1,0 +1,30 @@
+name: Build RoyalKeys release for signing
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f30fc227d1336694ee64b09d0b9ade7326b10f1c
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Validate RoyalKeys regressions
+        run: python3 royalkeys-native/validate_regressions.py
+      - name: Extract RoyalKeys native project
+        run: mkdir -p royalkeys-native/build-src && unzip -q royalkeys-native/royalkeys-native-project.zip -d royalkeys-native/build-src
+      - name: Build unsigned release APK
+        working-directory: royalkeys-native/build-src/RoyalKeys
+        run: gradle clean assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RoyalKeys-release-unsigned
+          path: royalkeys-native/build-src/RoyalKeys/app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+          retention-days: 1
